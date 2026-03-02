@@ -1,0 +1,15 @@
+# Web Framework
+fastapi==0.109.0
+
+
+
+# Ollama Client
+ollama==0.1.6
+
+
+# CORS
+python-multipart==0.0.6
+
+
+# Utilities
+python-dotenv==1.0.0
