@@ -49,7 +49,7 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 
 # Installera Ollama och ladda ner modell
-ollama pull mistral
+ollama pull mistral:7B
 ```
 
 ### Kör utvecklingsmiljö
