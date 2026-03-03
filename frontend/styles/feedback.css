@@ -1,0 +1,111 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Söhne:wght@400;500&family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+
+/*TEMP*/
+.wrap {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f9f9f8;
+    min-height: 100vh;
+    padding: 32px 24px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr;  /* ← ändra från 1fr 260px */
+    gap: 32px;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+
+ /* Chat-kolumn */
+ .chat-col {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* Användarbubbla*/
+.user-bubble {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: row-reverse;
+}
+
+.bubble {
+    background: #fff;
+    border: 1px solid #e5e5e3;
+    border-radius: 16px 4px 16px 16px;
+    padding: 12px 16px;
+    max-width: 480px;
+    font-size: 18px;
+    color: #1a1a1a;
+    line-height: 1.6;
+}
+
+/*AI-bubbla*/
+
+.ai-bubble {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    font-size: 20px;
+    background: whitesmoke;
+    margin-top: 50px;
+}
+
+.ai-content {
+    flex: 1;
+    font-size: 20px;
+    line-height: 1.75;
+}
+
+
+/* Avatarer */
+.avatar {
+    width: 30px; 
+    height: 30px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.user-avatar { background: #e5e5e3; color: #555; }
+.ai-avatar   { background: #1a1a1a; color: #fff; }
+
+.md-bold {
+    font-size: 12px;
+    color: #aaa;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.md-p {
+    font-size: 18px;
+    color: #1a1a1a;
+    line-height: 1.75;
+    margin-bottom: 6px;
+}
+
+.cursor {
+    display: inline-block;
+    color: #888;
+    animation: blink 0.9s infinite;
+    margin-left: 1px;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.empty {
+    padding: 40px 0 0 42px;
+    font-size: 14px;
+    color: #aaa;
+    font-style: italic;
+}
