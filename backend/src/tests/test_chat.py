@@ -42,15 +42,15 @@ def test_missing_text_field_rejected():
 
 
 def test_text_exceeding_max_length_rejected():
-    """Text over 5000 characters should return 422."""
-    long_text = "a" * 5001
+    """Text over 10000 characters should return 422."""
+    long_text = "a" * 10001
     response = client.post("/api/message", json={"text": long_text})
     assert response.status_code == 422
 
 
 def test_text_at_max_length_accepted():
-    """Text of exactly 5000 characters should be accepted."""
-    max_text = "a" * 5000
+    """Text of exactly 10000 characters should be accepted."""
+    max_text = "a" * 10000
     response = client.post("/api/message", json={"text": max_text})
     assert response.status_code == 200
 

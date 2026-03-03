@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, field_validator
+from models import MessageRequest, MessageResponse
+
 
 app = FastAPI(title="AI Rapportåterkoppling API")
 
@@ -13,24 +14,6 @@ app.add_middleware(
     allow_headers=["*"],
 
 )
-
-# Models
-
-class MessageRequest(BaseModel):
-    text:str
-    @field_validator("text")
-    @classmethod
-    def text_not_empty(cls, value:str) -> str:
-        if not value or not value.strip():
-            raise ValueError("Text cannot be empty or white space")
-        if len(value.strip()) > 5000:
-            raise ValueError("Text cannot be longer than 5000 chars")
-        return value.strip()
-    
-class MessageResponse(BaseModel):
-    status: str
-    message: str
-
 
 # Routes
 
