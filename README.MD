@@ -2,7 +2,7 @@
 
 Ett system för att ge studenter återkoppling på akademiska texter med hjälp av open-source språkmodeller.
 
-## 📋 Om projektet
+## 📋 Om projektet!
 
 Ett kandidatprojekt inom kursen TNM094 vid Linköpings universitet. Systemet ger återkoppling på svenska medietekniska kandidatrapporter genom att använda lokalt körda open-source språkmodeller.
 
