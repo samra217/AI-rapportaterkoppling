@@ -44,7 +44,7 @@ rubrik3: ###
 
 function renderMarkdown(text: string): (JSX.Element | null)[] {
   return text.split("\n").map((line, i) => {
-    if (line.startsWith("# ")) return <h2 key={i} className="md-h1">{line.slice(2)}</h2>;
+    if (line.startsWith("# ")) return <h1 key={i} className="md-h1">{line.slice(2)}</h1>;
     if (line.startsWith("## ")) return <h2 key={i} className="md-h2">{line.slice(3)}</h2>;
     if (line.startsWith("### ")) return <h3 key={i} className="md-h3">{line.slice(4)}</h3>;
     if (line.startsWith("*") && line.endsWith("*")) return <p key={i} className="md-bold">{line.slice(1, -1)}</p>;
