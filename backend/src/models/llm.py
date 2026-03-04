@@ -5,21 +5,22 @@ import json
 
 
 OLLAMA_BASE_URL = "http://localhost:11434"
+
+
 """
-class LLM:
-    Tar emot ett model namn (str) så att det är lätt att byta.
-    System prompts ska vara formaterade som en dict av strings, exv {"general" : du är en...
-                                                                    , "grammatical" : ....}
+LLM hanterar kommunikation med Ollama API för att generera och strömma
+LLM-svar till frontend via Server-Sent Events (SSE).
 
-    Den tar också in en FastAPI app för att själv kunna göra API calls.
+:param model_name: Namn på modellen som ska användas.
+:param system_prompts: Dict[str, str] där nyckeln representerar
+                       typ av återkoppling (exv "general", "grammatical")
+                       och värdet är motsvarande system-prompt.
 
-
-    Denna klass ska ha hand om att begära svar av Ollama modellen, samt att strömma tillbaka svaret.
+Klassen:
+- Bygger systemprompt med RAG-kontext (RAG ej ännu implementerat)
+- Skapar payload till Ollama
+- Strömmar tokens asynkront tillbaka till frontend
 """
-
-
-
-
 class LLM:
     def __init__(self, model_name : str, system_prompts : dict[str, str]):
         self.model_name = model_name
