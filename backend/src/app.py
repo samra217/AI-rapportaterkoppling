@@ -1,9 +1,15 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from models import MessageRequest, MessageResponse
+from fastapi.responses import StreamingResponse
+from message_models import MessageRequest, MessageResponse
+from models.llm import LLM
 
 
 app = FastAPI(title="AI Rapportåterkoppling API")
+llm = LLM(
+    model_name = "mistral:7B",
+    system_prompts={"general" : "Du är en hjälpsam AI."} #Detta ska bytas ut
+)
 
 # CORS: Allows the Next.js frontend (localhost:3000) to talk to this backend
 app.add_middleware(
@@ -17,10 +23,27 @@ app.add_middleware(
 
 # Routes
 
+
 @app.get("/")
 async def root():
     return {"message": "API running"}
 
+
+@app.post("/api/feedback")
+async def generate_feedback(request : MessageRequest) -> StreamingResponse:
+    """
+    Tar emot en text från frontend och streamar tillbaka tokens via SSE
+    """
+
+    context = [] #Här ska kontext hämtas med hjälp av retrievern.
+    return StreamingResponse(
+        llm.stream_response(request.text,context, request.feedback_type),
+        media_type = "text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+        }
+    ) 
 
 @app.post("/api/message", response_model=MessageResponse)
 async def recieve_message(request: MessageRequest) -> MessageResponse:
