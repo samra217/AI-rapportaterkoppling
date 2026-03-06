@@ -60,3 +60,62 @@ def test_wrong_content_type_rejected():
     response = client.post("/api/message", content="some text",
                            headers={"Content-Type": "text/plain"})
     assert response.status_code == 422
+
+
+# --- Testa att text skickas korrekt mellan frontend och backend ---
+
+def test_feedback_endpoint_exists():
+    """
+    Verifierar att POST /api/feedback endpointen existerar och är nåbar.
+    
+    """
+    response = client.post("/api/feedback", json={"text": "Detta är en testrapport."})
+    assert response.status_code == 200
+
+
+def test_feedback_endpoint_returns_stream():
+    """
+    Verifierar att /api/feedback returnerar en SSE-ström (text/event-stream).
+    Frontend förväntar sig detta format för att kunna läsa tokens en efter en.
+    """
+    response = client.post("/api/feedback", json={"text": "Detta är en testrapport."})
+    assert "text/event-stream" in response.headers["content-type"]
+
+
+def test_feedback_endpoint_rejects_empty_text():
+    """
+    Verifierar att /api/feedback avvisar tom text med statuskod 422.
+    Samma validering som /api/message — ingen tom text ska nå LLM:en.
+    """
+    response = client.post("/api/feedback", json={"text": ""})
+    assert response.status_code == 422
+
+
+def test_feedback_endpoint_rejects_missing_text():
+    """
+    Verifierar att /api/feedback avvisar en förfrågan utan textfält med 422.
+   
+    """
+    response = client.post("/api/feedback", json={})
+    assert response.status_code == 422
+
+
+def test_feedback_endpoint_rejects_whitespace_only():
+    """
+    Verifierar att /api/feedback avvisar text som bara innehåller mellanslag.
+    
+    """
+    response = client.post("/api/feedback", json={"text": "     "})
+    assert response.status_code == 422
+
+
+def test_feedback_accepts_optional_feedback_type():
+    """
+    Verifierar att /api/feedback accepterar valfritt feedback_type fält.
+    Utan detta fält ska 'general' användas som standard.
+    """
+    response = client.post("/api/feedback", json={
+        "text": "Detta är en testrapport.",
+        "feedback_type": "general"
+    })
+    assert response.status_code == 200
