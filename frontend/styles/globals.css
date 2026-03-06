@@ -133,3 +133,25 @@ html, body {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+/* Blinkande cursor medan AI skriver */
+.cursor {
+  display: inline-block;
+  color: #9ca3af;
+  animation: blink 0.9s infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Felmeddelande */
+.error-message {
+  background: #7f1d1d;
+  color: #fca5a5;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
