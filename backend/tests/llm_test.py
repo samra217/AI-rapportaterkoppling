@@ -1,8 +1,8 @@
 import pytest
 import asyncio
 import json
-from models.llm import LLM
-from message_models import MessageRequest
+from src.models.llm import LLM
+from src.message_models import MessageRequest
 
 # --- Fixtures ---
 
