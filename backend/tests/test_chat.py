@@ -1,6 +1,6 @@
 import pytest
 from fastapi.testclient import TestClient
-from src.app import app
+from app import app
 
 client= TestClient(app)
 
@@ -60,7 +60,6 @@ def test_wrong_content_type_rejected():
     response = client.post("/api/message", content="some text",
                            headers={"Content-Type": "text/plain"})
     assert response.status_code == 422
-
 
 
 # --- Testa att text skickas korrekt mellan frontend och backend ---

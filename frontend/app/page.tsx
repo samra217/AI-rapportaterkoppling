@@ -8,18 +8,90 @@ type Message = {
   text: string;
 };
 
+// Hämtar backend-URL från miljövariabel, eller använder localhost som standard vid lokal utveckling
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
 export default function Page() {
   const [messages, setMessages] = useState<Message[]>([]);
 
-  function handleSend(text: string) {
-    setMessages((m) => [...m, { role: "user", text }]);
+  // Håller koll på om AI:n just nu genererar ett svar — används för att
+  // inaktivera input-fältet och visa blinkande cursor
+  const [isLoading, setIsLoading] = useState(false);
 
-    setTimeout(() => {
-      setMessages((m) => [
-        ...m,
-        { role: "assistant", text: "Jag har tagit emot din text." },
-      ]);
-    }, 500);
+   // Eventuellt felmeddelande som visas i chatten om något går fel
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSend(text: string) {
+    // Lägg till användarens meddelande i chatten
+    setMessages((m) => [...m, { role: "user", text }]);
+    setIsLoading(true);
+    setError(null);
+
+    // Lägg till ett tomt AI-meddelande som vi fyller på med tokens
+    setMessages((m) => [...m, { role: "assistant", text: "" }]);
+
+    try {
+       // Skicka användarens text till backend-endpointen POST /api/feedback
+      const response = await fetch(`${API_URL}/api/feedback`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Något gick fel: ${response.status}`);
+      }
+
+      // Läs SSE-strömmen token för token
+      const reader = response.body!.getReader();
+      const decoder = new TextDecoder();
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value, { stream: true });
+        const lines = chunk.split("\n");
+
+        for (const line of lines) {
+          if (!line.startsWith("data: ")) continue;
+
+          const jsonStr = line.slice(6).trim();
+          if (!jsonStr) continue;
+
+          try {
+            const data = JSON.parse(jsonStr);
+
+            if (data.token) {
+              // Lägg till token i det senaste AI-meddelandet
+              setMessages((m) => {
+                const updated = [...m];
+                const last = updated[updated.length - 1];
+                if (last.role === "assistant") {
+                  updated[updated.length - 1] = {
+                    ...last,
+                    text: last.text + data.token,
+                  };
+                }
+                return updated;
+              });
+            }
+
+            if (data.done) break;
+
+          } catch {
+            continue;
+          }
+        }
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Något gick fel";
+      setError(message);
+      // Ta bort det tomma AI-meddelandet om något gick fel
+      setMessages((m) => m.filter((msg) => msg.text !== ""));
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -35,14 +107,26 @@ export default function Page() {
           ) : (
             messages.map((m, i) => (
               <div key={i} className={`message-row ${m.role}`}>
-                <div className={`message-bubble ${m.role}`}>{m.text}</div>
+                <div className={`message-bubble ${m.role}`}>
+                  {m.text}
+                  {/* Visa blinkande cursor medan AI skriver */}
+                  {m.role === "assistant" && isLoading && i === messages.length - 1 && (
+                    <span className="cursor">▍</span>
+                  )}
+                </div>
               </div>
             ))
+          )}
+          {/* Visa felmeddelande om något gick fel */}
+          {error && (
+            <div className="error-message">
+              ⚠️ {error}
+            </div>
           )}
         </div>
 
         <div className="chat-input-bar">
-          <ChatInput onSend={handleSend} />
+          <ChatInput onSend={handleSend} disabled={isLoading} />
         </div>
       </div>
     </main>
