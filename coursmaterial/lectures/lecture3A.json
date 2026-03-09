@@ -1,0 +1,147 @@
+{
+  "lectureId": "L03A",
+  "title": "Projekthantering",
+  "courseCode": "TNM094",
+  "summary": "Föreläsningen behandlar projekthantering i systemutveckling med fokus på planering, struktur, organisation och uppföljning. Centrala begrepp är projektanalys, arbetsnedbrytning, planering av leverabler och milstolpar, skattning av arbete, riskhantering, kvalitetssäkring samt verktyg och infrastruktur som stödjer projektets genomförande.",
+  "learningObjectives": [
+    "Förstå vad som kännetecknar ett projekt inom systemutveckling",
+    "Förstå hur arbete kan struktureras med nedbrytningsmodeller som WBS",
+    "Kunna resonera kring planering av arbete, leverabler och milstolpar",
+    "Förstå utmaningar i skattning av arbete och hantering av overhead",
+    "Förstå roller, ansvar och ledarstrukturer i projekt",
+    "Förstå betydelsen av riskhantering och kvalitetssäkring"
+  ],
+  "outline": [
+    {
+      "heading": "Projekt och projekthantering",
+      "bullets": [
+        "Projekt som tidsbegränsat arbete med specifikt mål",
+        "Begränsningar i tid, kostnad och resurser",
+        "Projekthantering som kontinuerlig aktivitet"
+      ]
+    },
+    {
+      "heading": "Projektanalys och strukturering",
+      "bullets": [
+        "Work Breakdown Structure (WBS)",
+        "Organization Breakdown Structure (OBS)",
+        "Cost Breakdown Structure (CBS)"
+      ]
+    },
+    {
+      "heading": "Work Breakdown Structure",
+      "bullets": [
+        "Hierarkisk nedbrytning av allt arbete",
+        "Top-down eller bottom-up",
+        "Allt arbete summerar till 100 %"
+      ]
+    },
+    {
+      "heading": "Planering av arbete",
+      "bullets": [
+        "Aktiviteter: vad som ska göras",
+        "Leverabler: vad som ska produceras",
+        "Milstolpar: viktiga beslut och datum"
+      ]
+    },
+    {
+      "heading": "Planering i agil utveckling",
+      "bullets": [
+        "Övergripande linjär plan trots iterativ utveckling",
+        "Planering per sprint",
+        "Rutiner för iterativt arbete"
+      ]
+    },
+    {
+      "heading": "Skattning av arbete",
+      "bullets": [
+        "Expertbedömning",
+        "Formella och informella metoder",
+        "Algoritmiska och dynamiska modeller"
+      ]
+    },
+    {
+      "heading": "Fel i skattning",
+      "bullets": [
+        "Bristande kunskap om overhead",
+        "Underskattning av komplexitet",
+        "Behov av buffert (slack)"
+      ]
+    },
+    {
+      "heading": "Organisation och ansvar",
+      "bullets": [
+        "Teamstorlek och struktur",
+        "Hierarkisk, semi-hierarkisk och platt ledarstruktur",
+        "Formellt ansvar och redundans"
+      ]
+    },
+    {
+      "heading": "Uppföljning, risk och kvalitet",
+      "bullets": [
+        "Avstämningsmöten och uppföljning",
+        "Riskhantering och riskexponering",
+        "Quality Assurance (QA)"
+      ]
+    },
+    {
+      "heading": "Verktyg och infrastruktur",
+      "bullets": [
+        "Projekthanteringsverktyg",
+        "Versionshantering och CI",
+        "Dokumenthantering och spårbarhet"
+      ]
+    }
+  ],
+  "keyConcepts": [
+    {
+      "term": "Projekt",
+      "definition": "Ett tidsbegränsat arbete med specifikt mål och begränsade resurser."
+    },
+    {
+      "term": "Work Breakdown Structure (WBS)",
+      "definition": "En hierarkisk nedbrytning av allt arbete som krävs i ett projekt."
+    },
+    {
+      "term": "Milstolpe",
+      "definition": "Ett viktigt datum då beslut ska fattas eller leverabler ska vara klara."
+    },
+    {
+      "term": "Overhead",
+      "definition": "Indirekt arbete och kostnader såsom möten, samordning och administration."
+    },
+    {
+      "term": "Risk",
+      "definition": "En framtida händelse som kan inträffa och få negativ effekt."
+    },
+    {
+      "term": "Quality Assurance (QA)",
+      "definition": "Arbete för att säkerställa kvalitet, stabilitet och uppfyllelse av krav."
+    }
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "lecture-03a_Projekthantering.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "L03A-C01",
+      "text": "Projekthantering handlar om att planera, genomföra och följa upp ett tidsbegränsat arbete med specifika mål, inom givna ramar för tid, kostnad och resurser."
+    },
+    {
+      "chunkId": "L03A-C02",
+      "text": "Work Breakdown Structure är en hierarkisk nedbrytning av allt arbete i projektet där summan alltid ska motsvara 100 procent."
+    },
+    {
+      "chunkId": "L03A-C03",
+      "text": "Skattning av arbete är alltid osäker på grund av overhead, oklarheter i krav och varierande produktivitet, vilket kräver buffertar i planeringen."
+    },
+    {
+      "chunkId": "L03A-C04",
+      "text": "Riskhantering och kvalitetssäkring är centrala delar av projekthantering för att minska negativa effekter och säkerställa stabila leveranser."
+    }
+  ],
+  "updatedAt": "2026-03-09T16:45:59+01:00"
+}

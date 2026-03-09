@@ -1,0 +1,119 @@
+{
+  "lectureId": "L09",
+  "title": "Testning och kvalitetssäkring",
+  "courseCode": "TNM094",
+  "summary": "Föreläsningen behandlar testning som en central del av kvalitetssäkring i systemutveckling. Fokus ligger på varför testning genomförs, olika typer av fel och tester, testnivåer, testtekniker samt hur testning integreras i utvecklingsprocessen, särskilt i agil utveckling.",
+  "learningObjectives": [
+    "Förstå syftet med testning och kvalitetssäkring",
+    "Kunna skilja mellan körfel (failure) och brist (fault)",
+    "Förstå olika testnivåer och testtekniker",
+    "Förstå vikten av tidig och kontinuerlig testning",
+    "Förstå hur testning integreras i agil utveckling"
+  ],
+  "outline": [
+    {
+      "heading": "Syftet med testning",
+      "bullets": [
+        "Verifiera att implementationen matchar kraven",
+        "Identifiera fel och brister",
+        "Säkerställa önskad kvalitetsnivå"
+      ]
+    },
+    {
+      "heading": "Fel och brister",
+      "bullets": [
+        "Körfel (failure)",
+        "Brist eller programfel (fault)",
+        "Konsekventa, transienta och miljörelaterade fel"
+      ]
+    },
+    {
+      "heading": "Testnivåer",
+      "bullets": [
+        "Enhetstest",
+        "Integrationstest",
+        "Systemtest",
+        "Acceptanstest"
+      ]
+    },
+    {
+      "heading": "Testtekniker",
+      "bullets": [
+        "Kodgranskning",
+        "Manuella och automatiska körtest",
+        "Statisk och dynamisk analys"
+      ]
+    },
+    {
+      "heading": "Testfall och teststrategier",
+      "bullets": [
+        "Blackbox- och whitebox-testning",
+        "Kodtäckning",
+        "Regressionstest"
+      ]
+    },
+    {
+      "heading": "Testprocesser",
+      "bullets": [
+        "Testplan och testrapport",
+        "Stoppkriterier",
+        "Hitta felbenägna enheter"
+      ]
+    },
+    {
+      "heading": "Testning i agil utveckling",
+      "bullets": [
+        "Kontinuerlig integration",
+        "Test-driven utveckling (TDD)",
+        "Testning som del av varje iteration"
+      ]
+    }
+  ],
+  "keyConcepts": [
+    {
+      "term": "Testning",
+      "definition": "Processen att verifiera att programvara uppfyller krav och identifiera brister."
+    },
+    {
+      "term": "Failure",
+      "definition": "Observerbart felaktigt beteende vid körning."
+    },
+    {
+      "term": "Fault",
+      "definition": "Den underliggande orsaken i systemet som leder till ett failure."
+    },
+    {
+      "term": "Enhetstest",
+      "definition": "Test av enskilda moduler, klasser eller funktioner."
+    },
+    {
+      "term": "Test Driven Development (TDD)",
+      "definition": "Utvecklingsmetod där tester skrivs före implementation."
+    }
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "lecture-11_Testning.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "L09-C01",
+      "text": "Testning syftar till att verifiera att implementationen matchar kraven och att identifiera brister i systemet."
+    },
+    {
+      "chunkId": "L09-C02",
+      "text": "Failure är ett observerbart fel vid körning medan fault är den underliggande orsaken i systemet."
+    },
+    {
+      "chunkId": "L09-C03",
+      "text": "Testning bör ske på flera nivåer, från enhetstest till system- och acceptanstest."
+    },
+    {
+      "chunkId": "L09-C04",
+      "text": "I agil utveckling är testning en integrerad och kontinuerlig del av utvecklingsarbetet."
+    }
+  ],
+  "updatedAt": "2026-03-09T16:45:59+01:00"
+}

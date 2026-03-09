@@ -1,0 +1,25 @@
+{
+  "documentId": "R04",
+  "title": "När man behöver och hur man skriver referenser",
+  "type": "reference_guide",
+  "summary": "Dokumentet förklarar när referenser behövs i vetenskaplig text och hur de ska utformas. Fokus ligger på att skilja mellan allmänt kända fakta och påståenden som kräver källstöd samt på korrekt och konsekvent referenshantering.",
+  "keyPrinciples": [
+    "Referera när något inte är allmänt känt eller kan ifrågasättas",
+    "Undvik onödiga referenser till självklarheter",
+    "Var konsekvent i val av referensstil",
+    "Använd originalkällor när möjligt"
+  ],
+  "references": [
+    { "type": "pdf", "value": "Eklund_2021_NarManBehoverOchHurManSkriverReferenser.pdf" }
+  ],
+  "chunks": [
+    {
+      "chunkId": "R04-C01",
+      "text": "Referenser behövs när ett påstående inte är allmänt känt eller kan ifrågasättas."
+    },
+    {
+      "chunkId": "R04-C02",
+      "text": "Referenshantering ska vara konsekvent och följa vald konvention genom hela dokumentet."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "documentId": "R07",
+  "title": "Granska ditt eget skrivande",
+  "type": "writing_review_guide",
+  "summary": "Ett praktiskt stöd för att granska och förbättra egna akademiska texter. Dokumentet tar upp struktur, referenshantering, språklig konsekvens, användning av engelska termer, meningsbyggnad och vanliga språkfel i individuella rapporter och planeringsrapporter.",
+  "targetAudience": [
+    "individuella rapporter",
+    "planeringsrapporter",
+    "kandidatarbeten"
+  ],
+  "keyTopics": [
+    "struktur och kärnmeningar",
+    "referenser – när och hur ofta",
+    "engelska begrepp i svensk text",
+    "tempuskonsekvens",
+    "aktiv och passiv form",
+    "meningsinledningar",
+    "vanliga språkfel"
+  ],
+  "practicalGuidelines": [
+    "Använd kärnmeningar för att inleda stycken",
+    "Var konsekvent med tempus inom varje kapitel",
+    "Referera inte till självklarheter",
+    "Förklara och kursivera engelska termer vid behov",
+    "Undvik otydliga inledningar som 'detta', 'den', 'man'"
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "Granska ditt eget skrivande.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "R07-C01",
+      "text": "Varje stycke bör inledas med en tydlig kärnmening som sammanfattar styckets innehåll."
+    },
+    {
+      "chunkId": "R07-C02",
+      "text": "Referenser behövs när begrepp är omdiskuterade, tolkade ur ett särskilt perspektiv eller inte allmänt vedertagna."
+    },
+    {
+      "chunkId": "R07-C03",
+      "text": "Engelska termer i svensk text bör antingen ersättas av svenska ord eller kursiveras och förklaras."
+    },
+    {
+      "chunkId": "R07-C04",
+      "text": "Tempus ska vara konsekvent inom ett kapitel, men kan variera mellan olika delar av rapporten."
+    }
+  ]
+}

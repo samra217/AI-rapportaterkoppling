@@ -1,0 +1,174 @@
+{
+  "lectureId": "L05",
+  "title": "Modellering för objektorienterad analys och design (OOAD)",
+  "courseCode": "TNM094",
+  "summary": "Föreläsningen behandlar objektorienterad analys och design (OOAD) som metod för att hantera komplexa mjukvarusystem. Fokus ligger på varför objektorientering används, hur problem analyseras i termer av objekt och relationer, hur design byggs upp med abstraktion, arv och komposition samt hur UML används för att modellera krav, struktur och beteende på olika abstraktionsnivåer.",
+  "learningObjectives": [
+    "Förstå varför objektorientering används för att hantera komplexitet",
+    "Förstå skillnaden mellan objektorienterad analys och design",
+    "Kunna identifiera objekt, ansvar och relationer i ett problem",
+    "Förstå principerna bakom inkapsling, abstraktion, arv och komposition",
+    "Förstå hur UML används för att modellera krav, struktur och beteende",
+    "Förstå hur modellering stödjer förståelse, dokumentation och kommunikation"
+  ],
+  "outline": [
+    {
+      "heading": "Varför objektorienterat?",
+      "bullets": [
+        "Människor har begränsad förmåga att hantera komplexitet",
+        "Programvara är ofta stor och svåröverskådlig",
+        "Objektorientering delar upp system i hanterbara enheter",
+        "Inkapsling av detaljer och tydliga gränssnitt"
+      ]
+    },
+    {
+      "heading": "Objekt och sammanhållning",
+      "bullets": [
+        "Objekt samlar data och operationer som hör ihop",
+        "Inkapslade koncept från problem- eller domänbeskrivningen",
+        "Hög sammanhållning inom objekt"
+      ]
+    },
+    {
+      "heading": "Objektorienterad analys",
+      "bullets": [
+        "Formalisera problembeskrivningen",
+        "Identifiera entiteter (substantiv) och handlingar (verb)",
+        "Välj generella och framtidssäkra koncept",
+        "Analysera relationer mellan koncept"
+      ]
+    },
+    {
+      "heading": "Objektorienterad design",
+      "bullets": [
+        "Översätt analys till programstruktur",
+        "Identifiera stödjande och dolda objekt",
+        "Generalisering för återanvändning",
+        "Relationer mellan objekt och klasser"
+      ]
+    },
+    {
+      "heading": "Abstraktion och gränssnitt",
+      "bullets": [
+        "Separera gränssnitt och implementation",
+        "Hantera flera implementationer via abstraktion",
+        "Stabila gränssnitt minskar spridning av förändring"
+      ]
+    },
+    {
+      "heading": "Arv och komposition",
+      "bullets": [
+        "Arv (is-a) för abstraktion och utbyggnad",
+        "Komposition (has-a) för flexibilitet",
+        "Komposition ofta mer robust än arv"
+      ]
+    },
+    {
+      "heading": "Utbytbarhet och generalisering",
+      "bullets": [
+        "Liskov Substitution Principle (LSP)",
+        "Utbytbara implementationer",
+        "Trade-offs vid generalisering"
+      ]
+    },
+    {
+      "heading": "Kvalitet hos klasser och objekt",
+      "bullets": [
+        "Single Responsibility Principle (SRP)",
+        "Hög sammanhållning och låg koppling",
+        "Undvik för intimt samarbete mellan objekt"
+      ]
+    },
+    {
+      "heading": "Varför modellera?",
+      "bullets": [
+        "Dokumentation av krav, arkitektur och design",
+        "Förståelse av struktur, ansvar och beroenden",
+        "Kommunikation mellan utvecklare och intressenter"
+      ]
+    },
+    {
+      "heading": "UML och modelltyper",
+      "bullets": [
+        "Use case-diagram och aktivitetsdiagram för krav",
+        "Komponent- och klassdiagram för struktur",
+        "Sekvens-, samarbets- och tillståndsdiagram för beteende"
+      ]
+    },
+    {
+      "heading": "UML i utvecklingsprocessen",
+      "bullets": [
+        "Modellering med syfte",
+        "Five-step UML",
+        "Agil modellering och 'just enough'-principen"
+      ]
+    }
+  ],
+  "keyConcepts": [
+    {
+      "term": "Objektorientering",
+      "definition": "Ett sätt att strukturera programvara genom objekt som kapslar in data och beteende."
+    },
+    {
+      "term": "Objektorienterad analys",
+      "definition": "Identifiering av objektliknande koncept och relationer i problemformuleringen."
+    },
+    {
+      "term": "Objektorienterad design",
+      "definition": "Utformning av programstruktur baserat på analysen, med fokus på återanvändning och underhåll."
+    },
+    {
+      "term": "Inkapsling",
+      "definition": "Att dölja interna detaljer och exponera ett stabilt gränssnitt."
+    },
+    {
+      "term": "Abstraktion",
+      "definition": "Att hantera olika implementationer genom gemensamma begrepp och gränssnitt."
+    },
+    {
+      "term": "Arv",
+      "definition": "Relation där en klass ärver beteende och struktur från en annan klass."
+    },
+    {
+      "term": "Komposition",
+      "definition": "Relation där ett objekt består av andra objekt."
+    },
+    {
+      "term": "Liskov Substitution Principle (LSP)",
+      "definition": "Princip som säger att en subklass ska kunna ersätta sin basklass utan att bryta korrekt beteende."
+    },
+    {
+      "term": "Single Responsibility Principle (SRP)",
+      "definition": "Varje klass ska ha ett och endast ett ansvar."
+    }
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "lecture-05_ModelleringOOAD.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "L05-C01",
+      "text": "Objektorientering används för att hantera komplexitet genom att dela upp system i objekt som kapslar in data och beteende."
+    },
+    {
+      "chunkId": "L05-C02",
+      "text": "Objektorienterad analys fokuserar på att identifiera koncept, entiteter och relationer i problembeskrivningen, medan design fokuserar på programstruktur."
+    },
+    {
+      "chunkId": "L05-C03",
+      "text": "Abstraktion och stabila gränssnitt gör det möjligt att hantera flera implementationer utan att sprida förändringar i systemet."
+    },
+    {
+      "chunkId": "L05-C04",
+      "text": "Komposition är ofta mer flexibel än arv eftersom strukturen kan ändras under körning."
+    },
+    {
+      "chunkId": "L05-C05",
+      "text": "UML-diagram används för att modellera krav, struktur och beteende på olika abstraktionsnivåer i systemutveckling."
+    }
+  ],
+  "updatedAt": "2026-03-09T16:45:59+01:00"
+}

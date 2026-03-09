@@ -1,0 +1,164 @@
+{
+  "lectureId": "L06",
+  "title": "Modul- och programdesign",
+  "courseCode": "TNM094",
+  "summary": "Föreläsningen behandlar programdesign och moduldesign som steget mellan systemarkitektur och implementation. Fokus ligger på hur klasser, gränssnitt, beroenden och anrop struktureras, samt på grundläggande designprinciper som modularitet, abstraktion, inkapsling och generalisering. Föreläsningen tar även upp objektorienterade principer, SOLID, beroendehantering och designval i agil utveckling.",
+  "learningObjectives": [
+    "Förstå syftet med program- och moduldesign",
+    "Förstå skillnaden mellan systemarkitektur och programdesign",
+    "Känna till vanliga designstrategier och deras användning",
+    "Förstå centrala principer för god programdesign",
+    "Förstå objektorienterade designprinciper och SOLID",
+    "Kunna resonera kring beroenden och design trade-offs"
+  ],
+  "outline": [
+    {
+      "heading": "Vad är programdesign?",
+      "bullets": [
+        "Design på lägsta nivån innan implementation",
+        "Bestämmer klassstruktur, gränssnitt och anrop",
+        "Synkroniserar idéer mellan utvecklare"
+      ]
+    },
+    {
+      "heading": "Designstrategier",
+      "bullets": [
+        "Top-down: dekomposition och uppdelning",
+        "Bottom-up: syntes av nödvändiga byggblock",
+        "Outside-in: börja med gränssnitt",
+        "Slices: delfunktionalitet hela vägen"
+      ]
+    },
+    {
+      "heading": "Diskussion och modellering",
+      "bullets": [
+        "Resonera kring klassstruktur och arv",
+        "Analysera runtime-struktur och anropssekvenser",
+        "Identifiera underförstådda eller otydliga delar",
+        "Resonera kring felhantering"
+      ]
+    },
+    {
+      "heading": "Grundläggande designprinciper",
+      "bullets": [
+        "Modularitet",
+        "Gränssnitt",
+        "Dölja information",
+        "Inkrementell utveckling",
+        "Abstraktion",
+        "Generalisering"
+      ]
+    },
+    {
+      "heading": "Objektorienterade designprinciper",
+      "bullets": [
+        "Arv, komposition och polymorfism",
+        "Utbytbarhet (substitutability)",
+        "Law of Demeter"
+      ]
+    },
+    {
+      "heading": "SOLID-principerna",
+      "bullets": [
+        "Single Responsibility Principle (SRP)",
+        "Open–Closed Principle (OCP)",
+        "Liskov Substitution Principle (LSP)",
+        "Interface Segregation Principle (ISP)",
+        "Dependency Inversion Principle (DIP)"
+      ]
+    },
+    {
+      "heading": "Inkrementell utveckling och beroenden",
+      "bullets": [
+        "Utveckling i faser och iterationer",
+        "Uses-graphs för beroendeanalys",
+        "Hög fan-in och låg fan-out",
+        "Identifiera och hantera cykliska beroenden"
+      ]
+    },
+    {
+      "heading": "Beroendeproblem och lösningar",
+      "bullets": [
+        "Cirkulära beroenden och sandwiching",
+        "Dependency Inversion",
+        "Användning av gränssnitt och wrappers"
+      ]
+    },
+    {
+      "heading": "Designbeslut och trade-offs",
+      "bullets": [
+        "Avvägningar mellan kvalitetsattribut",
+        "Informell analys och jämförelser",
+        "Viktning av egenskaper vid designval"
+      ]
+    },
+    {
+      "heading": "Programdesign i agil utveckling",
+      "bullets": [
+        "Design sker vid varje ny post",
+        "Gemensamma rutiner underlättar samarbete",
+        "Just barely good enough-design",
+        "Agil modellering och whiteboard-diskussioner"
+      ]
+    }
+  ],
+  "keyConcepts": [
+    {
+      "term": "Programdesign",
+      "definition": "Utformning av klasser, moduler, gränssnitt och beroenden innan implementation."
+    },
+    {
+      "term": "Modularitet",
+      "definition": "Att dela upp systemet i självständiga och välavgränsade moduler."
+    },
+    {
+      "term": "Inkapsling",
+      "definition": "Att dölja interna detaljer och exponera ett stabilt gränssnitt."
+    },
+    {
+      "term": "Abstraktion",
+      "definition": "Att fokusera på vad en komponent gör snarare än hur den gör det."
+    },
+    {
+      "term": "Dependency Inversion Principle (DIP)",
+      "definition": "Hög-nivå-moduler och låg-nivå-moduler ska bero på abstraktioner, inte på varandra."
+    },
+    {
+      "term": "Law of Demeter",
+      "definition": "Principen att ett objekt endast ska kommunicera med sina närmaste samarbetspartners."
+    },
+    {
+      "term": "SOLID",
+      "definition": "En samling principer för objektorienterad design som syftar till underhållbar och flexibel kod."
+    }
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "lecture-06_Programdesign.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "L06-C01",
+      "text": "Programdesign handlar om att strukturera klasser, gränssnitt och beroenden innan implementation för att möjliggöra begriplig och underhållbar kod."
+    },
+    {
+      "chunkId": "L06-C02",
+      "text": "God programdesign bygger på principer som modularitet, inkapsling, abstraktion och generalisering."
+    },
+    {
+      "chunkId": "L06-C03",
+      "text": "SOLID-principerna är centrala riktlinjer för objektorienterad programdesign och syftar till flexibel och robust kod."
+    },
+    {
+      "chunkId": "L06-C04",
+      "text": "Dependency Inversion och Law of Demeter används för att minska koppling och beroende mellan moduler."
+    },
+    {
+      "chunkId": "L06-C05",
+      "text": "I agil utveckling sker programdesign kontinuerligt och bör vara 'just barely good enough' för aktuell funktionalitet."
+    }
+  ],
+  "updatedAt": "2026-03-09T16:45:59+01:00"
+}

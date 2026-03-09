@@ -1,0 +1,152 @@
+{
+  "lectureId": "L01",
+  "title": "Introduktion till systemutveckling",
+  "courseCode": "TNM094",
+  "summary": "Föreläsningen introducerar systemutveckling som disciplin och placerar programmering i ett större sammanhang. Den behandlar varför systemutveckling är svårt, vanliga risker i projekt, centrala begrepp och roller, system som helhet, kvalitet ur olika perspektiv samt betydelsen av planering, processer och projektstyrning.",
+  "learningObjectives": [
+    "Förstå skillnaden mellan programmering och systemutveckling",
+    "Kunna förklara varför systemutveckling är komplext",
+    "Känna till vanliga risker i mjukvaruprojekt",
+    "Förstå centrala begrepp som system, intressent, process och artefakt",
+    "Förstå kvalitet ur olika perspektiv",
+    "Förstå varför planering och processer är viktiga i utvecklingsprojekt"
+  ],
+  "outline": [
+    {
+      "heading": "Vad är systemutveckling?",
+      "bullets": [
+        "Systemutveckling är inte samma sak som programmering",
+        "Programmering är en del av systemutveckling",
+        "Systemutveckling handlar om att skapa fungerande system i sitt sammanhang"
+      ]
+    },
+    {
+      "heading": "Varför är systemutveckling svårt?",
+      "bullets": [
+        "Svårigheter att förstå och formulera krav",
+        "Behov av planering och koordinering",
+        "Krav på att leverera rätt system i tid"
+      ]
+    },
+    {
+      "heading": "Risker i systemutvecklingsprojekt",
+      "bullets": [
+        "Missförstådda krav",
+        "Brist på ledningsengagemang",
+        "Otillräcklig användarinvolvering",
+        "Förändringar i krav",
+        "Bristande projektledningsmetodik"
+      ]
+    },
+    {
+      "heading": "Systembegreppet",
+      "bullets": [
+        "System som helhet med interna och externa gränser",
+        "Programvara, maskinvara, enheter och moduler",
+        "Gränssnitt mot användare och andra system"
+      ]
+    },
+    {
+      "heading": "Systemutveckling som problemlösning",
+      "bullets": [
+        "Identifiera behov",
+        "Producera en lösning med rätt kvalitet",
+        "Arbeta under begränsningar i tid och resurser"
+      ]
+    },
+    {
+      "heading": "Kvalitet ur olika perspektiv",
+      "bullets": [
+        "Slutanvändare: systemet uppfyller sitt syfte",
+        "Utvecklare: systemet uppfyller specifikationen",
+        "IT-support: systemet är lätt att underhålla",
+        "Kund: systemet skapar ekonomiskt och strategiskt värde"
+      ]
+    },
+    {
+      "heading": "Typiska aktiviteter i systemutveckling",
+      "bullets": [
+        "Kravhantering",
+        "Systemarkitektur",
+        "Design",
+        "Implementation",
+        "Testning",
+        "Leverans och underhåll"
+      ]
+    },
+    {
+      "heading": "Processer och planering",
+      "bullets": [
+        "Utvecklingsprocesser skapar struktur och gemensam förståelse",
+        "Processmodellering beskriver aktiviteter, resurser och artefakter",
+        "Planering minskar osäkerhet men ersätter inte behovet av anpassning"
+      ]
+    },
+    {
+      "heading": "Projekt och projektplan",
+      "bullets": [
+        "Projektets syfte utgår från kundens behov",
+        "Projektplanen formaliserar hur arbetet ska genomföras",
+        "Leverabler, milstolpar och overhead är centrala begrepp"
+      ]
+    }
+  ],
+  "keyConcepts": [
+    {
+      "term": "Systemutveckling",
+      "definition": "Arbetet med att analysera, designa, implementera och underhålla system som uppfyller behov hos användare och kunder."
+    },
+    {
+      "term": "System",
+      "definition": "En helhet bestående av programvara, maskinvara och gränssnitt som samverkar för att uppfylla ett syfte."
+    },
+    {
+      "term": "Intressent",
+      "definition": "En person eller organisation som påverkar eller påverkas av systemets utveckling."
+    },
+    {
+      "term": "Process",
+      "definition": "En sekvens av aktiviteter med ett specifikt syfte."
+    },
+    {
+      "term": "Artefakt",
+      "definition": "Något som produceras i ett projekt, till exempel programvara eller dokumentation."
+    },
+    {
+      "term": "Projektplan",
+      "definition": "Ett dokument som beskriver hur ett projekt ska genomföras för att uppfylla sitt syfte."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Systemutveckling som husbygge",
+      "problem": "Varför krävs mer än bara byggande/programmering?",
+      "solution": "Precis som ett hus kräver ritningar, planering och samordning kräver systemutveckling kravanalys, design och processer."
+    }
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "lecture-01_Introduktion.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "L01-C01",
+      "text": "Systemutveckling är mer än programmering och omfattar kravhantering, design, testning, leverans och underhåll."
+    },
+    {
+      "chunkId": "L01-C02",
+      "text": "Vanliga risker i mjukvaruprojekt är missförstådda krav, bristande användarinvolvering och förändringar i krav."
+    },
+    {
+      "chunkId": "L01-C03",
+      "text": "Kvalitet i systemutveckling beror på perspektiv och kan ses olika av användare, utvecklare, IT-support och kund."
+    },
+    {
+      "chunkId": "L01-C04",
+      "text": "Utvecklingsprocesser och planering används för att skapa struktur, minska osäkerhet och samordna arbetet i projekt."
+    }
+  ],
+  "updatedAt": "2026-03-09T16:45:59+01:00"
+}

@@ -1,0 +1,255 @@
+{
+  "documentId": "rapportmall_individuell_rapport",
+  "title": "Individuell rapport – komplett mall med instruktioner per avsnitt",
+  "type": "report_template",
+  "sources": [
+    "instruktioner-individuell_rapport-x.pdf",
+    "mall_individuell_rapport.pdf"
+  ],
+  "globalInstructions": {
+    "purpose": [
+      "Reflektera över hur teorier appliceras i ett verkligt projekt och omvandlas till praktik.",
+      "Utgöra individuell kunskapskontroll för kursen.",
+      "Skapa en teknisk utredning och en genomarbetad projektplan baserad på systemutvecklingsprinciper."
+    ],
+    "constraints": {
+      "language": "svenska",
+      "maxWords": 6000,
+      "targetAudience": "medietekniker år 3 som ännu inte läst TNM094",
+      "structureLocked": true
+    },
+    "styleRules": [
+      "Använd 'ska' istället för 'bör'.",
+      "Lämna inte organisatoriska beslut till gruppen – beskriv roller.",
+      "Beskriv inte bara vad som ska göras utan även hur.",
+      "Det som inte planerats för kommer inte att genomföras."
+    ],
+    "examination": [
+      "Rapporten rättas både tekniskt och språkligt.",
+      "Godkänt krävs på alla delar.",
+      "Bedömningen fokuserar på hur väl val motiveras med teori och referenser."
+    ]
+  },
+  "sections": [
+    {
+      "id": "sammanfattning",
+      "name": "Sammanfattning",
+      "instructions": [
+        "Beskriv och motivera det studerade problemet, metoden samt resultat och slutsatser.",
+        "Arbetets bidrag till huvudområdet ska tydligt framgå.",
+        "Sammanfattningen ska justeras sist och innehålla tre stycken: bakgrund/utmaningar, metod/utredning, slutsatser och påverkan på projektplanen.",
+        "Inga referenser eller ekvationer får förekomma."
+      ]
+    },
+    {
+      "id": "kapitel1_inledning",
+      "name": "Kapitel 1 – Teknisk utredning (inledning)",
+      "instructions": [
+        "Beskriv bakgrund, motivering, syfte, frågeställningar och eventuell avgränsning.",
+        "Ge läsaren kontext: vad rapporten handlar om och vilka frågor som besvaras.",
+        "Redogör inte för detaljer – dessa hör hemma i senare avsnitt.",
+        "Den tekniska utmaningen ska leda naturligt till syfte och frågeställning."
+      ]
+    },
+    {
+      "id": "1_1_syfte",
+      "name": "1.1 Syfte",
+      "instructions": [
+        "Beskriv varför den tekniska utredningen genomförs och vad den ska åstadkomma.",
+        "Identifiera unika egenskaper, svårigheter och osäkerheter i projektet.",
+        "Motivera varför just dessa svårigheter valts för utredning.",
+        "Syftet ska speglas i frågeställningarna."
+      ]
+    },
+    {
+      "id": "1_2_fragestallning",
+      "name": "1.2 Frågeställning",
+      "instructions": [
+        "Formulera en tydlig, självbärande vetenskaplig frågeställning med frågetecken.",
+        "Frågan ska vara möjlig att besvara i slutsatskapitlet.",
+        "Undvik generella formuleringar – var specifik.",
+        "Förtydliga gärna frågan med några meningar."
+      ]
+    },
+    {
+      "id": "1_3_relaterat_arbete",
+      "name": "1.3 Relaterat arbete",
+      "instructions": [
+        "Beskriv minst två relaterade arbeten.",
+        "För varje arbete: vad de gör och hur de relaterar till din utredning.",
+        "Använd korrekta referenser och placera dem där påståenden görs."
+      ]
+    },
+    {
+      "id": "1_4_metod",
+      "name": "1.4 Metod",
+      "instructions": [
+        "Beskriv vad som utreds och hur utredningen genomförs.",
+        "Redogör för jämförelser, tester eller litteraturstudier.",
+        "Metoden ska vara reproducerbar.",
+        "Omfatta cirka 1–3 stycken."
+      ]
+    },
+    {
+      "id": "1_5_resultat",
+      "name": "1.5 Resultat",
+      "instructions": [
+        "Presentera resultaten objektivt och faktamässigt.",
+        "Ingen analys eller värdering får förekomma här.",
+        "Resultaten ska möjliggöra besvarande av frågeställningen."
+      ]
+    },
+    {
+      "id": "1_6_diskussion",
+      "name": "1.6 Diskussion",
+      "instructions": [
+        "Tolka resultaten i relation till frågeställningen.",
+        "Diskutera styrkor, svagheter och projektberoende förutsättningar.",
+        "Relatera resultaten till teori och tidigare forskning.",
+        "Resonera kring alternativa utfall och framtida implikationer."
+      ]
+    },
+    {
+      "id": "1_7_slutsatser",
+      "name": "1.7 Slutsatser",
+      "instructions": [
+        "Sammanfatta syftet och hur det uppnåtts.",
+        "Besvara frågeställningen tydligt.",
+        "Diskutera hur slutsatsen påverkar projektplanen.",
+        "Ge rekommendationer vid förändrade förutsättningar."
+      ]
+    },
+    {
+      "id": "kapitel2_inledning",
+      "name": "Kapitel 2 – Projektplan (inledning)",
+      "instructions": [
+        "Guida läsaren in i projektplanen.",
+        "Beskriv projektets förutsättningar, intressenter, resurser och osäkerheter.",
+        "Undvik att rada upp rubriker."
+      ]
+    },
+    {
+      "id": "2_1_system",
+      "name": "2.1 System och tekniska lösningar",
+      "instructions": [
+        "Ge en översikt av systemet, dess delar och hur de samverkar.",
+        "Beskriv realistiska och motiverade antaganden."
+      ]
+    },
+    {
+      "id": "2_1_1_krav",
+      "name": "2.1.1 Grundläggande krav och systembegränsningar",
+      "instructions": [
+        "Beskriv systemets mål och mätbara krav.",
+        "Redogör för systembegränsningar såsom prestanda och användarantal.",
+        "Krav kan presenteras i punktlista."
+      ]
+    },
+    {
+      "id": "2_1_2_malplattform",
+      "name": "2.1.2 Målplattform",
+      "instructions": [
+        "Motivera målplattformen utifrån användarna.",
+        "Beskriv hårdvara, mjukvara och operativsystem.",
+        "Redogör för eventuell tredjepartsprogramvara."
+      ]
+    },
+    {
+      "id": "2_1_3_arkitektur",
+      "name": "2.1.3 Grundläggande systemarkitektur",
+      "instructions": [
+        "Beskriv systemets arkitektur, komponenter och moduler.",
+        "Använd C4-modellen med minst två nivåer.",
+        "Arkitekturen ska reflekteras i tidsplanen."
+      ]
+    },
+    {
+      "id": "2_1_4_utvecklingsmiljo",
+      "name": "2.1.4 Utvecklingsmiljö",
+      "instructions": [
+        "Beskriv projektets utvecklingsförutsättningar.",
+        "Motivera val av verktyg, IDE, bibliotek och teknikstöd.",
+        "Förklara varför dessa val är bäst lämpade."
+      ]
+    },
+    {
+      "id": "2_2_1_metodik",
+      "name": "2.2.1 Utvecklingsmetodik",
+      "instructions": [
+        "Beskriv projektets metodförutsättningar.",
+        "Jämför relevanta metodiker med stöd av litteratur.",
+        "Motivera metodvalet.",
+        "Beskriv hur metodiken ska användas i praktiken."
+      ]
+    },
+    {
+      "id": "2_2_2_organisation",
+      "name": "2.2.2 Organisation",
+      "instructions": [
+        "Beskriv roller, ansvar och eventuella arbetsgrupper.",
+        "Motivera organisationsstrukturen."
+      ]
+    },
+    {
+      "id": "2_2_3_tidsplan",
+      "name": "2.2.3 Tidsplan",
+      "instructions": [
+        "Presentera och motivera en tidsplan med GANTT-schema.",
+        "Koppla aktiviteter till systemkomponenter.",
+        "Redogör för beroenden, tester och studier."
+      ]
+    },
+    {
+      "id": "2_2_4_milstolpar",
+      "name": "2.2.4 Milstolpar och leverabler",
+      "instructions": [
+        "Lista och motivera milstolpar med datum.",
+        "Beskriv hur man avgör om en milstolpe är uppnådd.",
+        "Antalet milstolpar ska vara begränsat."
+      ]
+    },
+    {
+      "id": "2_3_rutiner",
+      "name": "2.3 Rutiner och principer",
+      "instructions": [
+        "Beskriv hur projektet säkerställer samarbete och kvalitet.",
+        "Texten ska vara praktiskt vägledande för utvecklare."
+      ]
+    },
+    {
+      "id": "2_3_6_kvalitet",
+      "name": "2.3.6 Rutiner för kvalitetssäkring",
+      "instructions": [
+        "Beskriv hur granskning och testning genomförs.",
+        "Motivera val av testtyper och när de utförs.",
+        "Koppla kvalitetssäkring till metodik och andra rutiner."
+      ]
+    },
+    {
+      "id": "kapitel3_etik",
+      "name": "Kapitel 3 – Etisk och samhällelig reflektion",
+      "instructions": [
+        "Diskutera projektets konsekvenser i ett bredare samhällsperspektiv.",
+        "Behandla etiska aspekter som integritet, säkerhet och påverkan.",
+        "Reflektionen ska vara realistisk och kopplad till projektet."
+      ]
+    },
+    {
+      "id": "referenser",
+      "name": "Litteraturförteckning",
+      "instructions": [
+        "Använd vetenskapliga källor.",
+        "Följ angiven referensstil.",
+        "BibTeX rekommenderas."
+      ]
+    },
+    {
+      "id": "appendix",
+      "name": "Bilagor",
+      "instructions": [
+        "Placera kompletterande material efter \\appendix.",
+        "Bilagor ska vara relevanta men inte nödvändiga för förståelsen."
+      ]
+    }
+  ]
+}
