@@ -1,0 +1,19 @@
+{
+  "courseId": "TNM094",
+  "title": "Medietekniskt kandidatprojekt",
+  "description": "Kursmaterial för TNM094, inklusive föreläsningar och stöd för individuella rapporter.",
+  "sections": [
+    {
+      "id": "lectures",
+      "title": "Föreläsningar",
+      "path": "lectures/index.json",
+      "type": "theory"
+    },
+    {
+      "id": "rapport",
+      "title": "Rapportstöd och mallar",
+      "path": "report/index.json",
+      "type": "writing_support"
+    }
+  ]
+}

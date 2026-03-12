@@ -1,0 +1,27 @@
+{
+  "documentId": "R10",
+  "title": "Återkoppling – individuella rapporter",
+  "type": "language_and_structure_feedback",
+  "summary": "Samlad återkoppling på språk, struktur och formalia i individuella rapporter. Dokumentet fokuserar på informationsflöde, sammanhang, etisk diskussion, språklig precision och typografisk korrekthet.",
+  "keyTopics": [
+    "informationsflöde och sammanhang",
+    "självständig sammanfattning",
+    "etisk diskussion",
+    "språk och formalia",
+    "referenshantering",
+    "typografi och skrivregler"
+  ],
+  "references": [
+    { "type": "pdf", "value": "TNM094 återkoppling vt23 Victoria.pdf" }
+  ],
+  "chunks": [
+    {
+      "chunkId": "R10-C01",
+      "text": "Sammanfattningen ska vara en självständig text som förklarar begrepp, metod och slutsats."
+    },
+    {
+      "chunkId": "R10-C02",
+      "text": "Rapporten ska ha tydliga samband mellan avsnitt och avslutas med en sammanhållande slutsats."
+    }
+  ]
+}

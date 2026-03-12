@@ -1,0 +1,39 @@
+{
+  "documentId": "R03",
+  "title": "Syntaktiska funktioner och kategorier",
+  "type": "linguistic_reference",
+  "summary": "En referens som beskriver relationen mellan syntaktiska funktioner och grammatiska kategorier i svenska språket, med exempel på hur olika kategorier kan realisera olika funktioner.",
+  "functions": [
+    "Predikat",
+    "Subjekt",
+    "Direkt objekt",
+    "Indirekt objekt",
+    "Predikativ",
+    "Adverbial",
+    "Attribut",
+    "Prepositionsobjekt"
+  ],
+  "categories": [
+    "Substantiv / Nominalfras",
+    "Verb / Verbfras",
+    "Adjektiv / Adjektivfras",
+    "Adverb / Adverbfras",
+    "Sats"
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "Eklund_1995_SyntaktiskaFunktionerOchKategorier.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "R03-C01",
+      "text": "Samma grammatisk kategori kan realisera olika syntaktiska funktioner beroende på kontext."
+    },
+    {
+      "chunkId": "R03-C02",
+      "text": "Attribut beskriver egenskaper hos nominalfraser medan adverbial ger information om hur, när eller var en handling sker."
+    }
+  ]
+}

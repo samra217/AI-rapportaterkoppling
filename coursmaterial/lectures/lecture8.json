@@ -1,0 +1,115 @@
+{
+  "lectureId": "L08",
+  "title": "Refaktorering",
+  "courseCode": "TNM094",
+  "summary": "Föreläsningen behandlar refaktorering som ett systematiskt sätt att förbättra intern kodstruktur utan att ändra programvarans observerbara beteende. Fokus ligger på varför och när refaktorering ska utföras, hur dålig kod kan identifieras genom 'bad smells' samt hur refaktorering bidrar till robusthet, begriplighet och långsiktig underhållbarhet.",
+  "learningObjectives": [
+    "Förstå vad refaktorering är och vad den inte är",
+    "Förstå varför refaktorering är nödvändig i systemutveckling",
+    "Känna igen vanliga 'bad smells' i kod",
+    "Förstå sambandet mellan refaktorering, testning och design",
+    "Kunna resonera kring när refaktorering bör och inte bör genomföras"
+  ],
+  "outline": [
+    {
+      "heading": "Vad är refaktorering?",
+      "bullets": [
+        "Förändring av intern struktur utan ändrat beteende",
+        "Syftar till bättre begriplighet och modifierbarhet"
+      ]
+    },
+    {
+      "heading": "Varför refaktorera?",
+      "bullets": [
+        "Motverka kontinuerligt designförfall",
+        "Anpassa design till ny funktionalitet",
+        "Göra kod mer robust och lättare att arbeta med",
+        "Kan avslöja dolda fel"
+      ]
+    },
+    {
+      "heading": "När ska man refaktorera?",
+      "bullets": [
+        "Vid tillägg av funktionalitet",
+        "Vid buggfixar",
+        "Vid kodgranskning",
+        "När koden uppvisar 'dålig lukt'"
+      ]
+    },
+    {
+      "heading": "Bad smells",
+      "bullets": [
+        "Duplicerad kod",
+        "Långa metoder",
+        "Spekulativ generalisering",
+        "Funktions-avund",
+        "Vägrad arvslott"
+      ]
+    },
+    {
+      "heading": "Exempel på refaktoreringar",
+      "bullets": [
+        "Bryt ut metod",
+        "Flytta metod eller variabel",
+        "Ersätt temporär variabel med metodanrop",
+        "Kollapsa eller justera klasshierarkier"
+      ]
+    },
+    {
+      "heading": "Att genomföra refaktorering",
+      "bullets": [
+        "Förstå koden och dess syfte",
+        "Säkerställ testtäckning",
+        "Planera förändringen",
+        "Utför refaktoreringen stegvis"
+      ]
+    },
+    {
+      "heading": "När ska man inte refaktorera?",
+      "bullets": [
+        "När koden bör skrivas om helt",
+        "Vid nära deadlines",
+        "När tillräckliga test saknas"
+      ]
+    }
+  ],
+  "keyConcepts": [
+    {
+      "term": "Refaktorering",
+      "definition": "Förändring av intern kodstruktur för bättre kvalitet utan att ändra observerbart beteende."
+    },
+    {
+      "term": "Bad smell",
+      "definition": "Ett tecken på potentiella designproblem i kod."
+    },
+    {
+      "term": "Funktions-avund",
+      "definition": "När en metod använder mer data från en annan klass än sin egen."
+    },
+    {
+      "term": "Vägrad arvslott",
+      "definition": "När en subklass ärver funktionalitet den inte behöver."
+    }
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "lecture-10_Refaktorering.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "L08-C01",
+      "text": "Refaktorering förbättrar intern kodstruktur utan att ändra programmets observerbara beteende."
+    },
+    {
+      "chunkId": "L08-C02",
+      "text": "Bad smells som duplicerad kod och långa metoder indikerar behov av refaktorering."
+    },
+    {
+      "chunkId": "L08-C03",
+      "text": "Refaktorering kräver god testtäckning för att säkerställa oförändrat beteende."
+    }
+  ],
+  "updatedAt": "2026-03-09T16:45:59+01:00"
+}

@@ -1,0 +1,172 @@
+{
+  "lectureId": "L04",
+  "title": "Systemarkitektur",
+  "courseCode": "TNM094",
+  "summary": "Föreläsningen behandlar systemarkitektur som disciplin och fokuserar på hur systemets övergripande struktur byggs upp och dokumenteras. Centrala teman är arkitekturell modellering, olika vyer av ett system, kod- och körningsstruktur, arkitekturstilar och strategier samt hur arkitekturval påverkar kvalitetsattribut såsom modifierbarhet, prestanda, säkerhet, pålitlighet och affärsmål.",
+  "learningObjectives": [
+    "Förstå vad systemarkitektur är och vilken roll den har i systemutveckling",
+    "Förstå varför arkitekturell modellering används",
+    "Kunna skilja mellan olika arkitekturella vyer",
+    "Förstå skillnaden mellan kodstruktur och körningsstruktur",
+    "Känna till vanliga arkitekturstilar och deras egenskaper",
+    "Förstå hur arkitekturval påverkar kvalitetsattribut och affärsmål"
+  ],
+  "outline": [
+    {
+      "heading": "Vad är systemarkitektur?",
+      "bullets": [
+        "Bygger upp systemets generella form",
+        "Beskriver datorer, program, processer och deras relationer",
+        "Delar upp systemets kodbas i moduler, ramverk och API:er"
+      ]
+    },
+    {
+      "heading": "Arkitekturell modellering",
+      "bullets": [
+        "Förstå systemet",
+        "Skapa ritning för konstruktion",
+        "Analysera beroenden och återanvändning",
+        "Resonera kring framtida förändringar",
+        "Stödja beslut och riskhantering"
+      ]
+    },
+    {
+      "heading": "Vyer och modeller",
+      "bullets": [
+        "Ett system kan beskrivas med flera vyer",
+        "Varje vy visar en specifik aspekt",
+        "Kodstruktur och körningsstruktur är centrala vyer"
+      ]
+    },
+    {
+      "heading": "Körningsstruktur",
+      "bullets": [
+        "Systemets interna struktur under körning",
+        "Instanser, processer, datastrukturer och anropsvägar",
+        "Kan kräva flera vyer beroende på situation"
+      ]
+    },
+    {
+      "heading": "Kodstruktur",
+      "bullets": [
+        "Moduler och deras relationer",
+        "Paket, bibliotek, komponenter och filer",
+        "Strukturerar systemets kodbas"
+      ]
+    },
+    {
+      "heading": "Programvaruenheter och gränssnitt",
+      "bullets": [
+        "Programvaruenheter som logiska byggblock",
+        "Gränssnitt som synliga kontrakt mellan enheter",
+        "Arkitektur abstraherar bort implementation"
+      ]
+    },
+    {
+      "heading": "Systemarkitektur i agil utveckling",
+      "bullets": [
+        "Rough Design Up Front (RDUF)",
+        "Precis tillräcklig arkitektur för nuvarande och nästa sprint",
+        "Arkitekturen omarbetas vid behov"
+      ]
+    },
+    {
+      "heading": "Arkitekturdokumentation",
+      "bullets": [
+        "Modellering, analys, dokumentation och granskning",
+        "Dokumentera vyer och beroenden",
+        "Formell verifiering vid behov"
+      ]
+    },
+    {
+      "heading": "Arkitekturstilar och strategier",
+      "bullets": [
+        "Hög-nivå strukturer och mönster",
+        "Kan kombineras på olika nivåer i systemet"
+      ]
+    },
+    {
+      "heading": "Vanliga arkitekturstilar",
+      "bullets": [
+        "Pipe-and-Filter",
+        "Publish-Subscribe",
+        "Klient–Server",
+        "Peer-to-Peer",
+        "Layering",
+        "Three-/Multi-tier",
+        "Model–View–Controller (MVC)"
+      ]
+    },
+    {
+      "heading": "Kvalitetsattribut",
+      "bullets": [
+        "Sammanhållning och koppling",
+        "Modifierbarhet",
+        "Prestanda",
+        "Säkerhet",
+        "Pålitlighet och robusthet",
+        "Användbarhet",
+        "Affärsmål"
+      ]
+    }
+  ],
+  "keyConcepts": [
+    {
+      "term": "Systemarkitektur",
+      "definition": "Den övergripande strukturen hos ett system, inklusive dess komponenter, relationer och principer för deras samverkan."
+    },
+    {
+      "term": "Arkitekturell vy",
+      "definition": "En modell som visar en specifik aspekt av systemet, till exempel kodstruktur eller körningsstruktur."
+    },
+    {
+      "term": "Programvaruenhet",
+      "definition": "En del av ett system som kan betraktas som en enhet utifrån sin roll, till exempel modul eller komponent."
+    },
+    {
+      "term": "Gränssnitt",
+      "definition": "Den del av en programvaruenhet som exponeras och används av andra enheter."
+    },
+    {
+      "term": "Sammanhållning (cohesion)",
+      "definition": "Hur väl de olika delarna i en enhet hör ihop."
+    },
+    {
+      "term": "Koppling (coupling)",
+      "definition": "Hur starkt beroende två enheter har av varandra."
+    },
+    {
+      "term": "Modifierbarhet",
+      "definition": "Hur lätt det är att ändra ett system utan att påverka många andra delar."
+    }
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "lecture-04_Systemarkitektur.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "L04-C01",
+      "text": "Systemarkitektur beskriver systemets övergripande struktur och hur komponenter, gränssnitt och relationer organiseras."
+    },
+    {
+      "chunkId": "L04-C02",
+      "text": "Arkitekturell modellering används för att förstå systemet, analysera beroenden, stödja beslut och resonera kring framtida förändringar."
+    },
+    {
+      "chunkId": "L04-C03",
+      "text": "Ett system kan beskrivas med flera arkitekturella vyer, där varje vy fokuserar på en specifik aspekt som kodstruktur eller körningsstruktur."
+    },
+    {
+      "chunkId": "L04-C04",
+      "text": "Arkitekturstilar som klient–server, layering och MVC erbjuder generella strukturer som kan kombineras för att bygga kompletta system."
+    },
+    {
+      "chunkId": "L04-C05",
+      "text": "Kvalitetsattribut som modifierbarhet, prestanda, säkerhet och pålitlighet påverkas direkt av arkitekturval."
+    }
+  ],
+  "updatedAt": "2026-03-09T16:45:59+01:00"
+}

@@ -1,0 +1,27 @@
+{
+  "documentId": "R05",
+  "title": "En typografisk primer",
+  "type": "typography_guide",
+  "summary": "Ett omfattande referensdokument för typografiska och språkliga konventioner i akademiska texter, inklusive referenser, citat, siffror, symboler, tabeller, figurer och layout.",
+  "topics": [
+    "Referenslistor och citering i text",
+    "Tankstreck och bindestreck",
+    "Särskrivningar",
+    "Tabeller, figurer och bilder",
+    "Sidnumrering och rubrikstruktur",
+    "IMRAD-struktur"
+  ],
+  "references": [
+    { "type": "pdf", "value": "Eklund_EnTypografiskPrimer_v2-0-4.pdf" }
+  ],
+  "chunks": [
+    {
+      "chunkId": "R05-C01",
+      "text": "Typografiska konventioner syftar till att öka läsbarhet och tydlighet i akademisk text."
+    },
+    {
+      "chunkId": "R05-C02",
+      "text": "Referenslistor ska vara konsekventa och tydligt strukturerade."
+    }
+  ]
+}

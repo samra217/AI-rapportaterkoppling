@@ -1,0 +1,51 @@
+{
+  "category": "lectures",
+  "description": "Föreläsningsmaterial för kursen, strukturerat per föreläsning.",
+  "lectures": [
+    {
+      "id": "lecture1",
+      "title": "Introduktion till systemutveckling",
+      "path": "lectures/lecture1.json"
+    },
+    {
+      "id": "lecture2",
+      "title": "Utvecklingsmetodiker",
+      "path": "lectures/lecture2.json"
+    },
+    {
+      "id": "lecture3",
+      "title": "Projekthantering och kravhantering",
+      "path": "lectures/lecture3.json"
+    },
+    {
+      "id": "lecture4",
+      "title": "Systemarkitektur",
+      "path": "lectures/lecture4.json"
+    },
+    {
+      "id": "lecture5",
+      "title": "Objektorienterad analys och design (OOAD)",
+      "path": "lectures/lecture5.json"
+    },
+    {
+      "id": "lecture6",
+      "title": "Modul- och programdesign",
+      "path": "lectures/lecture6.json"
+    },
+    {
+      "id": "lecture7",
+      "title": "Designmönster",
+      "path": "lectures/lecture7.json"
+    },
+    {
+      "id": "lecture8",
+      "title": "Refaktorering",
+      "path": "lectures/lecture8.json"
+    },
+    {
+      "id": "lecture9",
+      "title": "Testning och kvalitetssäkring",
+      "path": "lectures/lecture9.json"
+    }
+  ]
+}
