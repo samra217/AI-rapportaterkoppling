@@ -2,7 +2,7 @@
   "category": "rapport",
   "description": "Stödmaterial för akademiskt skrivande, språk, referenser och typografi.",
   "documents": [
-    { "id": "R01", "title": "Att skriva en vetenskaplig rapport", "path": "report/att_vetenskaplig_rapport.json" },
+    { "id": "R01", "title": "Att skriva en vetenskaplig rapport", "path": "report/att_skriva_vetenskaplig_rapport.json" },
     { "id": "R02", "title": "Lathund för syntaktisk analys", "path": "report/lathund_för_syntaktisk_analys.json" },
     { "id": "R03", "title": "Syntaktiska funktioner och kategorier", "path": "report/syntaktiska_funktioner_och_kategorier.json" },
     { "id": "R04", "title": "När man behöver och hur man skriver referenser", "path": "report/referenser_och_citering.json" },
@@ -11,7 +11,7 @@
     { "id": "R07", "title": "Granska ditt eget skrivande", "path": "report/granska_ditt_eget_skrivande.json"},
     { "id": "R08", "title": "Individuell rapport – struktur och innehåll", "path": "report/individuell_rapport_mall.json"},
     { "id": "R09", "title": "Återkoppling – individuell projektplan", "path": "report/aterkoppling_individuell_projektplan.json"},
-    { "id": "R10", "title": "Återkoppling – individuella rapporter", "path": "report/aterkoppling_individuella_rapporter.json"},
-    { "id": "rapportmall_individuell_rapport", "title": "Individuell rapport – komplett mall", "path": "report/rapportmall_individuell_rapport.json"}
+    { "id": "R10", "title": "Återkoppling – individuella rapporter", "path": "report/aterkoppling_individuella_rapporter.json"}
+    
 ]
 }

@@ -13,9 +13,14 @@
       "path": "lectures/lecture2.json"
     },
     {
-      "id": "lecture3",
-      "title": "Projekthantering och kravhantering",
-      "path": "lectures/lecture3.json"
+      "id": "lecture3A",
+      "title": "Projekthantering och kravhantering - Del A",
+      "path": "lectures/lecture3A.json"
+    },
+    {
+      "id": "lecture3B",
+      "title": "Projekthantering och kravhantering - Del B",
+      "path": "lectures/lecture3B.json"
     },
     {
       "id": "lecture4",
