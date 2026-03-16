@@ -36,7 +36,7 @@ async def ingest_file(
 ):
     """
     Hanterar ingestionen av en enskild JSON-fil.
-    Läser chunks, skapar embeddings och laddar upp till Pinecone.
+    Läser chunks, skapar embeddings och laddar upp till Pinecone store_embedding().
     """
     data = load_json(file_path)
     chunks = get_chunks_from_file(data)
@@ -51,37 +51,20 @@ async def ingest_file(
     texts = [chunk["text"] for chunk in chunks]
     embeddings = await embedding_service.create_embedding_batch(texts)
 
-    # Bygg upp vektorer med metadata för Pinecone
-    vectors = []
-    for chunk, embedding in zip(chunks, embeddings):
-        vectors.append({
-            "id": chunk["chunkId"],
-            "values": embedding.vector,
-            "metadata": {
-                "text": chunk["text"],
-                "chunkId": chunk["chunkId"],
-                "title": title,
-                "source": source,
-                "file": file_path.name
-            }
-        })
 
-    # Ladda upp i omgångar om 50 för att hålla oss inom Pinecones gränser
-    batch_size = 50
-    for i in range(0, len(vectors), batch_size):
-        batch = vectors[i:i + batch_size]
-
-        # TODO: Ersätt det direkta anropet nedan med retrieval_service.storeEmbedding()
-        # när SCRUM-29 är implementerat. Ska se ut ungefär så här:
-        #
-        #   for vector in batch:
-        #       retrieval_service.storeEmbedding(
-        #           document={"text": vector["metadata"]["text"], ...},
-        #           vector=vector["values"]
-        #       )
-        #
-        retrieval_service.index.upsert(vectors=batch)
-        print(f"Laddade upp chunks {i+1}–{min(i+batch_size, len(vectors))}")
+    # Ladda upp varje chunk via store_embedding() i RetrievalService (SCRUM-29)
+    for i, (chunk, embedding) in enumerate(zip(chunks, embeddings)):
+        extra_metadata = {
+            "title": title,
+            "source": source,
+            "file": file_path.name
+        }
+        retrieval_service.store_embedding(
+            id=chunk["chunkId"],
+            embedding=embedding,
+            metadata=extra_metadata
+        )
+        print(f"  Laddade upp chunk {i+1}/{len(chunks)}: {chunk['chunkId']}")
 
 async def ingest_lectures(
     embedding_service: EmbeddingService,
