@@ -1,6 +1,7 @@
 import os
 from pinecone import Pinecone, ServerlessSpec
 from dotenv import load_dotenv
+from src.embeddings.embedding_model import Embedding
 
 load_dotenv()
 
@@ -51,3 +52,31 @@ class RetrievalService:
 
         self.index = self.pc.Index(INDEX_NAME)
         print(f"Ansluten till index: {INDEX_NAME}")
+
+    
+
+    def retrieve_similar(self, embedding : Embedding, top_k:int=5):
+        #metadata kan vara tillexempel vilket betyg texten hade, vilken kurs, vilken powerpoint, osv osv
+        results = self.index.query(
+            vector=embedding.vector,
+            top_k=top_k,
+            include_metadata=True
+        )
+
+        return results
+    
+    def store_embedding(self, id :str, embedding : Embedding, metadata:dict = None):
+        #Debug metadata från embeddingmodellen, samt kan ny metadata läggas till, men behövs inte
+        full_metadata = {
+            "text": embedding.text,
+            "model":embedding.model_name,
+            "chunk_index": embedding.chunk_index
+        }
+        if metadata:
+            full_metadata.update(metadata)
+
+        self.index.upsert([{
+            "id": id,
+            "values": embedding.vector,
+            "metadata": full_metadata
+        }])
