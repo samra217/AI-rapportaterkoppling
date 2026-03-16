@@ -2,11 +2,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from message_models import MessageRequest, MessageResponse
-from models.llm import LLM
+from .llm.__init__ import create_provider
 
 
 app = FastAPI(title="AI Rapportåterkoppling API")
-llm = LLM(
+llm = create_provider(
+    provider="ollama",
     model_name = "mistral:7B",
     system_prompts={"general" : "Du är en hjälpsam AI."} #Detta ska bytas ut
 )
