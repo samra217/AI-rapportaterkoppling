@@ -1,7 +1,8 @@
 import pytest
 import asyncio
 import json
-from src.models.llm import LLM
+
+from src.llm import create_provider
 from src.message_models import MessageRequest
 
 # --- Fixtures ---
@@ -9,7 +10,7 @@ from src.message_models import MessageRequest
 @pytest.fixture
 def llm_instance():
     system_prompts = {"general": "Du är en hjälpsam AI."}
-    return LLM(model_name="mistral:7B", system_prompts=system_prompts)
+    return create_provider("ollama","mistral:7B",system_prompts=system_prompts)
 
 
 @pytest.fixture
@@ -20,7 +21,7 @@ def sample_request():
 # --- Tests for helpers ---
 
 def test_create_system_prompt_includes_context(llm_instance):
-    prompt = llm_instance.create_system_prompt("System prompt", "Här är kontexten")
+    prompt = llm_instance._build_system_prompt("System prompt", "Här är kontexten")
     assert "System prompt" in prompt
     assert "Här är kontexten" in prompt
     assert "Om svaret inte finns i kontexten" in prompt
@@ -29,7 +30,7 @@ def test_create_system_prompt_includes_context(llm_instance):
 def test_create_payload_structure(llm_instance):
     system_prompt = "Test prompt"
     text = "User text"
-    payload = llm_instance.create_payload(system_prompt, text)
+    payload = llm_instance._build_payload(system_prompt, text)
     assert payload["model"] == "mistral:7B"
     assert payload["messages"][0]["role"] == "system"
     assert payload["messages"][0]["content"] == system_prompt
@@ -74,7 +75,7 @@ async def test_stream_response_yields_tokens(monkeypatch, llm_instance, sample_r
             return MockResponse()
 
     # Patch httpx.AsyncClient
-    monkeypatch.setattr("models.llm.httpx.AsyncClient", MockClient)
+    monkeypatch.setattr("src.llm.ollama_provider.httpx.AsyncClient", MockClient)
 
     context = []
     tokens = []
@@ -123,7 +124,7 @@ async def test_stream_response_done_signal(monkeypatch, llm_instance, sample_req
             return MockResponse()
 
     # Patch httpx.AsyncClient
-    monkeypatch.setattr("models.llm.httpx.AsyncClient", MockClient)
+    monkeypatch.setattr("src.llm.ollama_provider.httpx.AsyncClient", MockClient)
 
     async for chunk in llm_instance.stream_response(
         text=sample_request.text,
