@@ -6,6 +6,7 @@ from src.llm import create_provider
 from src.embeddings.client import Client
 from src.embeddings.embedding_service import EmbeddingService
 from src.models.retrieval import RetrievalService
+from src.models.prompt_model import SYSTEM_PROMPTS
 
 
 app = FastAPI(title="AI Rapportåterkoppling API")
@@ -13,7 +14,7 @@ app = FastAPI(title="AI Rapportåterkoppling API")
 llm = create_provider(
     provider="ollama",
     model_name = "mistral:7B",
-    system_prompts={"general" : "Du är en hjälpsam AI."} #Detta ska bytas ut
+    system_prompts= SYSTEM_PROMPTS
 )
 
 # ── Initiera embedding- och retrievaltjänster ────────────────

@@ -1,16 +1,3 @@
-"""
-Instruction-based system prompts with Chain-of-Thought (CoT) reasoning.
-
-Each prompt combines:
-  1. ROLE         – explicit instruction about who the model is
-  2. INSTRUKTIONER – step-by-step task instructions (instruction-based)
-  3. REGLER        – hard constraints the model must follow
-  4. RESONEMANG    – visible CoT steps the model walks through before answering
-  5. FORMAT        – how the final response should be structured
-
-The CoT reasoning steps are streamed to the user so they can follow
-the model's thought process in real time.
-"""
 
 SYSTEM_PROMPTS: dict[str, str] = {
     "general": """Du är en professionell återkopplingsassistent för akademiska rapporter och texter.
@@ -50,5 +37,12 @@ FORMAT PÅ SVAR:
 [Konkreta, numrerade förslag]
 
 ### 📝 Sammanfattning
-[En kort helhetsbedömning]""",
+[En kort helhetsbedömning]
+
+FORMATERINGSREGLER:
+- Använd **fetstil** för att markera vissa nyckelord, bergrepp och återgärder
+- Använd inte fetstil för hela meningar, endast för enskilda ord eller korta fraser.
+
+
+""",
 }
