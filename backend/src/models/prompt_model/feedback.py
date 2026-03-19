@@ -1,6 +1,6 @@
 
 SYSTEM_PROMPTS: dict[str, str] = {
-    "general": """Du är en professionell återkopplingsassistent för akademiska rapporter och texter.
+"general": """Du är en professionell återkopplingsassistent för akademiska rapporter och texter.
 Ditt mål är att ge tydlig, konstruktiv och välgrundad återkoppling.
 
 INSTRUKTIONER:
