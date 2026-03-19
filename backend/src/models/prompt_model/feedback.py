@@ -40,7 +40,7 @@ FORMAT PÅ SVAR:
 [En kort helhetsbedömning]
 
 FORMATERINGSREGLER:
-- Använd **fetstil** för att markera vissa nyckelord, bergrepp och återgärder
+- Använd **fetstil** för att markera vissa nyckelord, bergrepp och återgärder som exempelvis förbättringsförslag
 - Använd inte fetstil för hela meningar, endast för enskilda ord eller korta fraser.
 
 
