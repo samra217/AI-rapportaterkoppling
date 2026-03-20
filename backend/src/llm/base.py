@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import AsyncGenerator
-from src.models.prompt_model import PromptBuilder
+from models.prompt_model import PromptBuilder
 
 
 class BaseLLMProvider(ABC):

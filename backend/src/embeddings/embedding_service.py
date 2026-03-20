@@ -1,5 +1,5 @@
-from src.embeddings.embedding_model import Embedding
-from src.embeddings.client import Client
+from .embedding_model import Embedding
+from .client import Client
 
 
 class EmbeddingService:

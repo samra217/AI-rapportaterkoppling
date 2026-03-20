@@ -1,7 +1,7 @@
 import os
 from pinecone import Pinecone, ServerlessSpec
 from dotenv import load_dotenv
-from src.embeddings.embedding_model import Embedding
+from embeddings.embedding_model import Embedding
 
 load_dotenv()
 
