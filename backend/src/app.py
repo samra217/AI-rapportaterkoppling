@@ -55,15 +55,19 @@ async def generate_feedback(request : MessageRequest) -> StreamingResponse:
 
         # Steg 2: Använd den första vektorn för att söka efter liknande chunks i Pinecone
         yield f"data: {json.dumps({'type': 'status', 'message': 'Söker efter relevant kursinformation...'})}\n\n"
-        query_embedding = embeddings[0]
-        results = _retrieval_service.retrieve_similar(query_embedding, top_k=10)
+        results = []
+        for embedding in embeddings:
+            results.append(_retrieval_service.retrieve_similar(embedding=embedding, top_k=5))
+        #query_embedding = embeddings[0]
+        #results = _retrieval_service.retrieve_similar(query_embedding, top_k=10)
         print(results)
 
         # Steg 3: Extrahera texten ur Pinecone-resultaten och bygg upp kontextlistan.
         yield f"data: {json.dumps({'type': 'status', 'message': 'Förbereder återkoppling...'})}\n\n"
         context = [
             match["metadata"]["text"]
-            for match in results["matches"]
+            for res in results
+            for match in res["matches"]
             if "text" in match.get("metadata", {})
         ] 
         print(context)
