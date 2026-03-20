@@ -22,11 +22,17 @@ export default function Page() {
    // Eventuellt felmeddelande som visas i chatten om något går fel
   const [error, setError] = useState<string | null>(null);
 
+  // Håller koll på vilket steg i backend-processen vi är i
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+
   async function handleSend(text: string) {
     // Lägg till användarens meddelande i chatten
     setMessages((m) => [...m, { role: "user", text }]);
     setIsLoading(true);
     setError(null);
+
+    // Sätt en initial status direkt när vi skickar requesten
+    setStatusMessage("Startar...");
 
     // Lägg till ett tomt AI-meddelande som vi fyller på med tokens
     setMessages((m) => [...m, { role: "assistant", text: "" }]);
@@ -63,6 +69,12 @@ export default function Page() {
           try {
             const data = JSON.parse(jsonStr);
 
+            // Om backend skickar vilket steg vi är i
+            if (data.type === "status") {
+              setStatusMessage(data.message);
+              continue;
+            }
+
             if (data.token) {
               // Lägg till token i det senaste AI-meddelandet
               setMessages((m) => {
@@ -76,9 +88,14 @@ export default function Page() {
                 }
                 return updated;
               });
+              continue;
             }
 
-            if (data.done) break;
+            if (data.done) {
+              setStatusMessage(null);
+              break;
+            }
+            
 
           } catch {
             continue;
@@ -88,10 +105,12 @@ export default function Page() {
     } catch (err) {
       const message = err instanceof Error ? err.message : "Något gick fel";
       setError(message);
+      setStatusMessage(null);
       // Ta bort det tomma AI-meddelandet om något gick fel
       setMessages((m) => m.filter((msg) => msg.text !== ""));
     } finally {
       setIsLoading(false);
+      setStatusMessage(null);
     }
   }
 
@@ -108,22 +127,25 @@ export default function Page() {
           ) : (
             messages.map((m, i) => (
               <div key={i} className={`message-row ${m.role}`}>
-                {/* AI-meddelande renderas med FeedbackMessage för att 
-                kunna visa formaterad text, som rubriker */}
                 {m.role === "assistant" ? (
                   <div className={`message-bubble ${m.role}`}>
-                    <FeedbackMessage
-                      text={m.text}
-                      isLoading={isLoading && i === messages.length - 1}
-                    />
+                    {/* Visa aktuellt steg från backend innan första AI-texten kommit */}
+                    {isLoading && i === messages.length - 1 && !m.text ? (
+                      statusMessage
+                    ) : (
+                      <FeedbackMessage
+                        text={m.text}
+                        isLoading={isLoading && i === messages.length - 1}
+                      />
+                    )}
                   </div>
                 ) : (
-                  // vanliga användarmeddelande visas som vanlig text
+                  // Vanliga användarmeddelanden visas som vanlig text
                   <div className={`message-bubble ${m.role}`}>
                     {m.text}
                   </div>
                 )}
-            </div>
+              </div>
             ))
           )}
 

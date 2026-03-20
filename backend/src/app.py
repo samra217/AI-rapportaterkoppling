@@ -6,6 +6,7 @@ from src.llm import create_provider
 from src.embeddings.client import Client
 from src.embeddings.embedding_service import EmbeddingService
 from src.models.retrieval import RetrievalService
+import json
 from src.models.prompt_model import SYSTEM_PROMPTS
 
 
@@ -46,23 +47,31 @@ async def generate_feedback(request : MessageRequest) -> StreamingResponse:
      via embeddingmodellen och streamar tillbaka AI-genererad återkoppling via SSE
 
     """
-    # Steg 1: Omvandla användarens text till en embedding-vektor
-    embeddings = await _embedding_service.embed_full_text(request.text)
 
-    # Steg 2: Använd den första vektorn för att söka efter liknande chunks i Pinecone
-    query_embedding = embeddings[0]
-    results = _retrieval_service.retrieve_similar(query_embedding, top_k=5)
+    async def event_stream():
+        # Steg 1: Omvandla användarens text till en embedding-vektor
+        yield f"data: {json.dumps({'type': 'status', 'message': 'Analyserar texten...'})}\n\n"
+        embeddings = await _embedding_service.embed_full_text(request.text)
 
-    # Steg 3: Extrahera texten ur Pinecone-resultaten och bygg upp kontextlistan.
-    context = [
-        match["metadata"]["text"]
-        for match in results["matches"]
-        if "text" in match.get("metadata", {})
-    ] 
+        # Steg 2: Använd den första vektorn för att söka efter liknande chunks i Pinecone
+        yield f"data: {json.dumps({'type': 'status', 'message': 'Söker efter relevant kursinformation...'})}\n\n"
+        query_embedding = embeddings[0]
+        results = _retrieval_service.retrieve_similar(query_embedding, top_k=5)
+
+        # Steg 3: Extrahera texten ur Pinecone-resultaten och bygg upp kontextlistan.
+        yield f"data: {json.dumps({'type': 'status', 'message': 'Förbereder återkoppling...'})}\n\n"
+        context = [
+            match["metadata"]["text"]
+            for match in results["matches"]
+            if "text" in match.get("metadata", {})
+        ] 
+        yield f"data: {json.dumps({'type': 'status', 'message': 'Genererar svar...'})}\n\n"
+        async for chunk in llm.stream_response(request.text, context, request.feedback_type):
+            yield chunk
 
     # Steg 4: Skicka text + kontext till LLM och streama svaret till frontend
     return StreamingResponse(
-        llm.stream_response(request.text, context, request.feedback_type),
+        event_stream(),
         media_type = "text/event-stream",
         headers={
             "Cache-Control": "no-cache",
