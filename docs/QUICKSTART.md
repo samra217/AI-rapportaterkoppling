@@ -1,9 +1,9 @@
-# Snabbstart - AILin med Next.js
+# Snabbstart
 
 ## Förutsättningar
 
-- [ ] **Node.js 18+**: https://nodejs.org/
-- [ ] **Python 3.12+**: https://python.org/
+- [ ] **Next.js 14+**: https://nextjs.org/
+- [ ] **Python 3.12-**: https://python.org/
 - [ ] **Ollama**: https://ollama.com/
 - [ ] **Git**: https://git-scm.com/
 
@@ -37,17 +37,17 @@ curl -fsSL https://ollama.com/install.sh | sh
 **Windows:**
 Ladda ner installer från https://ollama.com/download
 
-### Starta Ollama (håll detta terminalfönster öppet) BEHÖVS EJ PÅ WINDOWS
+### Starta Ollama (håll detta terminalfönster öppet) WINDOWS SERVAR AUTOMATISKT, INGET KOMMANDO BEHÖVS
 
 ```bash
 ollama serve
 ```
 
-### Ladda ner Ministral-3(nytt terminalfönster)
+### Ladda ner ollamamodeller(nytt terminalfönster)
 
 ```bash
 ollama pull mistral:7B
-ollama pull ministral-3:14B
+ollama pull qwen3-embedding:4B
 ```
 
 ---
@@ -94,18 +94,6 @@ npm run dev
 
 Frontend körs på **http://localhost:3000**
 
----
-
-## ✅ Testa!
-
-1. Öppna http://localhost:3000
-2. Klistra in testtext
-3. Klicka "Få återkoppling"
-4. Vänta 5-10 sekunder
-5. Se resultatet!
-
----
-
 ## Körande system
 
 Tre terminalfönster:
@@ -114,28 +102,6 @@ Tre terminalfönster:
 Terminal 1: ollama serve          (Port 11434)
 Terminal 2: python app.py         (Port 8000)
 Terminal 3: npm run dev           (Port 3000)
-```
-
----
-
-## Vanliga problem
-
-### "Connection refused"
-
-→ Kontrollera att backend körs: `curl http://localhost:8000`
-
-### "Model not found"
-
-→ Kontrollera: `ollama list`
-→ Om Ministral-3 saknas: `ollama pull ministral-3:14B`
-
-### Port redan används
-
-**Mac/Linux:**
-
-```bash
-lsof -ti:3000 | xargs kill -9  # Frontend
-lsof -ti:8000 | xargs kill -9  # Backend
 ```
 
 ---

@@ -1,28 +1,24 @@
-# AI-baserad återkoppling för akademiskt skrivande
+# AI-baserad återkoppling för akademiskt skrivande - Ett kandidatprojekt inom kursen TNM094 vid Linköpings universitet.
 
-Ett system för att ge studenter återkoppling på akademiska texter med hjälp av open-source språkmodeller.
-
-## 📋 Om projektet
-
-Ett kandidatprojekt inom kursen TNM094 vid Linköpings universitet. Systemet ger återkoppling på svenska medietekniska kandidatrapporter genom att använda lokalt körda open-source språkmodeller.
+Detta är ett system som är skapat för att ge återkoppling på akademiska texter genom användning av en RAG-pipeline. Det ska till en början använda open-source modeller, men systemet är modulärt och kan bytas ut mot en extern API och fortfarande använda samma pipeline.
 
 ### Funktioner
 
-- Ladda upp akademiska texter (.txt, .md, PDF)
+- Ladda upp akademiska texter (.txt)
 - Få återkoppling på språkbruk och struktur
 - Visualisering av återkoppling i kontext till texten
-- Körs lokalt utan externa API-kostnader
 
-## 🏗️ Systemarkitektur
+## Systemarkitektur
 
 Systemet består av:
+
 - **Frontend**: Next.js 14 + TypeScript + React
 - **Backend**: Python FastAPI REST API
 - **Språkmodell**: Mistral-7B via Ollama
 - **Embeddingmodell**: Qwen3-embedding via Ollama
-- **Vektordatabas**: Pineconde via API
+- **Vektordatabas**: Pinecone via API
 
-## 🚀 Kom igång
+## Kom igång
 
 ### Krav
 
@@ -45,11 +41,16 @@ npm install
 # Installera backend
 cd ../backend
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+#MacOS
+source venv/bin/activate
+#Windows
+venv\Scripts\activate
+
 pip install -r requirements.txt
 
 # Installera Ollama och ladda ner modell
 ollama pull mistral:7B
+ollama pull qwen3-embedding:4B
 ```
 
 ### Kör utvecklingsmiljö
@@ -60,7 +61,11 @@ ollama serve
 
 # Terminal 2: Starta backend
 cd backend
+#MacOS
 source venv/bin/activate
+#Windows
+venv\Scripts\activate
+
 python app.py
 
 # Terminal 3: Starta frontend
@@ -73,22 +78,27 @@ npm run dev
 ## 📁 Projektstruktur
 
 ```
-ailin-project/
-├── frontend/          # Next.js frontend
-│   ├── app/           # Next.js 14 App Router
-│   ├── components/    # React komponenter
+AI-rapportaterkoppling/
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── styles/
 │   └── package.json
-├── backend/           # Python backend
-│   ├── app.py
+├── backend/
 │   ├── requirements.txt
-│   └── tests/
+│   ├── tests/
+│   ├── src/
+│       ├── app.py
+│       ├── llm/
+│       ├── embeddings/
+│       ├── models/
 ├── docs/              # Dokumentation
 │   ├── ARCHITECTURE.md
 │   └── API.md
 └── README.md
 ```
 
-## 🧪 Testning
+## Testning
 
 ```bash
 # Backend-tester
@@ -100,18 +110,19 @@ cd frontend
 npm test
 ```
 
-## 📚 Dokumentation
+## Dokumentation
 
 - [Systemarkitektur](docs/ARCHITECTURE.md)
 - [API-dokumentation](docs/API.md)
 - [Snabbstart](docs/QUICKSTART.md)
 
-## 👥 Team
+## Team
 
-- [Ditt namn]
-- [Teammedlem 2]
-- [Teammedlem 3]
+- Samuel Swahn Rasch
+- Aya Sinjab
+- Jesper Treutiger Milén
+- Sofia Lundström
 
-## 📄 Licens
+## Licens
 
 Detta projekt är utvecklat som en del av kursen TNM094 vid Linköpings universitet.
