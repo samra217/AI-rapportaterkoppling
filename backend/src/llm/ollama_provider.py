@@ -20,7 +20,7 @@ class OllamaProvider(BaseLLMProvider):
         context: list[str],
         feedback_type: str,
     ) -> AsyncGenerator[str, None]:
-        system_prompt = self._resolve_system_prompt(context, feedback_type)
+        system_prompt = self.prompt_builder.get_system_prompt(feedback_type, context)
         payload = self._build_payload(system_prompt, text)
 
         async with httpx.AsyncClient(timeout=120.0) as client:
