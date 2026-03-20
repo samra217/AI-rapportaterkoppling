@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ChatInput from "../components/ChatInput";
+import FeedbackMessage from "../components/FeedbackMessage";
 
 type Message = {
   role: "user" | "assistant";
@@ -126,20 +127,28 @@ export default function Page() {
           ) : (
             messages.map((m, i) => (
               <div key={i} className={`message-row ${m.role}`}>
-                <div className={`message-bubble ${m.role}`}>
-                  {/* Om AI-svaret ännu inte har börjat komma visas istället aktuellt steg från backend */}
-                  {m.role === "assistant" && i === messages.length - 1 && isLoading && !m.text
-                    ? statusMessage
-                    : m.text}
-
-                  {/* Visa blinkande cursor medan AI skriver */}
-                  {m.role === "assistant" && isLoading && i === messages.length - 1 && (
-                    <span className="cursor">▍</span>
-                  )}
-                </div>
+                {m.role === "assistant" ? (
+                  <div className={`message-bubble ${m.role}`}>
+                    {/* Visa aktuellt steg från backend innan första AI-texten kommit */}
+                    {isLoading && i === messages.length - 1 && !m.text ? (
+                      statusMessage
+                    ) : (
+                      <FeedbackMessage
+                        text={m.text}
+                        isLoading={isLoading && i === messages.length - 1}
+                      />
+                    )}
+                  </div>
+                ) : (
+                  // Vanliga användarmeddelanden visas som vanlig text
+                  <div className={`message-bubble ${m.role}`}>
+                    {m.text}
+                  </div>
+                )}
               </div>
             ))
           )}
+
           {/* Visa felmeddelande om något gick fel */}
           {error && (
             <div className="error-message">
