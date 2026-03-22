@@ -1,20 +1,20 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
-from src.message_models import MessageRequest, MessageResponse
-from src.llm import create_provider
-from src.embeddings.client import Client
-from src.embeddings.embedding_service import EmbeddingService
-from src.models.retrieval import RetrievalService
+from message_models import MessageRequest, MessageResponse
+from llm import create_provider
+from embeddings.client import Client
+from embeddings.embedding_service import EmbeddingService
+from models.retrieval import RetrievalService
 import json
-from src.models.prompt_model import SYSTEM_PROMPTS
+from models.prompt_model import SYSTEM_PROMPTS
 
 
 app = FastAPI(title="AI Rapportåterkoppling API")
 # ── Initiera LLM-provider ────────────────────────────────────
 llm = create_provider(
     provider="ollama",
-    model_name = "mistral:7B",
+    model_name = "ministral-3:14B",
     system_prompts= SYSTEM_PROMPTS
 )
 
@@ -55,16 +55,22 @@ async def generate_feedback(request : MessageRequest) -> StreamingResponse:
 
         # Steg 2: Använd den första vektorn för att söka efter liknande chunks i Pinecone
         yield f"data: {json.dumps({'type': 'status', 'message': 'Söker efter relevant kursinformation...'})}\n\n"
-        query_embedding = embeddings[0]
-        results = _retrieval_service.retrieve_similar(query_embedding, top_k=5)
+        results = []
+        for embedding in embeddings:
+            results.append(_retrieval_service.retrieve_similar(embedding=embedding, top_k=5))
+        #query_embedding = embeddings[0]
+        #results = _retrieval_service.retrieve_similar(query_embedding, top_k=10)
+        print(results)
 
         # Steg 3: Extrahera texten ur Pinecone-resultaten och bygg upp kontextlistan.
         yield f"data: {json.dumps({'type': 'status', 'message': 'Förbereder återkoppling...'})}\n\n"
         context = [
             match["metadata"]["text"]
-            for match in results["matches"]
+            for res in results
+            for match in res["matches"]
             if "text" in match.get("metadata", {})
         ] 
+        print(context)
         yield f"data: {json.dumps({'type': 'status', 'message': 'Genererar svar...'})}\n\n"
         async for chunk in llm.stream_response(request.text, context, request.feedback_type):
             yield chunk
@@ -89,3 +95,11 @@ async def recieve_message(request: MessageRequest) -> MessageResponse:
         status="received",
         message=f"Message recieved: {request.text}"
     )
+
+
+
+if __name__ == "__main__":
+    import uvicorn
+    print("🚀 Starting system backend with streaming support...")
+    print("📡 Server-Sent Events enabled for real-time feedback")
+    uvicorn.run(app, host="0.0.0.0", port=8000)
