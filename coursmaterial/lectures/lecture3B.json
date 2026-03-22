@@ -1,0 +1,148 @@
+{
+  "lectureId": "L03B",
+  "title": "Kravhantering och kundkontakt",
+  "courseCode": "TNM094",
+  "summary": "Föreläsningen behandlar kravhantering som disciplin med fokus på att förstå problemet snarare än lösningen. Den tar upp hur krav samlas in, analyseras, prioriteras och dokumenteras, hur konflikter hanteras samt hur krav uttrycks och hanteras i både traditionell och agil utveckling.",
+  "learningObjectives": [
+    "Förstå syftet med kravhantering",
+    "Förstå hur krav, behov och planer synkroniseras",
+    "Känna till metoder för elicitation och intressentanalys",
+    "Kunna skilja mellan olika typer av krav",
+    "Förstå vikten av testbara och mätbara krav",
+    "Förstå hur krav hanteras i agil utveckling"
+  ],
+  "outline": [
+    {
+      "heading": "Syftet med kravhantering",
+      "bullets": [
+        "Synkronisera krav, behov och plan",
+        "Förstå vad systemet ska göra",
+        "Fokus på problemet, inte lösningen"
+      ]
+    },
+    {
+      "heading": "Elicitation",
+      "bullets": [
+        "Intervjuer och observationer",
+        "Dokumentstudier",
+        "Gruppdiskussioner och brainstorming",
+        "Domänspecifika tekniker"
+      ]
+    },
+    {
+      "heading": "Intressenter och intervjuer",
+      "bullets": [
+        "Kund, slutanvändare och experter",
+        "Aktivt lyssnande",
+        "Funktionella och icke-funktionella behov"
+      ]
+    },
+    {
+      "heading": "Konflikter och prioritering",
+      "bullets": [
+        "Inkompatibla krav och behov",
+        "Förhandling och objektiva kriterier",
+        "Prioritering som tvingar fram val"
+      ]
+    },
+    {
+      "heading": "Modellering och prototypning",
+      "bullets": [
+        "Mock-ups och partiell funktionalitet",
+        "Stöd för prioritering och tydliggörande"
+      ]
+    },
+    {
+      "heading": "Detaljnivå och dokumentation",
+      "bullets": [
+        "Balans mellan för lite och för mycket detalj",
+        "Ett krav per post",
+        "Undvik korsreferenser"
+      ]
+    },
+    {
+      "heading": "Krav i agil utveckling",
+      "bullets": [
+        "Poster (stories) och uppgifter",
+        "Backloggar och prioritering",
+        "Gradvis förfining av krav"
+      ]
+    },
+    {
+      "heading": "Olika typer av krav",
+      "bullets": [
+        "Funktionella krav",
+        "Kvalitetskrav",
+        "Processkrav",
+        "Designkrav"
+      ]
+    },
+    {
+      "heading": "Testbarhet och mätbarhet",
+      "bullets": [
+        "Mätbara kvalitetskrav",
+        "Undvik vaga formuleringar",
+        "Koppling mellan krav och test"
+      ]
+    },
+    {
+      "heading": "Kravmodellering",
+      "bullets": [
+        "Text, diagram och modeller",
+        "ER-diagram, UML, sekvensdiagram",
+        "Dokumentera problem, inte lösningar"
+      ]
+    }
+  ],
+  "keyConcepts": [
+    {
+      "term": "Kravhantering",
+      "definition": "Processen att identifiera, analysera, dokumentera och hantera krav på ett system."
+    },
+    {
+      "term": "Elicitation",
+      "definition": "Insamling av information om krav och behov från intressenter och andra källor."
+    },
+    {
+      "term": "Intressent",
+      "definition": "En person eller organisation som påverkar eller påverkas av systemet."
+    },
+    {
+      "term": "Funktionella krav",
+      "definition": "Krav som beskriver vilken funktionalitet systemet ska ha."
+    },
+    {
+      "term": "Kvalitetskrav",
+      "definition": "Krav som beskriver hur väl systemet ska fungera, till exempel prestanda och användbarhet."
+    },
+    {
+      "term": "Testbarhet",
+      "definition": "Ett kravs möjlighet att verifieras genom test eller mätning."
+    }
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "lecture-03b_Kravhantering.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "L03B-C01",
+      "text": "Syftet med kravhantering är att synkronisera kundens krav, intressenters behov och utvecklarnas plan för att förstå problemet som ska lösas."
+    },
+    {
+      "chunkId": "L03B-C02",
+      "text": "Elicitation innebär att samla in krav genom intervjuer, observationer, dokumentstudier och gruppdiskussioner."
+    },
+    {
+      "chunkId": "L03B-C03",
+      "text": "Krav kan vara funktionella, kvalitetsrelaterade, processrelaterade eller designrelaterade och behöver vara testbara och mätbara."
+    },
+    {
+      "chunkId": "L03B-C04",
+      "text": "I agil utveckling hanteras krav i backloggar där de viktigaste kraven prioriteras och förfinas successivt."
+    }
+  ],
+  "updatedAt": "2026-03-09T16:45:59+01:00"
+}

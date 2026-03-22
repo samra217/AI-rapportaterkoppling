@@ -1,0 +1,35 @@
+{
+  "documentId": "R02",
+  "title": "Lathund för syntaktisk analys",
+  "type": "linguistic_analysis_guide",
+  "summary": "En praktisk handledning i hur syntaktisk analys kan genomföras, med fokus på funktionsanalys av satser och fraser. Dokumentet beskriver skillnaden mellan strukturell och funktionell analys samt ger en steg-för-steg-algoritm för analys.",
+  "keyConcepts": [
+    "Huvudsats och bisats",
+    "Predikat, subjekt, objekt, adverbial",
+    "Nominalfras, adjektivfras, adverbfras",
+    "Huvudord och attribut"
+  ],
+  "analysisAlgorithm": [
+    "Avgör om uttrycket är en sats",
+    "Identifiera predikatet",
+    "Tilldela syntaktiska roller",
+    "Identifiera huvudord i fraser",
+    "Analysera resterande delar rekursivt"
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "Eklund_1995_SyntaktiskAnalys.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "R02-C01",
+      "text": "En funktionsanalys beskriver vilken roll olika delar har i en sats, till exempel subjekt, predikat och objekt."
+    },
+    {
+      "chunkId": "R02-C02",
+      "text": "Syntaktisk analys kan genomföras stegvis så att endast ett fåtal enheter hanteras i varje analysnivå."
+    }
+  ]
+}

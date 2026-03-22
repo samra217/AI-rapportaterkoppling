@@ -1,0 +1,148 @@
+{
+  "lectureId": "L02",
+  "title": "Utvecklingsmetodiker och utvecklingsmodeller",
+  "courseCode": "TNM094",
+  "summary": "Föreläsningen introducerar utvecklingsmodeller och metodiker som ett sätt att strukturera systemutveckling. Fokus ligger på varför explicita processer behövs, vilka aspekter metodiker ska stödja (gemensam förståelse, överblick, process-anpassning), samt centrala avvägningar mellan kontroll och flexibilitet. Föreläsningen går igenom designstrategier (BDUF/RDUF/emergent), analys-paralys, linjära modeller (vattenfall och modifierad vattenfall), iterativa modeller (Unified Process), agila värderingar och Scrum, samt att metodiker ofta kombineras.",
+  "learningObjectives": [
+    "Förstå syftet med explicita utvecklingsprocesser och vad de innehåller (faser, milstolpar, leverabler)",
+    "Kunna resonera om metodval utifrån kontroll kontra flexibilitet",
+    "Förstå skillnader mellan linjära, iterativa och agila modeller",
+    "Känna till centrala begrepp: BDUF/RDUF/emergent design och analys-paralys",
+    "Förstå grunderna i Scrum (backlog, sprintar, roller och ceremonier)",
+    "Förstå att metodiker kan kombineras och anpassas per projekt"
+  ],
+  "outline": [
+    {
+      "heading": "Utvecklingsprocesser och metodikens syfte",
+      "bullets": [
+        "Explicita processer: organiserade aktiviteter för att uppfylla mål med låg overhead",
+        "Guidande principer och ramar: vad ska göras, när och hur",
+        "Vanliga faser, milstenar och leverabler"
+      ]
+    },
+    {
+      "heading": "Viktiga aspekter för metodiken",
+      "bullets": [
+        "Skapa gemensam förståelse för arbetet",
+        "Skapa överblick för att hitta inkonsekvens, redundans och saknade moment",
+        "Process-anpassning: justera processer för projektets team, schema, mål, teknik och omfattning"
+      ]
+    },
+    {
+      "heading": "Principer: kontroll och flexibilitet",
+      "bullets": [
+        "Kontroll: förutsägbarhet i vad/när/hur och kostnad",
+        "Kontroll kostar i resurser och flexibilitet",
+        "Flexibilitet: kunna anpassa sig vid förändrade förutsättningar och ny kunskap"
+      ]
+    },
+    {
+      "heading": "Design Up Front och analys-paralys",
+      "bullets": [
+        "BDUF: generell plan över hela systemet",
+        "RDUF: grov plan för fokusområden",
+        "Emergent design: design växer fram under arbetet",
+        "Analys-paralys: när planering tar över och måste tidsbegränsas"
+      ]
+    },
+    {
+      "heading": "Linjära modeller",
+      "bullets": [
+        "Vattenfallsmodell: steg-för-steg har problem när krav/design/test avslöjar brister",
+        "Modifierad vattenfallsmodell (Royce): betonar planerad testning och kundinvolvering",
+        "Linjära modeller fungerar bättre vid låg osäkerhet"
+      ]
+    },
+    {
+      "heading": "Iterativ och inkrementell modell: Unified Process (UP)",
+      "bullets": [
+        "Faser: Inception, Elaboration, Construction, Transition",
+        "Nyckelarbetsflöden: kravhantering, analys, design, implementation, testning",
+        "Hårt planerad iterativ utveckling och kan utvidgas (t.ex. RUP/OpenUP m.fl.)"
+      ]
+    },
+    {
+      "heading": "Agil utveckling och konsekvenser",
+      "bullets": [
+        "Agila värderingar: individer/interaktion, fungerande programvara, kundsamarbete, svara på förändring",
+        "“Värdera över” är inte “istället för”",
+        "Refaktorering och dokumentation är viktiga men tar tid och kan missas i praktiken"
+      ]
+    },
+    {
+      "heading": "Scrum som ramverk",
+      "bullets": [
+        "Produktbacklog: poster som beskriver efterfrågade beteenden",
+        "Sprintar: korta tidsperioder för att leverera fungerande resultat",
+        "Roller: scrum-mästare, produktägare, utvecklingsteam",
+        "Ceremonier: sprint-planering, sprint-genomgång, sprint-återblick, dagliga scrum"
+      ]
+    },
+    {
+      "heading": "Metodiker kombineras",
+      "bullets": [
+        "Metodiker kan kombineras på olika nivåer",
+        "Välj, kombinera och justera eftersom varje projekt är unikt"
+      ]
+    }
+  ],
+  "keyConcepts": [
+    {
+      "term": "Explicita utvecklingsprocesser",
+      "definition": "En organiserad sekvens av aktiviteter med principer och ramar för vad som ska göras, när och hur, ofta beskriven i faser, milstolpar och leverabler."
+    },
+    {
+      "term": "Kontroll",
+      "definition": "Förmågan att styra och förutsäga arbete och resultat: vad som görs, när och till vilken kostnad, men med en kostnad i resurser och flexibilitet."
+    },
+    {
+      "term": "Flexibilitet",
+      "definition": "Förmågan att anpassa sig under utvecklingen när förutsättningar förändras och ny kunskap uppstår."
+    },
+    {
+      "term": "BDUF / RDUF / Emergent design",
+      "definition": "Tre designstrategier: omfattande planering tidigt (BDUF), grov planering för fokus (RDUF) och design som växer fram under arbetet (emergent)."
+    },
+    {
+      "term": "Analys-paralys",
+      "definition": "När planering och analys fortsätter utan att man går över till byggande/test, vilket ofta hanteras genom att tidsbegränsa analysen."
+    },
+    {
+      "term": "Unified Process (UP)",
+      "definition": "En iterativ process med faserna inception, elaboration, construction och transition och fokus på arbetsflöden som krav, design, implementation och testning."
+    },
+    {
+      "term": "Agil utveckling",
+      "definition": "Ett angreppssätt som värderar individer och interaktion, fungerande programvara, kundsamarbete och anpassning till förändring."
+    },
+    {
+      "term": "Scrum",
+      "definition": "Ett agilt ramverk där krav hanteras i en backlog och arbetet utförs i sprintar med tydliga roller och möten."
+    }
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "lecture-02_Utvecklingsmetodiker.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "L02-C01",
+      "text": "En explicit utvecklingsprocess är en organiserad sekvens av aktiviteter med principer och ramar för vad som ska göras, när och hur, ofta med faser, milstolpar och leverabler."
+    },
+    {
+      "chunkId": "L02-C02",
+      "text": "Metodval handlar ofta om en balans mellan kontroll och flexibilitet: kontroll ger förutsägbarhet men kostar flexibilitet, medan flexibilitet behövs när ny kunskap och förändrade förutsättningar uppstår."
+    },
+    {
+      "chunkId": "L02-C03",
+      "text": "Designstrategier kan vara Big Design Up Front (detaljerad planering tidigt), Rough Design Up Front (grov plan för fokus) eller emergent design där design växer fram under arbetets gång. För mycket planering kan leda till analys-paralys."
+    },
+    {
+      "chunkId": "L02-C04",
+      "text": "Scrum är ett agilt ramverk där krav hanteras i en produktbacklog och utveckling sker i sprintar med roller (produktägare, scrum-mästare, utvecklingsteam) och ceremonier som sprint-planering, genomgång och återblick."
+    }
+  ],
+  "updatedAt": "2026-03-09T16:45:59+01:00"
+}

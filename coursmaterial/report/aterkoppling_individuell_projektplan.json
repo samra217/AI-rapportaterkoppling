@@ -1,0 +1,26 @@
+{
+  "documentId": "R09",
+  "title": "Återkoppling – individuell projektplan",
+  "type": "feedback_guide",
+  "summary": "Återkoppling och vägledning för individuella projektplaner med fokus på motivering, frågeställningar, standardval, utvecklingsmetodik, tidsplanering och kvalitetssäkring.",
+  "keyThemes": [
+    "motivering av val",
+    "självbärande frågeställningar",
+    "koppling mellan arkitektur och tidsplan",
+    "standarder och alternativanalys",
+    "kvalitetssäkring kopplad till process"
+  ],
+  "references": [
+    { "type": "pdf", "value": "lecture-x_individuell_projektplan_återkoppling_Daniel.pdf" }
+  ],
+  "chunks": [
+    {
+      "chunkId": "R09-C01",
+      "text": "En bra projektplan motiverar val genom att beskriva förutsättningar, alternativ och kriterier."
+    },
+    {
+      "chunkId": "R09-C02",
+      "text": "Tidsplanen bör härledas från systemets arkitektur och dess komponenter."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "documentId": "R06",
+  "title": "Komplement till Typografisk Primer",
+  "type": "language_review_guide",
+  "summary": "Ett kompletterande dokument med fokus på vanliga språkliga och typografiska problem i tekniska och vetenskapliga texter, baserat på språkgranskning av studentarbeten.",
+  "topics": [
+    "Tempuskonsekvens",
+    "Satsradningar och ofullständiga satser",
+    "Referenser i brödtext",
+    "Enheter, siffror och mått",
+    "Vanliga typografiska misstag"
+  ],
+  "references": [
+    { "type": "pdf", "value": "Eklund_2020_KomplementTillTypografiskPrimer.pdf" }
+  ],
+  "chunks": [
+    {
+      "chunkId": "R06-C01",
+      "text": "Språklig konsekvens och korrekt typografi är avgörande för läsbarheten i tekniska texter."
+    },
+    {
+      "chunkId": "R06-C02",
+      "text": "Referenser ska integreras i texten och inte stå isolerade."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "lectureId": "L07",
+  "title": "Designmönster",
+  "courseCode": "TNM094",
+  "summary": "Föreläsningen introducerar ett urval av designmönster som ofta används i systemutveckling, särskilt inom medietekniska och interaktiva system. Fokus ligger på hur designmönster kan användas för att strukturera kod, minska koppling, öka återanvändbarhet samt hantera komplexitet, synkronisering och kommunikation mellan objekt.",
+  "learningObjectives": [
+    "Förstå vad designmönster är och varför de används",
+    "Känna till syfte, struktur samt för- och nackdelar med vanliga designmönster",
+    "Förstå skillnaden mellan strukturella, beteendemässiga och samtidighetsrelaterade mönster",
+    "Kunna resonera kring när ett designmönster är lämpligt att använda"
+  ],
+  "outline": [
+    {
+      "heading": "Vad är designmönster?",
+      "bullets": [
+        "Återkommande lösningar på vanliga designproblem",
+        "Generella och återanvändbara strukturer",
+        "Vanliga inom multimedia-, GUI- och interaktiva system"
+      ]
+    },
+    {
+      "heading": "Facade",
+      "bullets": [
+        "Förenklar ett komplext gränssnitt",
+        "Skapar svag koppling mellan klient och subsystem",
+        "Kan användas i lager-arkitekturer"
+      ]
+    },
+    {
+      "heading": "Composite",
+      "bullets": [
+        "Behandlar sammansatta och individuella objekt likvärdigt",
+        "Möjliggör hierarkiska objektstrukturer",
+        "Kan bli över-generell"
+      ]
+    },
+    {
+      "heading": "Decorator",
+      "bullets": [
+        "Utvidgar objekts beteende dynamiskt",
+        "Alternativ till omfattande arv",
+        "Många små objekt kan försvåra förståelse"
+      ]
+    },
+    {
+      "heading": "Synkroniseringsmönster",
+      "bullets": [
+        "Scoped Lock (Guard)",
+        "Thread-safe Interface",
+        "Thread-safe Facade"
+      ]
+    },
+    {
+      "heading": "Active Object",
+      "bullets": [
+        "Asynkrona anrop till CPU-intensiva metoder",
+        "Förenklar synkronisering av delade resurser",
+        "Kan försvåra felsökning"
+      ]
+    },
+    {
+      "heading": "Mediator",
+      "bullets": [
+        "Samlar kommunikationslogik i en central komponent",
+        "Minskar koppling mellan objekt",
+        "Risk för komplex centraliserad klass"
+      ]
+    },
+    {
+      "heading": "Observer (Publish–Subscribe)",
+      "bullets": [
+        "Notifierar beroende objekt vid förändring",
+        "Minskar direktkoppling",
+        "Risk för många och svårspårade uppdateringar"
+      ]
+    }
+  ],
+  "keyConcepts": [
+    {
+      "term": "Designmönster",
+      "definition": "Beprövade, återanvändbara lösningar på återkommande problem i mjukvarudesign."
+    },
+    {
+      "term": "Facade",
+      "definition": "Ett strukturellt mönster som ger ett förenklat gränssnitt till ett komplext subsystem."
+    },
+    {
+      "term": "Composite",
+      "definition": "Ett strukturellt mönster som tillåter att sammansatta och enkla objekt behandlas lika."
+    },
+    {
+      "term": "Decorator",
+      "definition": "Ett strukturellt mönster som dynamiskt utökar ett objekts beteende utan arv."
+    },
+    {
+      "term": "Observer",
+      "definition": "Ett beteendemönster där objekt notifieras automatiskt vid förändringar i ett subjekt."
+    },
+    {
+      "term": "Mediator",
+      "definition": "Ett beteendemönster som centraliserar kommunikation mellan objekt."
+    },
+    {
+      "term": "Active Object",
+      "definition": "Ett samtidighetsmönster som separerar metodanrop från exekvering för ökad parallellism."
+    }
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "lecture-07_Designmönster.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "L07-C01",
+      "text": "Designmönster är återkommande lösningar på vanliga problem i mjukvarudesign och används för att strukturera kod och minska komplexitet."
+    },
+    {
+      "chunkId": "L07-C02",
+      "text": "Facade-mönstret ger ett förenklat gränssnitt till ett komplext subsystem och minskar koppling mellan komponenter."
+    },
+    {
+      "chunkId": "L07-C03",
+      "text": "Composite och Decorator är strukturella mönster som möjliggör hierarkier respektive dynamisk utökning av beteende."
+    },
+    {
+      "chunkId": "L07-C04",
+      "text": "Observer och Mediator används för att hantera kommunikation mellan objekt på ett mer löst kopplat sätt."
+    },
+    {
+      "chunkId": "L07-C05",
+      "text": "Active Object och synkroniseringsmönster används för att hantera samtidighet och tråd-säkerhet."
+    }
+  ],
+  "updatedAt": "2026-03-09T16:45:59+01:00"
+}

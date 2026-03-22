@@ -1,0 +1,43 @@
+{
+  "documentId": "R01",
+  "title": "Att skriva en vetenskaplig rapport",
+  "type": "academic_writing_guide",
+  "summary": "Dokumentet beskriver vad som kännetecknar en vetenskaplig rapport, hur syfte och frågeställningar formuleras, hur metod, resultat och slutsats struktureras samt hur utvecklingsmetodik, tidsplan och kvalitetssäkring motiveras i akademiska texter.",
+  "sections": [
+    "Vetenskaplighet och kontext",
+    "Syfte och frågeställningar",
+    "Metod",
+    "Resultat",
+    "Slutsats",
+    "Utvecklingsmetodik",
+    "Tidsplan",
+    "Rutiner, versionshantering och kvalitetssäkring"
+  ],
+  "keyPrinciples": [
+    "Utforska och undersöka – inte implementera",
+    "Frågeställningar ska vara självbärande och specifika",
+    "Metoden ska möjliggöra reproducerbarhet",
+    "Resultatdelen ska vara objektiv och fri från tolkning",
+    "Motiveringar ska baseras på förutsättningar, alternativ och kriterier"
+  ],
+  "references": [
+    {
+      "type": "pdf",
+      "value": "Att_skriva_en_vetenskaplig_rapport.pdf"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "R01-C01",
+      "text": "En vetenskaplig rapport syftar till att utforska, undersöka eller jämföra, inte att beskriva implementation eller utvecklingsarbete."
+    },
+    {
+      "chunkId": "R01-C02",
+      "text": "Frågeställningar ska formuleras som om de skrivits innan arbetet genomfördes och vara så specifika att de inte kan återanvändas i ett annat projekt."
+    },
+    {
+      "chunkId": "R01-C03",
+      "text": "Metoddelen ska beskriva arbetssättet så att någon annan kan reproducera studien."
+    }
+  ]
+}
