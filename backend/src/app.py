@@ -13,10 +13,12 @@ from models.prompt_model import SYSTEM_PROMPTS
 app = FastAPI(title="AI Rapportåterkoppling API")
 # ── Initiera LLM-provider ────────────────────────────────────
 llm = create_provider(
-    provider="ollama",
-    model_name = "ministral-3:14B",
+    provider="gemini",
+    model_name = "gemini-2.5-flash",
     system_prompts= SYSTEM_PROMPTS
 )
+
+
 
 # ── Initiera embedding- och retrievaltjänster ────────────────
 _client = Client(model_name="qwen3-embedding:4b")
