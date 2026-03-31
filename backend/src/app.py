@@ -53,7 +53,11 @@ async def generate_feedback(request : MessageRequest) -> StreamingResponse:
     async def event_stream():
         # Steg 1: Omvandla användarens text till en embedding-vektor
         yield f"data: {json.dumps({'type': 'status', 'message': 'Analyserar texten...'})}\n\n"
-        embeddings = await _embedding_service.embed_full_text(request.text)
+        # Välj chunkingstrategi baserat på feedback_type:
+        # 'general' → recursive (enkla frågor)
+        # övriga typer → semantic (komplex rapportanalys)
+        strategy = "recursive" if request.feedback_type == "general" else "semantic"
+        embeddings = await _embedding_service.embed_full_text(request.text, chunking_strategy=strategy)
 
         # Steg 2: Använd den första vektorn för att söka efter liknande chunks i Pinecone
         yield f"data: {json.dumps({'type': 'status', 'message': 'Söker efter relevant kursinformation...'})}\n\n"
