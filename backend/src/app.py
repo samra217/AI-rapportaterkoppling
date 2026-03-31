@@ -1,3 +1,5 @@
+import asyncio
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
@@ -42,7 +44,7 @@ async def root():
     return {"message": "API running"}
 
 
-@app.post("api/change_model")
+@app.post("/api/change_model")
 async def change_model(request: ModelChangeRequest) -> MessageResponse:
     """
     Endpoint för att byta LLM-modell. Tar emot namnet på den nya modellen i request.text.
@@ -63,49 +65,65 @@ async def change_model(request: ModelChangeRequest) -> MessageResponse:
 
 
 @app.post("/api/feedback")
-async def generate_feedback(request : MessageRequest) -> StreamingResponse:
+async def generate_feedback(request: MessageRequest) -> StreamingResponse:
     """
-     Tar emot en text från frontend, hämtar relevant kursmaterial från Pinecone
-     via embeddingmodellen och streamar tillbaka AI-genererad återkoppling via SSE
-
+    Tar emot text från frontend, hämtar relevant kursmaterial från Pinecone
+    via embeddingmodellen och streamar tillbaka AI-genererad återkoppling via SSE.
     """
-
-    async def event_stream():
-        # Steg 1: Omvandla användarens text till en embedding-vektor
-        yield f"data: {json.dumps({'type': 'status', 'message': 'Analyserar texten...'})}\n\n"
-        embeddings = await _embedding_service.embed_full_text(request.text)
-
-        # Steg 2: Använd den första vektorn för att söka efter liknande chunks i Pinecone
-        yield f"data: {json.dumps({'type': 'status', 'message': 'Söker efter relevant kursinformation...'})}\n\n"
-        results = []
-        for embedding in embeddings:
-            results.append(_retrieval_service.retrieve_similar(embedding=embedding, top_k=5))
-        #query_embedding = embeddings[0]
-        #results = _retrieval_service.retrieve_similar(query_embedding, top_k=10)
-        print(results)
-
-        # Steg 3: Extrahera texten ur Pinecone-resultaten och bygg upp kontextlistan.
-        yield f"data: {json.dumps({'type': 'status', 'message': 'Förbereder återkoppling...'})}\n\n"
-        context = [
-            match["metadata"]["text"]
-            for res in results
-            for match in res["matches"]
-            if "text" in match.get("metadata", {})
-        ] 
-        print(context)
-        yield f"data: {json.dumps({'type': 'status', 'message': 'Genererar svar...'})}\n\n"
-        async for chunk in llm.stream_response(request.text, context, request.feedback_type):
-            yield chunk
-
-    # Steg 4: Skicka text + kontext till LLM och streama svaret till frontend
     return StreamingResponse(
-        event_stream(),
-        media_type = "text/event-stream",
+        _event_stream(request),
+        media_type="text/event-stream",
         headers={
             "Cache-Control": "no-cache",
             "Connection": "keep-alive",
-        }
-    ) 
+        },
+    )
+
+
+async def _event_stream(request: MessageRequest):
+    context = []
+
+    if request.use_rag:
+        queue: asyncio.Queue = asyncio.Queue()
+        pipe_line_task = asyncio.create_task(_run_rag_pipeline(request,queue))
+        async for status in _read_queue(queue):
+            yield _status_event(status)
+        context = await _run_rag_pipeline(request)
+
+    yield _status_event("Genererar svar...")
+    async for chunk in llm.stream_response(request.text, context, request.feedback_type):
+        yield chunk
+
+
+async def _run_rag_pipeline(request: MessageRequest, queue: asyncio.Queue) -> list[str]:
+    await queue.put("Förbereder embedding...")
+    embeddings = await _embedding_service.embed_full_text(request.text)
+
+    await queue.put("Söker efter relevant kursinformation...")
+    results = [
+        _retrieval_service.retrieve_similar(embedding=embedding, top_k=5)
+        for embedding in embeddings
+    ]
+
+    await queue.put("Förbereder återkoppling...")
+    context = [
+        match["metadata"]["text"]
+        for result in results
+        for match in result["matches"]
+        if "text" in match.get("metadata", {})
+    ]
+    await queue.put(None)
+    return context
+
+async def _read_queue(queue: asyncio.Queue):
+    while True:
+        status = await queue.get()
+        if status is None:
+            break
+        yield status
+
+def _status_event(message: str) -> str:
+    return f"data: {json.dumps({'type': 'status', 'message': message})}\n\n"
 
 @app.post("/api/message", response_model=MessageResponse)
 async def recieve_message(request: MessageRequest) -> MessageResponse:
