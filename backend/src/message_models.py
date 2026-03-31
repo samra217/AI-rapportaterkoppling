@@ -13,6 +13,18 @@ class MessageRequest(BaseModel):
         if len(value.strip()) > 10000:
             raise ValueError("Text cannot exceed 10000 characters")
         return value.strip()
+    
+
+class ModelChangeRequest(BaseModel):
+    model_name: str
+    provider_name: Optional[str] = "gemini"
+
+    @field_validator("model_name")
+    @classmethod
+    def model_name_not_empty(cls, value: str) -> str:
+        if not value or not value.strip():
+            raise ValueError("Model name cannot be empty or whitespace only")
+        return value.strip()
 
 
 class MessageResponse(BaseModel):

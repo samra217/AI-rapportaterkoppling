@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
-from message_models import MessageRequest, MessageResponse
+from message_models import MessageRequest, MessageResponse, ModelChangeRequest
 from llm import create_provider
 from embeddings.client import Client
 from embeddings.embedding_service import EmbeddingService
@@ -40,6 +40,26 @@ app.add_middleware(
 @app.get("/")
 async def root():
     return {"message": "API running"}
+
+
+@app.post("api/change_model")
+async def change_model(request: ModelChangeRequest) -> MessageResponse:
+    """
+    Endpoint för att byta LLM-modell. Tar emot namnet på den nya modellen i request.text.
+    Returnerar en bekräftelse på att modellen har bytts.
+    """
+    global llm
+    new_model_name = request.model_name
+    provider = request.provider_name
+    llm = create_provider(
+        provider=provider,
+        model_name=new_model_name,
+        system_prompts=SYSTEM_PROMPTS
+    )
+    return MessageResponse(
+        status="model_changed",
+        message=f"LLM-modell ändrad till: {new_model_name}"
+    )
 
 
 @app.post("/api/feedback")
