@@ -76,24 +76,30 @@ async def generate_feedback(request: MessageRequest) -> StreamingResponse:
         headers={
             "Cache-Control": "no-cache",
             "Connection": "keep-alive",
+
         },
     )
-
 
 async def _event_stream(request: MessageRequest):
     context = []
 
     if request.use_rag:
         queue: asyncio.Queue = asyncio.Queue()
-        pipe_line_task = asyncio.create_task(_run_rag_pipeline(request,queue))
+
+        async def run_and_signal():
+            result = await _run_rag_pipeline(request, queue)
+            return result
+
+        task = asyncio.ensure_future(run_and_signal())
+
         async for status in _read_queue(queue):
             yield _status_event(status)
-        context = await _run_rag_pipeline(request)
+
+        context = await task
 
     yield _status_event("Genererar svar...")
     async for chunk in llm.stream_response(request.text, context, request.feedback_type):
         yield chunk
-
 
 async def _run_rag_pipeline(request: MessageRequest, queue: asyncio.Queue) -> list[str]:
     await queue.put("Förbereder embedding...")
@@ -110,6 +116,7 @@ async def _run_rag_pipeline(request: MessageRequest, queue: asyncio.Queue) -> li
         for embedding in embeddings
     ]
 
+    print(results)
     await queue.put("Förbereder återkoppling...")
     context = [
         match["metadata"]["text"]
