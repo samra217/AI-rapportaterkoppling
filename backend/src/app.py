@@ -54,9 +54,10 @@ async def generate_feedback(request : MessageRequest) -> StreamingResponse:
         # Steg 1: Omvandla användarens text till en embedding-vektor
         yield f"data: {json.dumps({'type': 'status', 'message': 'Analyserar texten...'})}\n\n"
         # Välj chunkingstrategi baserat på feedback_type:
-        # 'general' → recursive (enkla frågor)
-        # övriga typer → semantic (komplex rapportanalys)
-        strategy = "recursive" if request.feedback_type == "general" else "semantic"
+        # 'general' och 'question' → recursive (enkla/direkta frågor)
+        # 'talsprak', 'struktur', 'grammatik' → semantic (komplex rapportanalys)
+        RECURSIVE_TYPES = {"general", "question"}
+        strategy = "recursive" if request.feedback_type in RECURSIVE_TYPES else "semantic"
         embeddings = await _embedding_service.embed_full_text(request.text, chunking_strategy=strategy)
 
         # Steg 2: Använd den första vektorn för att söka efter liknande chunks i Pinecone
