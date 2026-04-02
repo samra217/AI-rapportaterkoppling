@@ -47,7 +47,7 @@ async def root():
 @app.post("/api/change_model")
 async def change_model(request: ModelChangeRequest) -> MessageResponse:
     """
-    Endpoint för att byta LLM-modell. Tar emot namnet på den nya modellen i request.text.
+    Endpoint för att byta LLM-modell. Tar emot namnet på den nya modellen i request.model_name och provider i request.provider_name.
     Returnerar en bekräftelse på att modellen har bytts.
     """
     global llm
