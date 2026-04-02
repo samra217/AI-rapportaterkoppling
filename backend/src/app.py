@@ -97,7 +97,12 @@ async def _event_stream(request: MessageRequest):
 
 async def _run_rag_pipeline(request: MessageRequest, queue: asyncio.Queue) -> list[str]:
     await queue.put("Förbereder embedding...")
-    embeddings = await _embedding_service.embed_full_text(request.text)
+     # Välj chunkingstrategi baserat på feedback_type:
+    # 'general' och 'question' → recursive (enkla/direkta frågor)
+    # 'talsprak', 'struktur', 'grammatik' → semantic (komplex rapportanalys)
+    RECURSIVE_TYPES = {"general", "question"}
+    strategy = "recursive" if request.feedback_type in RECURSIVE_TYPES else "semantic"
+    embeddings = await _embedding_service.embed_full_text(request.text, chunking_strategy=strategy)
 
     await queue.put("Söker efter relevant kursinformation...")
     results = [
