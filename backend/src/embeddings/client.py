@@ -10,18 +10,10 @@ class Client:
     def __init__(self, model_name : str):
         self.model_name = model_name
 
-    
+        
     async def embed_batch(self, texts: list[str]) -> list[list[float]]:
-        # Ollama's embeddings()-anrop stödjer endast en sträng i taget via "prompt"-fältet.
-        # Det går inte att skicka en lista direkt, då kastas ett typfel från Ollama's API.
-        # Därför loopar vi över varje text individuellt och samlar resultaten i en lista.
-        vectors = []
-        for text in texts:
-            response = await ollama.AsyncClient().embeddings(
-                model=self.model_name,
-                prompt=text  # måste vara en enskild sträng, inte en lista
-            )
-            # Notera: enkelt anrop returnerar "embedding" (singular),
-            # inte "embeddings" som batch-anropet förväntade sig
-            vectors.append(response["embedding"])
-        return vectors
+        response = await ollama.AsyncClient().embed(
+            model=self.model_name,
+            input=texts  # skickar hela listan på en gång
+        )
+        return response.embeddings
