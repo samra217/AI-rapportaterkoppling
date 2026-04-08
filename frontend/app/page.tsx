@@ -3,6 +3,8 @@
 import { useState } from "react";
 import ChatInput from "../components/ChatInput";
 import FeedbackMessage from "../components/FeedbackMessage";
+import FeedbackTypeDropdown from "../components/FeedbackTypeDropdown";
+
 
 type Message = {
   role: "user" | "assistant";
@@ -24,6 +26,8 @@ export default function Page() {
 
   // Håller koll på vilket steg i backend-processen vi är i
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  // Håller koll på vilken återkopplingstyp användaren har valt
+  const [feedbackType, setFeedbackType] = useState<string>("general");
 
   async function handleSend(text: string) {
     // Lägg till användarens meddelande i chatten
@@ -42,7 +46,7 @@ export default function Page() {
       const response = await fetch(`${API_URL}/api/feedback`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text, feedback_type: feedbackType }),
       });
 
       if (!response.ok) {
@@ -158,6 +162,11 @@ export default function Page() {
         </div>
 
         <div className="chat-input-bar">
+          <FeedbackTypeDropdown
+            value={feedbackType}
+           onChange={setFeedbackType}
+           disabled={isLoading}
+          />
           <ChatInput onSend={handleSend} disabled={isLoading} />
         </div>
       </div>

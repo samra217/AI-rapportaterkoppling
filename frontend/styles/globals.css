@@ -195,3 +195,45 @@ html, body {
 .feedback-message {
   width: 100%;
 }
+
+/* Dropdown för återkopplingstyp */
+.feedback-type-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.feedback-type-label {
+  font-size: 16px;
+  color: #f3f4f6;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.feedback-type-select {
+  flex: 1;
+  background: #1f2937;
+  color: #f3f4f6;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 16px;
+  cursor: pointer;
+  outline: none;
+  font-family: inherit;
+}
+
+.feedback-type-select:hover {
+  border-color: #4b5563;
+}
+
+.feedback-type-select:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.feedback-type-select option {
+  background: #1f2937;
+  color: #f3f4f6;
+}
