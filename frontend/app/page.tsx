@@ -9,47 +9,52 @@ type Message = {
   text: string;
 };
 
-// Hämtar backend-URL från miljövariabel, eller använder localhost som standard vid lokal utveckling
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export default function Page() {
   const [messages, setMessages] = useState<Message[]>([]);
-
-  // Håller koll på om AI:n just nu genererar ett svar — används för att
-  // inaktivera input-fältet och visa blinkande cursor
   const [isLoading, setIsLoading] = useState(false);
-
-   // Eventuellt felmeddelande som visas i chatten om något går fel
   const [error, setError] = useState<string | null>(null);
-
-  // Håller koll på vilket steg i backend-processen vi är i
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  async function handleSend(text: string) {
-    // Lägg till användarens meddelande i chatten
-    setMessages((m) => [...m, { role: "user", text }]);
+  async function handleSend(text: string, file?: File) {
+    // Visa användarens meddelande — PDF-namn om fil skickades, annars texten
+    const userText = file ? `📄 ${file.name}${text ? `\n${text}` : ""}` : text;
+    setMessages((m) => [...m, { role: "user", text: userText }]);
     setIsLoading(true);
     setError(null);
-
-    // Sätt en initial status direkt när vi skickar requesten
     setStatusMessage("Startar...");
-
-    // Lägg till ett tomt AI-meddelande som vi fyller på med tokens
     setMessages((m) => [...m, { role: "assistant", text: "" }]);
 
     try {
-       // Skicka användarens text till backend-endpointen POST /api/feedback
-      const response = await fetch(`${API_URL}/api/feedback`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
-      });
+      let response: Response;
 
-      if (!response.ok) {
-        throw new Error(`Något gick fel: ${response.status}`);
+      if (file) {
+        // ── PDF-flöde: skicka som FormData till /api/feedback/pdf ──
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("feedback_type", "general");
+
+        response = await fetch(`${API_URL}/api/feedback/pdf`, {
+          method: "POST",
+          body: formData,
+          // OBS: sätt INTE Content-Type här — fetch sätter multipart/form-data automatiskt
+        });
+      } else {
+        // ── Textflöde: skicka som JSON till /api/feedback ──
+        response = await fetch(`${API_URL}/api/feedback`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text }),
+        });
       }
 
-      // Läs SSE-strömmen token för token
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => null);
+        throw new Error(errorData?.detail || `Något gick fel: ${response.status}`);
+      }
+
+      // ── Läs SSE-strömmen token för token (samma logik för båda endpoints) ──
       const reader = response.body!.getReader();
       const decoder = new TextDecoder();
 
@@ -69,14 +74,12 @@ export default function Page() {
           try {
             const data = JSON.parse(jsonStr);
 
-            // Om backend skickar vilket steg vi är i
             if (data.type === "status") {
               setStatusMessage(data.message);
               continue;
             }
 
             if (data.token) {
-              // Lägg till token i det senaste AI-meddelandet
               setMessages((m) => {
                 const updated = [...m];
                 const last = updated[updated.length - 1];
@@ -95,7 +98,6 @@ export default function Page() {
               setStatusMessage(null);
               break;
             }
-            
 
           } catch {
             continue;
@@ -106,7 +108,6 @@ export default function Page() {
       const message = err instanceof Error ? err.message : "Något gick fel";
       setError(message);
       setStatusMessage(null);
-      // Ta bort det tomma AI-meddelandet om något gick fel
       setMessages((m) => m.filter((msg) => msg.text !== ""));
     } finally {
       setIsLoading(false);
@@ -129,7 +130,6 @@ export default function Page() {
               <div key={i} className={`message-row ${m.role}`}>
                 {m.role === "assistant" ? (
                   <div className={`message-bubble ${m.role}`}>
-                    {/* Visa aktuellt steg från backend innan första AI-texten kommit */}
                     {isLoading && i === messages.length - 1 && !m.text ? (
                       statusMessage
                     ) : (
@@ -140,7 +140,6 @@ export default function Page() {
                     )}
                   </div>
                 ) : (
-                  // Vanliga användarmeddelanden visas som vanlig text
                   <div className={`message-bubble ${m.role}`}>
                     {m.text}
                   </div>
@@ -149,7 +148,6 @@ export default function Page() {
             ))
           )}
 
-          {/* Visa felmeddelande om något gick fel */}
           {error && (
             <div className="error-message">
               ⚠️ {error}

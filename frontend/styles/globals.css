@@ -110,12 +110,14 @@ html, body {
 
   font-size: 15px;
   line-height: 1.4;
-  padding: 10px;
+  padding: 11px 10px;  /* justera tills det ser bra ut */
   min-height: 44px;
+  box-sizing: border-box;
 }
 
 .chat-textarea::placeholder {
   color: #9ca3af;
+  margin: auto;
 }
 
 .chat-send-btn {
@@ -194,4 +196,88 @@ html, body {
 
 .feedback-message {
   width: 100%;
+}
+
+/* ============ PDF-CSS ============== */
+
+.chat-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-input-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chat-file-input {
+  display: none;
+}
+
+.chat-upload-btn {
+  flex-shrink: 0;
+  align-self: center;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.chat-upload-btn:hover:not(:disabled) {
+  background: #1f2937;
+  color: #f3f4f6;
+}
+
+.chat-upload-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.chat-file-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 10px;
+  padding: 10px 4px;
+  font-size: 18px;
+  color: #d1d5db;
+}
+
+.chat-file-icon {
+  font-size: 16px;
+}
+
+.chat-file-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+  color: #f3f4f6;
+}
+
+.chat-file-remove {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #ba1313;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.chat-file-remove:hover {
+  background: #374151;
+  color: #f3f4f6;
 }
