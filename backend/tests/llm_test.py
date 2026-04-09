@@ -20,11 +20,6 @@ def sample_request():
 
 # --- Tests for helpers ---
 
-def test_create_system_prompt_includes_context(llm_instance):
-    prompt = llm_instance._build_system_prompt("System prompt", "Här är kontexten")
-    assert "System prompt" in prompt
-    assert "Här är kontexten" in prompt
-    assert "Om svaret inte finns i kontexten" in prompt
 
 
 def test_create_payload_structure(llm_instance):

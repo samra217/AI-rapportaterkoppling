@@ -78,6 +78,48 @@ const reader = response.body.getReader();
 
 ---
 
+### POST /api/change_model
+
+Endpoint för att byta model i backend,
+Provider har standard "gemini"
+
+#### Request Body
+
+```json
+{
+  "model_name": "gemini-2.5-flash",
+  "provider": "gemini"
+}
+```
+
+#### Response
+
+```json
+  {
+  "status"="model_changed",
+  "message"= "LLM-modell ändrad till: {new_model_name}"
+  }
+```
+
+#### Example (JavaScript - frontend)
+
+```javascript
+const response = await fetch("http://localhost:8000/api/change_model", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    model_name: "gemini-2.5-flash",
+    provider: "gemini",
+  }),
+});
+
+const reader = response.body.getReader();
+```
+
+---
+
 ### POST /api/message
 
 Tar emot ett meddelande och returnerar en bekräftelse.
@@ -118,6 +160,15 @@ Tar emot ett meddelande och returnerar en bekräftelse.
 {
   "status": "string",
   "message": "string"
+}
+```
+
+### ModelChangeRequest
+
+```json
+{
+  "model_name": "string",
+  "provider": optional["string"]
 }
 ```
 
