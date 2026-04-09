@@ -14,10 +14,12 @@ from models.prompt_model import SYSTEM_PROMPTS
 app = FastAPI(title="AI Rapportåterkoppling API")
 # ── Initiera LLM-provider ────────────────────────────────────
 llm = create_provider(
-    provider = "ollama",
-    model_name = "ministral-3:14B",
-    system_prompts = SYSTEM_PROMPTS
+    provider="gemini",
+    model_name = "gemini-2.5-flash",
+    system_prompts= SYSTEM_PROMPTS
 )
+
+
 
 # ── Initiera embedding- och retrievaltjänster ────────────────
 _client = Client(model_name="qwen3-embedding:4b")
@@ -86,7 +88,11 @@ async def generate_feedback(request : MessageRequest) -> StreamingResponse:
     async def event_stream():
         # Steg 1: Omvandla användarens text till en embedding-vektor
         yield f"data: {json.dumps({'type': 'status', 'message': 'Analyserar texten...'})}\n\n"
-        embeddings = await _embedding_service.embed_full_text(request.text)
+        # Välj chunkingstrategi baserat på feedback_type:
+        # 'general' → recursive (enkla frågor)
+        # övriga typer → semantic (komplex rapportanalys)
+        strategy = "recursive" if request.feedback_type == "general" else "semantic"
+        embeddings = await _embedding_service.embed_full_text(request.text, chunking_strategy=strategy)
 
         # Steg 2: Använd den första vektorn för att söka efter liknande chunks i Pinecone
         yield f"data: {json.dumps({'type': 'status', 'message': 'Söker efter relevant kursinformation...'})}\n\n"
