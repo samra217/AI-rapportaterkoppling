@@ -25,15 +25,14 @@ def service(mock_client):
 class TestClient:
     @pytest.mark.asyncio
     async def test_embed_batch_calls_ollama_and_returns_embeddings(self):
-        fake_embeddings = [[0.1, 0.2], [0.3, 0.4]]
-        mock_response = MagicMock()
-        mock_response.embeddings = fake_embeddings
-        
-        with patch("ollama.AsyncClient.embed", new=AsyncMock(return_value=mock_response)):
+        fake_embedding = [0.1, 0.2]
+        mock_response = {"embedding": fake_embedding}
+
+        with patch("ollama.AsyncClient.embeddings", new=AsyncMock(return_value=mock_response)):
             client = Client("nomic-embed")
             result = await client.embed_batch(["hello", "world"])
-        
-        assert result == fake_embeddings
+
+        assert result == [fake_embedding, fake_embedding]
 
 
 

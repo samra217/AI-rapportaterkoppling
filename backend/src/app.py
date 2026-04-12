@@ -1,6 +1,7 @@
 import asyncio
 import io
 import json
+
 import pypdf
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -75,7 +76,7 @@ async def _read_queue(queue: asyncio.Queue):
         yield status
 
 
-async def _run_rag_pipeline(text: str, feedback_type: str, queue: asyncio.Queue) -> list[str]:
+async def _run_rag_pipeline(request: MessageRequest, queue: asyncio.Queue) -> list[str]:
     """Kör RAG-pipeline för en given text — återanvänds av både text- och PDF-flödet."""
     await queue.put("Förbereder embedding...")
     # Välj chunkingstrategi baserat på feedback_type:
@@ -83,8 +84,8 @@ async def _run_rag_pipeline(text: str, feedback_type: str, queue: asyncio.Queue)
     # 'talsprak', 'struktur', 'grammatik' → semantic (komplex rapportanalys)
 
     RECURSIVE_TYPES = {"general", "question"}
-    strategy = "recursive" if feedback_type in RECURSIVE_TYPES else "semantic"
-    embeddings = await _embedding_service.embed_full_text(text, chunking_strategy=strategy)
+    strategy = "recursive" if request.feedback_type in RECURSIVE_TYPES else "semantic"
+    embeddings = await _embedding_service.embed_full_text(request.text, chunking_strategy=strategy)
 
     await queue.put("Söker efter relevant kursinformation...")
     results = [
@@ -146,7 +147,7 @@ async def _event_stream(request: MessageRequest):
     if request.use_rag:
         queue: asyncio.Queue = asyncio.Queue()
         task = asyncio.ensure_future(
-            _run_rag_pipeline(request.text, request.feedback_type, queue)
+            _run_rag_pipeline(request, queue)
         )
         async for status in _read_queue(queue):
             yield _status_event(status)
@@ -158,18 +159,17 @@ async def _event_stream(request: MessageRequest):
 
 
 
+
 @app.post("/api/feedback/pdf")
 async def generate_feedback_from_pdf(
     file: UploadFile = File(...),
     feedback_type: str = Form(default="general"),
     use_rag: str = Form(default="true")
 ) -> StreamingResponse:
-    
     """
     Tar emot en PDF från frontend, extraherar texten med pypdf
     och skickar den vidare till samma RAG-pipeline som /api/feedback.
     """
-
     if file.content_type != "application/pdf":
         raise HTTPException(status_code=400, detail="Filen måste vara en PDF.")
 
@@ -191,27 +191,18 @@ async def generate_feedback_from_pdf(
         context = []
 
         if should_use_rag:
+            # Skapa ett MessageRequest för att återanvända _run_rag_pipeline
+            pdf_request = MessageRequest(
+                text=extracted_text,
+                feedback_type=feedback_type,
+                use_rag=True
+            )
             queue: asyncio.Queue = asyncio.Queue()
+            task = asyncio.ensure_future(_run_rag_pipeline(pdf_request, queue))
 
-            # Sampla chunks jämnt för att undvika hundratals Pinecone-queries
-            all_chunks = _embedding_service.create_chunks(extracted_text)
-            MAX_EMBED_CHUNKS = 20
-            step = max(1, len(all_chunks) // MAX_EMBED_CHUNKS)
-            sampled_chunks = all_chunks[::step][:MAX_EMBED_CHUNKS]
-
-            yield _status_event("Läser PDF...")
-
-            yield _status_event("Analyserar texten...")
-            embeddings = await _embedding_service.create_embedding_batch(sampled_chunks)
-
-            yield _status_event("Söker efter relevant kursinformation...")
-            results = [
-                _retrieval_service.retrieve_similar(embedding=embedding, top_k=3)
-                for embedding in embeddings
-            ]
-
-            yield _status_event("Förbereder återkoppling...")
-            context = get_unique_context(results, max_chunks=15)
+            async for status in _read_queue(queue):
+                yield _status_event(status)
+            context = await task
         else:
             yield _status_event("Läser PDF...")
 
@@ -224,6 +215,7 @@ async def generate_feedback_from_pdf(
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "Connection": "keep-alive"},
     )
+
 
 
 @app.post("/api/message", response_model=MessageResponse)

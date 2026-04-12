@@ -7,13 +7,15 @@ class Client:
 
     Input: modell namn (string), ex.v. "Qwen3-embedding:4B"
     """
-    def __init__(self, model_name : str):
+    def __init__(self, model_name: str):
         self.model_name = model_name
 
-        
     async def embed_batch(self, texts: list[str]) -> list[list[float]]:
-        response = await ollama.AsyncClient().embed(
-            model=self.model_name,
-            input=texts  # skickar hela listan på en gång
-        )
-        return response.embeddings
+        vectors = []
+        for text in texts:
+            response = await ollama.AsyncClient().embeddings(
+                model=self.model_name,
+                prompt=text
+            )
+            vectors.append(response["embedding"])
+        return vectors
