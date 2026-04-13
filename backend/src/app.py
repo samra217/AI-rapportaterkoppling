@@ -1,6 +1,9 @@
 import asyncio
+import io
+import json
 
-from fastapi import FastAPI
+import pypdf
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from message_models import MessageRequest, MessageResponse, ModelChangeRequest
@@ -8,7 +11,6 @@ from llm import create_provider
 from embeddings.client import Client
 from embeddings.embedding_service import EmbeddingService
 from models.retrieval import RetrievalService
-import json
 from models.prompt_model import SYSTEM_PROMPTS
 
 
@@ -36,6 +38,71 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+def extract_text_from_pdf(pdf_bytes: bytes) -> str:
+    """Extraherar och rensar text från en PDF med pypdf."""
+    reader = pypdf.PdfReader(io.BytesIO(pdf_bytes))
+    pages = []
+    for page in reader.pages:
+        text = page.extract_text()
+        if text:
+            pages.append(text.strip())
+    return "\n\n".join(pages)
+
+
+def get_unique_context(results: list, max_chunks: int = 15) -> list[str]:
+    """Extraherar unika textchunks från Pinecone-results."""
+    seen = set()
+    context = []
+    for res in results:
+        for match in res["matches"]:
+            text = match.get("metadata", {}).get("text")
+            if text and text not in seen:
+                seen.add(text)
+                context.append(text)
+                if len(context) >= max_chunks:
+                    return context
+    return context
+
+
+def _status_event(message: str) -> str:
+    return f"data: {json.dumps({'type': 'status', 'message': message})}\n\n"
+
+
+async def _read_queue(queue: asyncio.Queue): 
+    while True:
+        status = await queue.get()
+        if status is None:
+            break
+        yield status
+
+
+async def _run_rag_pipeline(request: MessageRequest, queue: asyncio.Queue) -> list[str]:
+    """Kör RAG-pipeline för en given text — återanvänds av både text- och PDF-flödet."""
+    await queue.put("Förbereder embedding...")
+    # Välj chunkingstrategi baserat på feedback_type:
+    # 'general' och 'question' → recursive (enkla/direkta frågor)
+    # 'talsprak', 'struktur', 'grammatik' → semantic (komplex rapportanalys)
+
+    RECURSIVE_TYPES = {"general", "question"}
+    strategy = "recursive" if request.feedback_type in RECURSIVE_TYPES else "semantic"
+    embeddings = await _embedding_service.embed_full_text(request.text, chunking_strategy=strategy)
+
+    await queue.put("Söker efter relevant kursinformation...")
+    results = [
+        _retrieval_service.retrieve_similar(embedding=embedding, top_k=5)
+        for embedding in embeddings
+    ]
+    await queue.put("Förbereder återkoppling...")
+    context = [
+        match["metadata"]["text"]
+        for result in results
+        for match in result["matches"]
+        if "text" in match.get("metadata", {})
+    ]
+    await queue.put(None)
+    return context
+
+
 
 # ── Routes ────────────────
 
@@ -51,16 +118,14 @@ async def change_model(request: ModelChangeRequest) -> MessageResponse:
     Returnerar en bekräftelse på att modellen har bytts.
     """
     global llm
-    new_model_name = request.model_name
-    provider = request.provider_name
     llm = create_provider(
-        provider=provider,
-        model_name=new_model_name,
+        provider=request.provider_name,
+        model_name=request.model_name,
         system_prompts=SYSTEM_PROMPTS
     )
     return MessageResponse(
         status="model_changed",
-        message=f"LLM-modell ändrad till: {new_model_name}"
+        message=f"LLM-modell ändrad till: {request.model_name}"
     )
 
 
@@ -73,11 +138,7 @@ async def generate_feedback(request: MessageRequest) -> StreamingResponse:
     return StreamingResponse(
         _event_stream(request),
         media_type="text/event-stream",
-        headers={
-            "Cache-Control": "no-cache",
-            "Connection": "keep-alive",
-
-        },
+        headers={"Cache-Control": "no-cache", "Connection": "keep-alive"},
     )
 
 async def _event_stream(request: MessageRequest):
@@ -85,57 +146,77 @@ async def _event_stream(request: MessageRequest):
 
     if request.use_rag:
         queue: asyncio.Queue = asyncio.Queue()
-
-        async def run_and_signal():
-            result = await _run_rag_pipeline(request, queue)
-            return result
-
-        task = asyncio.ensure_future(run_and_signal())
-
+        task = asyncio.ensure_future(
+            _run_rag_pipeline(request, queue)
+        )
         async for status in _read_queue(queue):
             yield _status_event(status)
-
         context = await task
 
     yield _status_event("Genererar svar...")
     async for chunk in llm.stream_response(request.text, context, request.feedback_type):
         yield chunk
 
-async def _run_rag_pipeline(request: MessageRequest, queue: asyncio.Queue) -> list[str]:
-    await queue.put("Förbereder embedding...")
-     # Välj chunkingstrategi baserat på feedback_type:
-    # 'general' och 'question' → recursive (enkla/direkta frågor)
-    # 'talsprak', 'struktur', 'grammatik' → semantic (komplex rapportanalys)
-    RECURSIVE_TYPES = {"general", "question"}
-    strategy = "recursive" if request.feedback_type in RECURSIVE_TYPES else "semantic"
-    embeddings = await _embedding_service.embed_full_text(request.text, chunking_strategy=strategy)
 
-    await queue.put("Söker efter relevant kursinformation...")
-    results = [
-        _retrieval_service.retrieve_similar(embedding=embedding, top_k=5)
-        for embedding in embeddings
-    ]
 
-    print(results)
-    await queue.put("Förbereder återkoppling...")
-    context = [
-        match["metadata"]["text"]
-        for result in results
-        for match in result["matches"]
-        if "text" in match.get("metadata", {})
-    ]
-    await queue.put(None)
-    return context
 
-async def _read_queue(queue: asyncio.Queue):
-    while True:
-        status = await queue.get()
-        if status is None:
-            break
-        yield status
+@app.post("/api/feedback/pdf")
+async def generate_feedback_from_pdf(
+    file: UploadFile = File(...),
+    feedback_type: str = Form(default="general"),
+    use_rag: str = Form(default="true")
+) -> StreamingResponse:
+    """
+    Tar emot en PDF från frontend, extraherar texten med pypdf
+    och skickar den vidare till samma RAG-pipeline som /api/feedback.
+    """
+    if file.content_type != "application/pdf":
+        raise HTTPException(status_code=400, detail="Filen måste vara en PDF.")
 
-def _status_event(message: str) -> str:
-    return f"data: {json.dumps({'type': 'status', 'message': message})}\n\n"
+    pdf_bytes = await file.read()
+    extracted_text = extract_text_from_pdf(pdf_bytes)
+
+    if not extracted_text.strip():
+        raise HTTPException(status_code=400, detail="Kunde inte extrahera text från PDF:en.")
+
+    # Trunkera texten till LLM för att passa kontextfönstret
+    MAX_LLM_CHARS = 8000
+    llm_text = extracted_text[:MAX_LLM_CHARS]
+    if len(extracted_text) > MAX_LLM_CHARS:
+        llm_text += "\n\n[Texten har trunkerats för att passa modellens kontextfönster.]"
+
+    should_use_rag = use_rag.lower() == "true"
+
+    async def event_stream():
+        context = []
+
+        if should_use_rag:
+            # Skapa ett MessageRequest för att återanvända _run_rag_pipeline
+            pdf_request = MessageRequest(
+                text=extracted_text,
+                feedback_type=feedback_type,
+                use_rag=True
+            )
+            queue: asyncio.Queue = asyncio.Queue()
+            task = asyncio.ensure_future(_run_rag_pipeline(pdf_request, queue))
+
+            async for status in _read_queue(queue):
+                yield _status_event(status)
+            context = await task
+        else:
+            yield _status_event("Läser PDF...")
+
+        yield _status_event("Genererar svar...")
+        async for chunk in llm.stream_response(llm_text, context, feedback_type):
+            yield chunk
+
+    return StreamingResponse(
+        event_stream(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "Connection": "keep-alive"},
+    )
+
+
 
 @app.post("/api/message", response_model=MessageResponse)
 async def recieve_message(request: MessageRequest) -> MessageResponse:

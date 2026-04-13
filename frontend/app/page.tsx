@@ -26,12 +26,16 @@ export default function Page() {
 
   // Håller koll på vilket steg i backend-processen vi är i
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+
   // Håller koll på vilken återkopplingstyp användaren har valt
   const [feedbackType, setFeedbackType] = useState<string>("general");
 
-  async function handleSend(text: string) {
+  async function handleSend(text: string, file?: File) {
+
+    // Visa användarens meddelande — PDF-namn om fil skickades, annars texten
+    const userText = file ? `📄 ${file.name}${text ? `\n${text}` : ""}` : text;
     // Lägg till användarens meddelande i chatten
-    setMessages((m) => [...m, { role: "user", text }]);
+    setMessages((m) => [...m, { role: "user", text: userText }]);
     setIsLoading(true);
     setError(null);
 
@@ -42,15 +46,34 @@ export default function Page() {
     setMessages((m) => [...m, { role: "assistant", text: "" }]);
 
     try {
-       // Skicka användarens text till backend-endpointen POST /api/feedback
-      const response = await fetch(`${API_URL}/api/feedback`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, feedback_type: feedbackType }),
-      });
+
+      let response: Response;
+
+      if(file) {
+        // PDF //
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("feedback_type", feedbackType);
+        formData.append("use_rag", "true");
+
+        // Skicka användarens text till backend-endpointen POST /api/pdf
+        response = await fetch(`${API_URL}/api/feedback/pdf`, {
+          method: "POST",
+          body: formData,
+          // OBS: sätt INTE Content-Type — fetch sätter multipart/form-data automatiskt
+        });
+      } else {
+        // ── Textflöde ──
+        response = await fetch(`${API_URL}/api/feedback`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, feedback_type: feedbackType }),
+        });
+      }
 
       if (!response.ok) {
-        throw new Error(`Något gick fel: ${response.status}`);
+        const errorData = await response.json().catch(() => null);
+        throw new Error(errorData?.detail || `Något gick fel: ${response.status}`);
       }
 
       // Läs SSE-strömmen token för token
