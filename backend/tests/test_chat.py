@@ -1,13 +1,31 @@
 import pytest
+import json
+from unittest.mock import patch
 from fastapi.testclient import TestClient
-from app import app
+from src.app import app
 
-client= TestClient(app)
+
+@pytest.fixture
+def client():
+    return TestClient(app)
+
+
+@pytest.fixture
+def mock_llm():
+    async def mock_stream(*args, **kwargs):
+        yield f"data: {json.dumps({'token': 'test'})}\n\n"
+        yield f"data: {json.dumps({'done': True})}\n\n"
+
+    with patch("src.app.llm") as m:
+        m.stream_response = mock_stream
+        yield m
+
+
+FEEDBACK_PAYLOAD = {"text": "Detta är en testrapport.", "use_rag": False, "feedback_type": "general"}
 
 # --- SCRUM-17: Endpoint receives text and responds ---
 
-def test_receive_message_success():
-    """Valid message should return 200 with status 'received'."""
+def test_receive_message_success(client):
     response = client.post("/api/message", json={"text": "This is my report text."})
     assert response.status_code == 200
     data = response.json()
@@ -15,107 +33,71 @@ def test_receive_message_success():
     assert "message" in data
 
 
-def test_receive_message_trims_whitespace():
-    """Text with surrounding whitespace should be trimmed and accepted."""
+def test_receive_message_trims_whitespace(client):
     response = client.post("/api/message", json={"text": "  hello world  "})
     assert response.status_code == 200
 
 
 # --- SCRUM-18: Input validation ---
 
-def test_empty_text_rejected():
-    """Empty string should return 422."""
+def test_empty_text_rejected(client):
     response = client.post("/api/message", json={"text": ""})
     assert response.status_code == 422
 
 
-def test_whitespace_only_text_rejected():
-    """Whitespace-only string should return 422."""
+def test_whitespace_only_text_rejected(client):
     response = client.post("/api/message", json={"text": "     "})
     assert response.status_code == 422
 
 
-def test_missing_text_field_rejected():
-    """Request with no 'text' field should return 422."""
+def test_missing_text_field_rejected(client):
     response = client.post("/api/message", json={})
     assert response.status_code == 422
 
 
-def test_text_exceeding_max_length_rejected():
-    """Text over 10000 characters should return 422."""
-    long_text = "a" * 10001
-    response = client.post("/api/message", json={"text": long_text})
+def test_text_exceeding_max_length_rejected(client):
+    response = client.post("/api/message", json={"text": "a" * 10001})
     assert response.status_code == 422
 
 
-def test_text_at_max_length_accepted():
-    """Text of exactly 10000 characters should be accepted."""
-    max_text = "a" * 10000
-    response = client.post("/api/message", json={"text": max_text})
+def test_text_at_max_length_accepted(client):
+    response = client.post("/api/message", json={"text": "a" * 10000})
     assert response.status_code == 200
 
 
-def test_wrong_content_type_rejected():
-    """Sending plain text instead of JSON should return 422."""
+def test_wrong_content_type_rejected(client):
     response = client.post("/api/message", content="some text",
                            headers={"Content-Type": "text/plain"})
     assert response.status_code == 422
 
 
-# --- Testa att text skickas korrekt mellan frontend och backend ---
+# --- Feedback endpoint ---
 
-def test_feedback_endpoint_exists():
-    """
-    Verifierar att POST /api/feedback endpointen existerar och är nåbar.
-    
-    """
-    response = client.post("/api/feedback", json={"text": "Detta är en testrapport."})
+def test_feedback_endpoint_exists(client, mock_llm):
+    response = client.post("/api/feedback", json=FEEDBACK_PAYLOAD)
     assert response.status_code == 200
 
 
-def test_feedback_endpoint_returns_stream():
-    """
-    Verifierar att /api/feedback returnerar en SSE-ström (text/event-stream).
-    Frontend förväntar sig detta format för att kunna läsa tokens en efter en.
-    """
-    response = client.post("/api/feedback", json={"text": "Detta är en testrapport."})
+def test_feedback_endpoint_returns_stream(client, mock_llm):
+    response = client.post("/api/feedback", json=FEEDBACK_PAYLOAD)
     assert "text/event-stream" in response.headers["content-type"]
 
 
-def test_feedback_endpoint_rejects_empty_text():
-    """
-    Verifierar att /api/feedback avvisar tom text med statuskod 422.
-    Samma validering som /api/message — ingen tom text ska nå LLM:en.
-    """
+def test_feedback_endpoint_rejects_empty_text(client):
     response = client.post("/api/feedback", json={"text": ""})
     assert response.status_code == 422
 
 
-def test_feedback_endpoint_rejects_missing_text():
-    """
-    Verifierar att /api/feedback avvisar en förfrågan utan textfält med 422.
-   
-    """
+def test_feedback_endpoint_rejects_missing_text(client):
     response = client.post("/api/feedback", json={})
     assert response.status_code == 422
 
 
-def test_feedback_endpoint_rejects_whitespace_only():
-    """
-    Verifierar att /api/feedback avvisar text som bara innehåller mellanslag.
-    
-    """
+def test_feedback_endpoint_rejects_whitespace_only(client):
     response = client.post("/api/feedback", json={"text": "     "})
     assert response.status_code == 422
 
 
-def test_feedback_accepts_optional_feedback_type():
-    """
-    Verifierar att /api/feedback accepterar valfritt feedback_type fält.
-    Utan detta fält ska 'general' användas som standard.
-    """
-    response = client.post("/api/feedback", json={
-        "text": "Detta är en testrapport.",
-        "feedback_type": "general"
-    })
+def test_feedback_accepts_optional_feedback_type(client, mock_llm):
+    response = client.post("/api/feedback", json=FEEDBACK_PAYLOAD)
     assert response.status_code == 200
