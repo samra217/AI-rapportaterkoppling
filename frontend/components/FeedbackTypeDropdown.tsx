@@ -2,6 +2,7 @@
 
 // Definierar de tillgängliga återkopplingstyperna och deras visningsnamn
 const FEEDBACK_TYPES = [
+  { value: "auto",       label: "Automatisk"},
   { value: "general",    label: "Generell återkoppling" },
   { value: "talsprak",   label: "Talspråk → Skriftspråk" },
   { value: "struktur",   label: "Struktur och sammanhang" },

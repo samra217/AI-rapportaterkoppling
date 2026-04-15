@@ -1,6 +1,7 @@
 import asyncio
 import io
 import json
+import re
 
 import pypdf
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -103,6 +104,82 @@ async def _run_rag_pipeline(request: MessageRequest, queue: asyncio.Queue) -> li
     return context
 
 
+#Dektekterar manuellt vad för typ av prompt som användaren kräver för att få rätt svar
+def detect_feedback_type(text: str) -> str:
+    text_lower = text.lower().strip()
+
+    question_words = ["vad", "hur", "varför", "när", "vem", "kan", "vilket", "vilken", "vilka", "är"]
+
+    if text_lower.endswith("?") or any(text_lower.startswith(w) for w in question_words):
+        return "question"
+    
+    if len(text.split()) < 15:
+        return "question"
+    
+
+    spoken_language = ["liksom", "typ", "asså", "ich", "sånt", "nånting", "nåt", "dom ", "sån"]
+
+    if any(text_lower.startswith(w) for w in spoken_language):
+        return "talspråk"
+    
+
+    grammar_keywords = [
+        "grammatik",
+        "grammatiskt",
+        "språkligt korrekt",
+        "språkfel",
+        "språkgranskning",
+        "korrekt språk",
+        "stavning",
+        "stavfel",
+        "meningsbyggnad",
+        "meningar",
+        "böjning",
+        "tempus",
+        "syftningsfel",
+        "kommatering",
+        "interpunktion",
+        "kan du rätta",
+        "kan du korrigera",
+        "är det rätt skrivet",
+        "språket",
+        "låter det bra",
+        "låter det konstigt",
+        "förbättra språket",
+        "göra språket bättre",
+        "finputs"
+        ]
+    
+    if any(text_lower.startswith(w) for w in grammar_keywords):
+        return "grammatik"
+    
+
+    structure_keywords = [
+        "struktur",
+        "disposition",
+        "uppbyggnad",
+        "textstruktur",
+        "stycke",
+        "styckeindelning",
+        "inledning",
+        "avslutning",
+        "rubriker",
+        "övergångar",
+        "är texten tydlig",
+        "är den lätt att följa",
+        "är upplägget bra",
+        "kan du bedöma strukturen",
+        "kan du hjälpa med strukturen",
+        ]
+    
+    if any(text_lower.startswith(w) for w in structure_keywords):
+        return "struktur"
+    
+
+    return "general"
+    
+
+
 
 # ── Routes ────────────────
 
@@ -143,6 +220,11 @@ async def generate_feedback(request: MessageRequest) -> StreamingResponse:
 
 async def _event_stream(request: MessageRequest):
     context = []
+
+    feedback_type = request.feedback_type
+    if feedback_type == "auto":
+        yield _status_event("Analyserar typ av input...")
+        feedback_type = detect_feedback_type(request.text)
 
     if request.use_rag:
         queue: asyncio.Queue = asyncio.Queue()
