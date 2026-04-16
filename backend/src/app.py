@@ -3,6 +3,7 @@ import io
 import json
 import re
 import os
+from pathlib import Path
 
 import pypdf
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -109,78 +110,30 @@ async def _run_rag_pipeline(request: MessageRequest, queue: asyncio.Queue) -> li
     return context
 
 
+_KEYWORDS = json.loads((Path(__file__).parent / "keywords.json").read_text(encoding="utf-8"))
+
 #Dektekterar manuellt vad för typ av prompt som användaren kräver för att få rätt svar
 def detect_feedback_type(text: str) -> str:
     text_lower = text.lower().strip()
 
-    question_words = ["vad", "hur", "varför", "när", "vem", "kan", "vilket", "vilken", "vilka", "är"]
-
-    if text_lower.endswith("?") or any(text_lower.startswith(w) for w in question_words):
+    if text_lower.endswith("?") or any(text_lower.startswith(w) for w in _KEYWORDS["question_words"]):
         return "question"
     
     if len(text.split()) < 15:
         return "question"
     
 
-    spoken_language = ["liksom", "typ", "asså", "ich", "sånt", "nånting", "nåt", "dom ", "sån"]
-
-    if any(text_lower.startswith(w) for w in spoken_language):
+    if any(text_lower.startswith(w) for w in _KEYWORDS["spoken_language"]):
         return "talspråk"
     
 
-    grammar_keywords = [
-        "grammatik",
-        "grammatiskt",
-        "språkligt korrekt",
-        "språkfel",
-        "språkgranskning",
-        "korrekt språk",
-        "stavning",
-        "stavfel",
-        "meningsbyggnad",
-        "meningar",
-        "böjning",
-        "tempus",
-        "syftningsfel",
-        "kommatering",
-        "interpunktion",
-        "kan du rätta",
-        "kan du korrigera",
-        "är det rätt skrivet",
-        "språket",
-        "låter det bra",
-        "låter det konstigt",
-        "förbättra språket",
-        "göra språket bättre",
-        "finputs"
-        ]
-    
-    if any(text_lower.startswith(w) for w in grammar_keywords):
+    if any(text_lower.startswith(w) for w in _KEYWORDS["grammar_keywords"]):
         return "grammatik"
     
-
-    structure_keywords = [
-        "struktur",
-        "disposition",
-        "uppbyggnad",
-        "textstruktur",
-        "stycke",
-        "styckeindelning",
-        "inledning",
-        "avslutning",
-        "rubriker",
-        "övergångar",
-        "är texten tydlig",
-        "är den lätt att följa",
-        "är upplägget bra",
-        "kan du bedöma strukturen",
-        "kan du hjälpa med strukturen",
-        ]
     
-    if any(text_lower.startswith(w) for w in structure_keywords):
+    if any(text_lower.startswith(w) for w in _KEYWORDS["structure_keywords"]):
         return "struktur"
     
-
     return "general"
     
 
@@ -267,7 +220,7 @@ async def generate_feedback_from_pdf(
         raise HTTPException(status_code=400, detail="Kunde inte extrahera text från PDF:en.")
 
     # Trunkera texten till LLM för att passa kontextfönstret
-    MAX_LLM_CHARS = 8000
+    MAX_LLM_CHARS = 20000
     llm_text = extracted_text[:MAX_LLM_CHARS]
     if len(extracted_text) > MAX_LLM_CHARS:
         llm_text += "\n\n[Texten har trunkerats för att passa modellens kontextfönster.]"
