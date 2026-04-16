@@ -16,11 +16,12 @@ def client():
 
 @pytest.fixture
 def feedback_request():
-    return {"text": "Det var en gång...", "use_rag": False, "feedback_type": "general"}
+
+    return {"text": "Det var en gång...", "feedback_type": "general"}
 
 @pytest.fixture
 def feedback_request_with_rag():
-    return {"text": "Det var en gång...", "use_rag": True, "feedback_type": "general"}
+    return {"text": "Det var en gång...", "feedback_type": "general"}
 
 @pytest.fixture
 def model_change_request():
@@ -87,6 +88,7 @@ def test_feedback_streams_response(client, feedback_request):
     assert "text/event-stream" in response.headers["content-type"]
 
 def test_feedback_without_rag_skips_pipeline(client, feedback_request):
+    client.cookies.set("rag_variant", "false")
     async def mock_stream(*args, **kwargs):
         yield f"data: {json.dumps({'type': 'chunk', 'content': 'OK'})}\n\n"
 
@@ -104,6 +106,7 @@ def test_feedback_without_rag_skips_pipeline(client, feedback_request):
 # ── /api/feedback (med RAG) ───────────────────────────────────────────────────
 
 def test_feedback_with_rag_calls_pipeline(client, feedback_request_with_rag):
+    client.cookies.set("rag_variant", "true")
     async def mock_stream(*args, **kwargs):
         yield f"data: {json.dumps({'type': 'chunk', 'content': 'OK'})}\n\n"
 
