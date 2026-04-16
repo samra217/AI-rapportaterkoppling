@@ -2,9 +2,11 @@ import asyncio
 import io
 import json
 import os
+import random
+
 
 import pypdf
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from message_models import MessageRequest, MessageResponse, ModelChangeRequest
@@ -112,7 +114,21 @@ async def _run_rag_pipeline(request: MessageRequest, queue: asyncio.Queue) -> li
 # ── Routes ────────────────
 
 @app.get("/")
-async def root():
+async def root(    
+    request: Request,
+    response: Response):
+    ## A/B-testning för RAG: slumpmässigt tilldela användare till "RAG" eller "no-RAG" variant och spara i cookie
+    variant = request.cookies.get("rag_variant")
+    if variant is None:
+        variant = "true" if random.random() < 0.5 else "false"
+        response.set_cookie(
+            key="rag_variant", 
+            value=variant,
+            max_age=60*60*24*90, # 90 dagar
+            httponly=True, 
+            samesite="lax", 
+            secure=True
+            )  
     return {"message": "API running"}
 
 
@@ -135,31 +151,33 @@ async def change_model(request: ModelChangeRequest) -> MessageResponse:
 
 
 @app.post("/api/feedback")
-async def generate_feedback(request: MessageRequest) -> StreamingResponse:
+async def generate_feedback(body: MessageRequest, request: Request) -> StreamingResponse:
     """
     Tar emot text från frontend, hämtar relevant kursmaterial från Pinecone
     via embeddingmodellen och streamar tillbaka AI-genererad återkoppling via SSE.
     """
+    variant = request.cookies.get("rag_variant", "true")  # default true om cookie saknas
+    use_rag = variant == "true"
+
     return StreamingResponse(
-        _event_stream(request),
+        _event_stream(body, use_rag),
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "Connection": "keep-alive"},
     )
 
-async def _event_stream(request: MessageRequest):
+async def _event_stream(body: MessageRequest, use_rag: bool):
     context = []
-
-    if request.use_rag:
+    if use_rag:
         queue: asyncio.Queue = asyncio.Queue()
         task = asyncio.ensure_future(
-            _run_rag_pipeline(request, queue)
+            _run_rag_pipeline(body, queue)
         )
         async for status in _read_queue(queue):
             yield _status_event(status)
         context = await task
 
     yield _status_event("Genererar svar...")
-    async for chunk in llm.stream_response(request.text, context, request.feedback_type):
+    async for chunk in llm.stream_response(body.text, context, body.feedback_type):
         yield chunk
 
 
@@ -169,7 +187,7 @@ async def _event_stream(request: MessageRequest):
 async def generate_feedback_from_pdf(
     file: UploadFile = File(...),
     feedback_type: str = Form(default="general"),
-    use_rag: str = Form(default="true")
+    request: Request = None
 ) -> StreamingResponse:
     """
     Tar emot en PDF från frontend, extraherar texten med pypdf
@@ -190,12 +208,13 @@ async def generate_feedback_from_pdf(
     if len(extracted_text) > MAX_LLM_CHARS:
         llm_text += "\n\n[Texten har trunkerats för att passa modellens kontextfönster.]"
 
-    should_use_rag = use_rag.lower() == "true"
+    variant = request.cookies.get("rag_variant", "true")  # default true om cookie saknas
+    use_rag = variant == "true"
 
     async def event_stream():
         context = []
 
-        if should_use_rag:
+        if use_rag:
             # Skapa ett MessageRequest för att återanvända _run_rag_pipeline
             pdf_request = MessageRequest(
                 text=extracted_text,
