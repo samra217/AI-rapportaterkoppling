@@ -11,7 +11,7 @@ class MessageRequest(BaseModel):
     def text_not_empty(cls, value: str) -> str:
         if not value or not value.strip():
             raise ValueError("Text cannot be empty or whitespace only")
-        if len(value.strip()) > 20000:
+        if len(value.strip()) > 10000:
             raise ValueError("Text cannot exceed 20000 characters")
         return value.strip()
     

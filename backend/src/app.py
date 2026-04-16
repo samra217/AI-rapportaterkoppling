@@ -220,7 +220,7 @@ async def generate_feedback_from_pdf(
         raise HTTPException(status_code=400, detail="Kunde inte extrahera text från PDF:en.")
 
     # Trunkera texten till LLM för att passa kontextfönstret
-    MAX_LLM_CHARS = 20000
+    MAX_LLM_CHARS = 8000
     llm_text = extracted_text[:MAX_LLM_CHARS]
     if len(extracted_text) > MAX_LLM_CHARS:
         llm_text += "\n\n[Texten har trunkerats för att passa modellens kontextfönster.]"
