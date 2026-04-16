@@ -1,15 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ChatInput from "../components/ChatInput";
 import FeedbackMessage from "../components/FeedbackMessage";
 import FeedbackTypeDropdown from "../components/FeedbackTypeDropdown";
-
 
 type Message = {
   role: "user" | "assistant";
   text: string;
 };
+function getRagVariant(): boolean {
+  return (
+    document.cookie
+      .split("; ")
+      .find((row) => row.startsWith("rag_variant="))
+      ?.split("=")[1] === "true"
+  );
+}
 
 // Hämtar backend-URL från miljövariabel, eller använder localhost som standard vid lokal utveckling
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -21,7 +28,7 @@ export default function Page() {
   // inaktivera input-fältet och visa blinkande cursor
   const [isLoading, setIsLoading] = useState(false);
 
-   // Eventuellt felmeddelande som visas i chatten om något går fel
+  // Eventuellt felmeddelande som visas i chatten om något går fel
   const [error, setError] = useState<string | null>(null);
 
   // Håller koll på vilket steg i backend-processen vi är i
@@ -30,8 +37,12 @@ export default function Page() {
   // Håller koll på vilken återkopplingstyp användaren har valt
   const [feedbackType, setFeedbackType] = useState<string>("general");
 
-  async function handleSend(text: string, file?: File) {
+  //Tilldela A/B-testning-varianten direkt i frontend också, så vi kan skicka den som query-param om vi vill
+  useEffect(() => {
+    fetch(`${API_URL}`, { credentials: "include" });
+  }, []);
 
+  async function handleSend(text: string, file?: File) {
     // Visa användarens meddelande — PDF-namn om fil skickades, annars texten
     const userText = file ? `📄 ${file.name}${text ? `\n${text}` : ""}` : text;
     // Lägg till användarens meddelande i chatten
@@ -46,21 +57,20 @@ export default function Page() {
     setMessages((m) => [...m, { role: "assistant", text: "" }]);
 
     try {
-
       let response: Response;
 
-      if(file) {
+      if (file) {
         // PDF //
         const formData = new FormData();
         formData.append("file", file);
         formData.append("feedback_type", feedbackType);
-        formData.append("use_rag", "true");
 
         // Skicka användarens text till backend-endpointen POST /api/pdf
         response = await fetch(`${API_URL}/api/feedback/pdf`, {
           method: "POST",
           body: formData,
           // OBS: sätt INTE Content-Type — fetch sätter multipart/form-data automatiskt
+          credentials: "include", // Skicka cookies för att backend ska kunna läsa rag_variant
         });
       } else {
         // ── Textflöde ──
@@ -68,12 +78,15 @@ export default function Page() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ text, feedback_type: feedbackType }),
+          credentials: "include", // Skicka cookies för att backend ska kunna läsa rag_variant
         });
       }
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => null);
-        throw new Error(errorData?.detail || `Något gick fel: ${response.status}`);
+        throw new Error(
+          errorData?.detail || `Något gick fel: ${response.status}`,
+        );
       }
 
       // Läs SSE-strömmen token för token
@@ -122,8 +135,6 @@ export default function Page() {
               setStatusMessage(null);
               break;
             }
-            
-
           } catch {
             continue;
           }
@@ -149,7 +160,8 @@ export default function Page() {
         <div className="chat-window">
           {messages.length === 0 ? (
             <div className="chat-empty">
-              Skriv in din text här så får du återkoppling på språk och struktur.
+              Skriv in din text här så får du återkoppling på språk och
+              struktur.
             </div>
           ) : (
             messages.map((m, i) => (
@@ -168,27 +180,21 @@ export default function Page() {
                   </div>
                 ) : (
                   // Vanliga användarmeddelanden visas som vanlig text
-                  <div className={`message-bubble ${m.role}`}>
-                    {m.text}
-                  </div>
+                  <div className={`message-bubble ${m.role}`}>{m.text}</div>
                 )}
               </div>
             ))
           )}
 
           {/* Visa felmeddelande om något gick fel */}
-          {error && (
-            <div className="error-message">
-              ⚠️ {error}
-            </div>
-          )}
+          {error && <div className="error-message">⚠️ {error}</div>}
         </div>
 
         <div className="chat-input-bar">
           <FeedbackTypeDropdown
             value={feedbackType}
-           onChange={setFeedbackType}
-           disabled={isLoading}
+            onChange={setFeedbackType}
+            disabled={isLoading}
           />
           <ChatInput onSend={handleSend} disabled={isLoading} />
         </div>

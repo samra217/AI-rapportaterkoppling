@@ -4,7 +4,6 @@ from typing import Optional
 class MessageRequest(BaseModel):
     text: str
     feedback_type: Optional[str] = "general"
-    use_rag: Optional[bool] = True
 
     @field_validator("text")
     @classmethod

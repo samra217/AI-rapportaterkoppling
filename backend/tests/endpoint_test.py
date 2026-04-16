@@ -16,11 +16,12 @@ def client():
 
 @pytest.fixture
 def feedback_request():
-    return {"text": "Det var en gång...", "use_rag": False, "feedback_type": "general"}
+
+    return {"text": "Det var en gång...", "feedback_type": "general"}
 
 @pytest.fixture
 def feedback_request_with_rag():
-    return {"text": "Det var en gång...", "use_rag": True, "feedback_type": "general"}
+    return {"text": "Det var en gång...", "feedback_type": "general"}
 
 @pytest.fixture
 def model_change_request():
@@ -76,6 +77,7 @@ def test_change_model_calls_create_provider(client, model_change_request):
 # ── /api/feedback (utan RAG) ──────────────────────────────────────────────────
 
 def test_feedback_streams_response(client, feedback_request):
+    client.cookies.set("rag_variant", "false")
     async def mock_stream(*args, **kwargs):
         yield f"data: {json.dumps({'type': 'chunk', 'content': 'Hej!'})}\n\n"
 
@@ -87,6 +89,7 @@ def test_feedback_streams_response(client, feedback_request):
     assert "text/event-stream" in response.headers["content-type"]
 
 def test_feedback_without_rag_skips_pipeline(client, feedback_request):
+    client.cookies.set("rag_variant", "false")
     async def mock_stream(*args, **kwargs):
         yield f"data: {json.dumps({'type': 'chunk', 'content': 'OK'})}\n\n"
 
@@ -104,6 +107,7 @@ def test_feedback_without_rag_skips_pipeline(client, feedback_request):
 # ── /api/feedback (med RAG) ───────────────────────────────────────────────────
 
 def test_feedback_with_rag_calls_pipeline(client, feedback_request_with_rag):
+    client.cookies.set("rag_variant", "true")
     async def mock_stream(*args, **kwargs):
         yield f"data: {json.dumps({'type': 'chunk', 'content': 'OK'})}\n\n"
 
@@ -140,7 +144,7 @@ def test_feedback_with_rag_passes_context_to_llm(client, feedback_request_with_r
 # ── _run_rag_pipeline ─────────────────────────────────────────────────────────
 
 async def test_rag_pipeline_returns_context(mock_pinecone_results):
-    request = MessageRequest(text="test", use_rag=True, feedback_type="general")
+    request = MessageRequest(text="test",  feedback_type="general")
     queue = asyncio.Queue()
 
     with patch("src.app._embedding_service") as mock_embed, \
@@ -154,7 +158,7 @@ async def test_rag_pipeline_returns_context(mock_pinecone_results):
     assert "Relevant kursmaterial 2" in result
 
 async def test_rag_pipeline_filters_matches_without_text(mock_pinecone_results):
-    request = MessageRequest(text="test", use_rag=True, feedback_type="general")
+    request = MessageRequest(text="test",  feedback_type="general")
     queue = asyncio.Queue()
 
     with patch("src.app._embedding_service") as mock_embed, \
@@ -167,7 +171,7 @@ async def test_rag_pipeline_filters_matches_without_text(mock_pinecone_results):
     assert len(result) == 2  # en match saknar "text" och ska filtreras
 
 async def test_rag_pipeline_handles_multiple_embeddings(mock_pinecone_results):
-    request = MessageRequest(text="test", use_rag=True, feedback_type="general")
+    request = MessageRequest(text="test",  feedback_type="general")
     queue = asyncio.Queue()
 
     with patch("src.app._embedding_service") as mock_embed, \
