@@ -77,6 +77,7 @@ def test_change_model_calls_create_provider(client, model_change_request):
 # ── /api/feedback (utan RAG) ──────────────────────────────────────────────────
 
 def test_feedback_streams_response(client, feedback_request):
+    client.cookies.set("rag_variant", "false")
     async def mock_stream(*args, **kwargs):
         yield f"data: {json.dumps({'type': 'chunk', 'content': 'Hej!'})}\n\n"
 
