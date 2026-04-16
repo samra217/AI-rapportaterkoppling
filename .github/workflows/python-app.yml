@@ -36,5 +36,4 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
-        run: |
-          run: cd backend && pytest tests/ -v --timeout=30
+        run: cd backend && pytest tests/ -v --timeout=30
