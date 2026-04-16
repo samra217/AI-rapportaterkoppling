@@ -1,9 +1,11 @@
 import asyncio
 import io
 import json
+import re
 import os
 import random
 
+from pathlib import Path
 
 import pypdf
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile, Request, Response
@@ -110,6 +112,34 @@ async def _run_rag_pipeline(request: MessageRequest, queue: asyncio.Queue) -> li
     return context
 
 
+_KEYWORDS = json.loads((Path(__file__).parent / "keywords.json").read_text(encoding="utf-8"))
+
+#Dektekterar manuellt vad för typ av prompt som användaren kräver för att få rätt svar
+def detect_feedback_type(text: str) -> str:
+    text_lower = text.lower().strip()
+
+    if text_lower.endswith("?") or any(text_lower.startswith(w) for w in _KEYWORDS["question_words"]):
+        return "question"
+    
+    if len(text.split()) < 15:
+        return "question"
+    
+
+    if any(text_lower.startswith(w) for w in _KEYWORDS["spoken_language"]):
+        return "talspråk"
+    
+
+    if any(text_lower.startswith(w) for w in _KEYWORDS["grammar_keywords"]):
+        return "grammatik"
+    
+    
+    if any(text_lower.startswith(w) for w in _KEYWORDS["structure_keywords"]):
+        return "struktur"
+    
+    return "general"
+    
+
+
 
 # ── Routes ────────────────
 
@@ -167,6 +197,11 @@ async def generate_feedback(body: MessageRequest, request: Request) -> Streaming
 
 async def _event_stream(body: MessageRequest, use_rag: bool):
     context = []
+    feedback_type = body.feedback_type
+    if feedback_type == "auto":
+        yield _status_event("Analyserar typ av input...")
+        feedback_type = detect_feedback_type(body.text)
+
     if use_rag:
         queue: asyncio.Queue = asyncio.Queue()
         task = asyncio.ensure_future(
