@@ -21,7 +21,7 @@ def mock_llm():
         yield m
 
 
-FEEDBACK_PAYLOAD = {"text": "Detta är en testrapport.", "use_rag": False, "feedback_type": "general"}
+FEEDBACK_PAYLOAD = {"text": "Detta är en testrapport.", "feedback_type": "general"}
 
 # --- SCRUM-17: Endpoint receives text and responds ---
 
