@@ -1,6 +1,7 @@
 import asyncio
 import io
 import json
+import os
 
 import pypdf
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -29,11 +30,15 @@ _client = Client(model_name="qwen3-embedding:4b")
 _embedding_service = EmbeddingService(client=_client, chunk_size=100, overlap=10)
 _retrieval_service = RetrievalService()
 
-# Tillåter Next.js-frontenden (localhost:3000) att kommunicera med backend
+# Tillåter Next.js-frontenden att kommunicera med backend.
+# Sätt ALLOWED_ORIGINS i .env som kommaseparerad lista för deployment, t.ex.:
+# ALLOWED_ORIGINS=https://ditt-projekt.vercel.app,https://xxxx.ngrok-free.app
+_allowed_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000").split(",")
+print(f"DEBUG CORS origins: {_allowed_origins}")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
-    allow_credentials= True,
+    allow_origins=_allowed_origins,
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
