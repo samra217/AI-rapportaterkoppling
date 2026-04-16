@@ -22,11 +22,22 @@ class GeminiProvider(BaseLLMProvider):
     ) -> AsyncGenerator[str, None]:
         system_prompt = self.prompt_builder.get_system_prompt(feedback_type, context)
         payload = self._build_payload(system_prompt, text)
-        url = f"{GEMINI_BASE_URL}/models/{self.model_name}:streamGenerateContent?alt=sse&key={self._api_key}"
+        url = f"{GEMINI_BASE_URL}/models/{self.model_name}:streamGenerateContent?alt=sse"
+        headers = {
+            "x-goog-api-key": self._api_key,
+            "Content-Type": "application/json",
+        }
 
         async with httpx.AsyncClient(timeout=120.0) as client:
-            async with client.stream("POST", url, json=payload) as response:
-                response.raise_for_status()
+            async with client.stream("POST", url, json=payload, headers=headers) as response:
+                try:
+                    response.raise_for_status()
+                except httpx.HTTPStatusError as e:
+                    raise httpx.HTTPStatusError(
+                        f"Gemini API error: {e.response.status_code}",
+                        request=e.request,
+                        response=e.response,
+                    ) from None
                 async for line in response.aiter_lines():
                     if not line.startswith("data: "):
                         continue
