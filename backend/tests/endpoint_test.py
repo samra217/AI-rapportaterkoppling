@@ -143,7 +143,7 @@ def test_feedback_with_rag_passes_context_to_llm(client, feedback_request_with_r
 # ── _run_rag_pipeline ─────────────────────────────────────────────────────────
 
 async def test_rag_pipeline_returns_context(mock_pinecone_results):
-    request = MessageRequest(text="test", use_rag=True, feedback_type="general")
+    request = MessageRequest(text="test",  feedback_type="general")
     queue = asyncio.Queue()
 
     with patch("src.app._embedding_service") as mock_embed, \
@@ -157,7 +157,7 @@ async def test_rag_pipeline_returns_context(mock_pinecone_results):
     assert "Relevant kursmaterial 2" in result
 
 async def test_rag_pipeline_filters_matches_without_text(mock_pinecone_results):
-    request = MessageRequest(text="test", use_rag=True, feedback_type="general")
+    request = MessageRequest(text="test",  feedback_type="general")
     queue = asyncio.Queue()
 
     with patch("src.app._embedding_service") as mock_embed, \
@@ -170,7 +170,7 @@ async def test_rag_pipeline_filters_matches_without_text(mock_pinecone_results):
     assert len(result) == 2  # en match saknar "text" och ska filtreras
 
 async def test_rag_pipeline_handles_multiple_embeddings(mock_pinecone_results):
-    request = MessageRequest(text="test", use_rag=True, feedback_type="general")
+    request = MessageRequest(text="test",  feedback_type="general")
     queue = asyncio.Queue()
 
     with patch("src.app._embedding_service") as mock_embed, \
