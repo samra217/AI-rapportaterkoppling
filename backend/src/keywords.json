@@ -1,0 +1,24 @@
+{
+  "question_words": [
+    "vad", "hur", "varför", "när", "vem", "kan",
+    "vilket", "vilken", "vilka", "är"
+  ],
+  "spoken_language": [
+    "liksom", "typ", "asså", "ich", "sånt",
+    "nånting", "nåt", "dom ", "sån"
+  ],
+  "grammar_keywords": [
+    "grammatik", "grammatiskt", "språkligt korrekt", "språkfel",
+    "språkgranskning", "korrekt språk", "stavning", "stavfel",
+    "meningsbyggnad", "meningar", "böjning", "tempus", "syftningsfel",
+    "kommatering", "interpunktion", "kan du rätta", "kan du korrigera",
+    "är det rätt skrivet", "språket", "låter det bra", "låter det konstigt",
+    "förbättra språket", "göra språket bättre", "finputs"
+  ],
+  "structure_keywords": [
+    "struktur", "disposition", "uppbyggnad", "textstruktur", "stycke",
+    "styckeindelning", "inledning", "avslutning", "rubriker", "övergångar",
+    "är texten tydlig", "är den lätt att följa", "är upplägget bra",
+    "kan du bedöma strukturen", "kan du hjälpa med strukturen"
+  ]
+}

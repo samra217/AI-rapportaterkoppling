@@ -1,5 +1,7 @@
 from .base import BaseLLMProvider
 from .ollama_provider import OllamaProvider
+from .openai_provider import OpenAIProvider
+from .gemini_provider import GeminiProvider
 
 
 
@@ -18,7 +20,8 @@ def create_provider(
     """
     providers = {
         "ollama": OllamaProvider,
-        #"openai": OpenAIProvider
+        "openai": OpenAIProvider,
+        "gemini": GeminiProvider
     }
     cls = providers.get(provider)
     if cls is None:
@@ -27,4 +30,4 @@ def create_provider(
 
 
 #Här måste OpenAIProvider exempelvis läggas till ifall det ska användas
-__all__ = ["BaseLLMProvider", "OllamaProvider", "create_provider"]
+__all__ = ["BaseLLMProvider", "OllamaProvider","OpenAIProvider","GeminiProvider", "create_provider"]
