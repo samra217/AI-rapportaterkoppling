@@ -187,6 +187,8 @@ async def generate_feedback(body: MessageRequest, request: Request) -> Streaming
     via embeddingmodellen och streamar tillbaka AI-genererad återkoppling via SSE.
     """
     variant = request.cookies.get("rag_variant", "true")  # default true om cookie saknas
+    print(f"DEBUG cookies: {request.cookies}") 
+    print(f"DEBUG variant: {variant}")
     use_rag = variant == "true"
 
     return StreamingResponse(
