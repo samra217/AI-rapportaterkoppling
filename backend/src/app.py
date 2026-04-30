@@ -24,7 +24,7 @@ app = FastAPI(title="AI Rapportåterkoppling API")
 # ── Initiera LLM-provider ────────────────────────────────────
 llm = create_provider(
     provider="gemini",
-    model_name = "gemini-3-flash-preview",
+    model_name = "gemini-2.5-flash",
     system_prompts= SYSTEM_PROMPTS
 )
 
