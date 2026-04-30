@@ -156,7 +156,7 @@ async def root(
             value=variant,
             max_age=60*60*24*90, # 90 dagar
             httponly=True, 
-            samesite="lax", 
+            samesite="none", 
             secure=True
             )  
     return {"message": "API running"}
