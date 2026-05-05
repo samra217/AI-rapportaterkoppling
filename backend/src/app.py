@@ -31,7 +31,7 @@ llm = create_provider(
 
 
 # ── Initiera embedding- och retrievaltjänster ────────────────
-_client = Client(model_name="qwen3-embedding:4b")
+_client = Client(model_name="gemini-embedding-001")
 _embedding_service = EmbeddingService(client=_client, chunk_size=100, overlap=10)
 _retrieval_service = RetrievalService()
 
@@ -95,7 +95,7 @@ async def _run_rag_pipeline(request: MessageRequest, queue: asyncio.Queue) -> li
 
     RECURSIVE_TYPES = {"general", "question"}
     strategy = "recursive" if request.feedback_type in RECURSIVE_TYPES else "semantic"
-    embeddings = await _embedding_service.embed_full_text(request.text, chunking_strategy=strategy)
+    embeddings = await _embedding_service.embed_full_text(request.text, chunking_strategy=strategy, task_type="RETRIEVAL_QUERY")
 
     await queue.put("Söker efter relevant kursinformation...")
     results = [

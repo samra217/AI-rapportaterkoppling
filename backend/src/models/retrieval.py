@@ -6,7 +6,7 @@ from embeddings.embedding_model import Embedding
 load_dotenv()
 
 INDEX_NAME = "ai-rapportaterkoppling"
-DIMENSION = 2560  # Qwen3-Embedding-4B. Kanske behöver ändras beroende på modellens storlek
+DIMENSION = 3072  # Gemini-Embedding-001.
 METRIC = "cosine"  # cosine similarity
 
 

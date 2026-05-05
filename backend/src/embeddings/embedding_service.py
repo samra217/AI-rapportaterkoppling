@@ -216,10 +216,10 @@ class EmbeddingService:
         return float(np.dot(vec1, vec2) / (norm1 * norm2))
 
 
-    async def create_embedding_batch(self, texts: list[str]) -> list[Embedding]:
+    async def create_embedding_batch(self, texts: list[str], task_type: str = "RETRIEVAL_DOCUMENT") -> list[Embedding]:
         
 
-        vectors = await self.client.embed_batch(texts)
+        vectors = await self.client.embed_batch(texts, task_type=task_type)
 
         embeddings = [
             Embedding(
@@ -234,7 +234,7 @@ class EmbeddingService:
         return embeddings
 
     
-    async def embed_full_text(self, text: str, chunking_strategy: str = "recursive") -> list[Embedding]:
+    async def embed_full_text(self, text: str, chunking_strategy: str = "recursive", task_type: str = "RETRIEVAL_DOCUMENT") -> list[Embedding]:
         """
         Huvudmetoden — delar upp text och skapar embeddings.
 
@@ -256,4 +256,4 @@ class EmbeddingService:
             # Standard: recursive chunking
             chunks = self.recursive_chunks(text)
 
-        return await self.create_embedding_batch(chunks)
+        return await self.create_embedding_batch(chunks, task_type=task_type)
