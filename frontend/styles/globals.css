@@ -146,6 +146,18 @@ html, body {
   cursor: not-allowed;
 }
 
+.user-test-link {
+  color: #ff9f1a;
+  font-weight: 500;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.user-test-link:hover {
+  color:#9ca3af;
+  opacity: 0.8;
+}
+
 /* Blinkande cursor medan AI skriver */
 .cursor {
   display: inline-block;

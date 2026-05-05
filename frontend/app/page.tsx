@@ -37,9 +37,21 @@ export default function Page() {
   // Håller koll på vilken återkopplingstyp användaren har valt
   const [feedbackType, setFeedbackType] = useState<string>("general");
 
+  // Håller koll på vilken A/B-testvariant användaren fått
+  // true = RAG, false = utan RAG, null = inte hämtad ännu
+  const [ragVariant, setRagVariant] = useState<boolean | null>(null);
+
   //Tilldela A/B-testning-varianten direkt i frontend också, så vi kan skicka den som query-param om vi vill
   useEffect(() => {
-    fetch(`${API_URL}`, { credentials: "include" });
+    async function initRagVariant() {
+      // Anropar backend så att rag_variant-cookie sätts om den inte redan finns
+      await fetch(`${API_URL}`, { credentials: "include" });
+
+      // Läser sedan cookien i frontend och sparar varianten i state
+      setRagVariant(getRagVariant());
+    }
+
+    initRagVariant();
   }, []);
 
   async function handleSend(text: string, file?: File) {
@@ -152,10 +164,29 @@ export default function Page() {
     }
   }
 
+  // Väljer rätt användartestlänk beroende på cookie
+  const userTestLink =
+  ragVariant === true
+    ? "https://docs.google.com/forms/d/e/1FAIpQLSfhCg4paAY_PhpZZYfnha_MQHRuJU_T7pJWfjFLFs-boC-9mw/viewform?usp=publish-editor"
+    : "https://docs.google.com/forms/d/e/1FAIpQLSfYmSwtg7qNL1ARhR455JyedQgb1cpRq0BO-_lQlUqM2811ZA/viewform?usp=dialog";
+
   return (
     <main className="chat-page">
       <div className="chat-layout">
         <h1 className="chat-title">AI-rapportåterkoppling</h1>
+
+
+        {/* Visa användartestlänk när vi vet vilken variant användaren har */}
+        {ragVariant !== null && (
+          <a
+            href={userTestLink}
+            target="_blank"
+            rel="noreferrer"
+            className="user-test-link"
+          >
+            Länk till användartest
+          </a>
+        )}
 
         <div className="chat-window">
           {messages.length === 0 ? (
