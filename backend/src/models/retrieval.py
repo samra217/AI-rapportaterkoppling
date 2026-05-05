@@ -5,7 +5,7 @@ from embeddings.embedding_model import Embedding
 
 load_dotenv()
 
-INDEX_NAME = "ai-rapportaterkoppling"
+INDEX_NAME = "ai-rapportaterkoppling-gemini"
 DIMENSION = 3072  # Gemini-Embedding-001.
 METRIC = "cosine"  # cosine similarity
 
