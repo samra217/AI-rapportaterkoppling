@@ -24,7 +24,7 @@ app = FastAPI(title="AI Rapportåterkoppling API")
 # ── Initiera LLM-provider ────────────────────────────────────
 llm = create_provider(
     provider="gemini",
-    model_name = "gemini-2.5-flash",
+    model_name = "gemini-2.5-pro",
     system_prompts= SYSTEM_PROMPTS
 )
 
@@ -148,6 +148,7 @@ def detect_feedback_type(text: str) -> str:
 async def root(    
     request: Request,
     response: Response):
+    response.headers["Cache-Control"] = "no-store"
     ## A/B-testning för RAG: slumpmässigt tilldela användare till "RAG" eller "no-RAG" variant och spara i cookie
     variant = request.cookies.get("rag_variant")
     if variant is None:
@@ -156,8 +157,8 @@ async def root(
             key="rag_variant", 
             value=variant,
             max_age=60*60*24*90, # 90 dagar
-            httponly=True, 
-            samesite="none", 
+            httponly=False, 
+            samesite="lax", 
             secure=True
             )  
     ## Session id för historik. Detta behövs då alla användare använder en singelton LLM.
@@ -168,7 +169,9 @@ async def root(
         response.set_cookie(
             key="session_id",
             value=session_id, #Stannar bara kvar medan sidan är uppe
+            httponly=True,
             samesite="lax",
+            secure=True
         )
 
     return {"message": "API running"}
