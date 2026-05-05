@@ -3,6 +3,9 @@ from pinecone import Pinecone, ServerlessSpec
 from dotenv import load_dotenv
 from embeddings.embedding_model import Embedding
 
+
+
+
 load_dotenv()
 
 INDEX_NAME = "ai-rapportaterkoppling-gemini"
