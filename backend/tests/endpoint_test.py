@@ -125,7 +125,7 @@ def test_feedback_with_rag_calls_pipeline(client, feedback_request_with_rag):
 def test_feedback_with_rag_passes_context_to_llm(client, feedback_request_with_rag):
     captured = {}
 
-    async def mock_stream(text, context, feedback_type):
+    async def mock_stream(text, context, feedback_type, session_id):
         captured["context"] = context
         yield f"data: {json.dumps({'type': 'chunk', 'content': 'OK'})}\n\n"
 

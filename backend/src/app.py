@@ -4,6 +4,7 @@ import json
 import re
 import os
 import random
+import uuid
 
 from pathlib import Path
 
@@ -159,6 +160,17 @@ async def root(
             samesite="none", 
             secure=True
             )  
+    ## Session id för historik. Detta behövs då alla användare använder en singelton LLM.
+    ## Altså, alla är på samma instans.
+    session_id = request.cookies.get("session_id")
+    if session_id is None:
+        session_id = str(uuid.uuid4())
+        response.set_cookie(
+            key="session_id",
+            value=session_id, #Stannar bara kvar medan sidan är uppe
+            samesite="lax",
+        )
+
     return {"message": "API running"}
 
 
@@ -186,16 +198,19 @@ async def generate_feedback(body: MessageRequest, request: Request) -> Streaming
     Tar emot text från frontend, hämtar relevant kursmaterial från Pinecone
     via embeddingmodellen och streamar tillbaka AI-genererad återkoppling via SSE.
     """
+    
+    session_id = request.cookies.get("session_id", "default")
+    print(f"DEBUG session_id: {session_id}")
     variant = request.cookies.get("rag_variant", "true")  # default true om cookie saknas
     use_rag = variant == "true"
 
     return StreamingResponse(
-        _event_stream(body, use_rag),
+        _event_stream(body, use_rag, session_id=session_id),
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "Connection": "keep-alive"},
     )
 
-async def _event_stream(body: MessageRequest, use_rag: bool):
+async def _event_stream(body: MessageRequest, use_rag: bool, session_id: str = "default"):
     context = []
     feedback_type = body.feedback_type
     if feedback_type == "auto":
@@ -212,7 +227,7 @@ async def _event_stream(body: MessageRequest, use_rag: bool):
         context = await task
 
     yield _status_event("Genererar svar...")
-    async for chunk in llm.stream_response(body.text, context, body.feedback_type):
+    async for chunk in llm.stream_response(body.text, context, body.feedback_type, session_id=session_id):
         yield chunk
 
 
@@ -243,6 +258,7 @@ async def generate_feedback_from_pdf(
     if len(extracted_text) > MAX_LLM_CHARS:
         llm_text += "\n\n[Texten har trunkerats för att passa modellens kontextfönster.]"
 
+    session_id = request.cookies.get("session_id", "default")
     variant = request.cookies.get("rag_variant", "true")  # default true om cookie saknas
     use_rag = variant == "true"
 
@@ -266,7 +282,7 @@ async def generate_feedback_from_pdf(
             yield _status_event("Läser PDF...")
 
         yield _status_event("Genererar svar...")
-        async for chunk in llm.stream_response(llm_text, context, feedback_type):
+        async for chunk in llm.stream_response(llm_text, context, feedback_type, session_id):
             yield chunk
 
     return StreamingResponse(
