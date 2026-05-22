@@ -27,3 +27,13 @@ class BaseLLMProvider(ABC):
             'data: {"done": true}\n\n'    (avslutning)
         """
         ...
+
+    
+    async def generate_structured(
+        self, 
+        text: str,
+        context: list[str],
+        feedback_type: str,
+        schema: dict,
+        session_id: str = "default") -> dict[any]:
+        raise NotImplementedError

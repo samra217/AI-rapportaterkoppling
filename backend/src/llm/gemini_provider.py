@@ -6,6 +6,7 @@ from google import genai
 from google.genai import types
 from .base import BaseLLMProvider
 from google.genai.errors import ServerError
+from typing import Any
 
 
 class GeminiProvider(BaseLLMProvider):
@@ -18,22 +19,29 @@ class GeminiProvider(BaseLLMProvider):
         self._client = genai.Client(api_key=api_key)
         self._sessions: dict[str, any] = {}  # session_id -> Chat-objekt
 
-    def _get_or_create_session(self, session_id: str, system_prompt: str, feedback_type: str):
+    def _get_or_create_session(self, session_id: str, system_prompt: str, feedback_type: str, mime: str = None, schema: dict = None):
         current = self._sessions.get(session_id)
 
         # Återanvänd om samma feedback_type
-        if current and current["feedback_type"] == feedback_type:
+        if current and current["feedback_type"] == feedback_type and current["schema"] == schema:
             return current["chat"]
 
         # Annars skapa ny chat — med befintlig historik om sessionen redan finns
         history = current["chat"].get_history() if current else None
 
+        config_kwargs = {"system_instruction": system_prompt}
+        if mime:
+            config_kwargs["response_mime_type"] = mime
+        if schema:
+            config_kwargs["response_schema"] = schema
+
+
         new_chat = self._client.chats.create(
             model=self.model_name,
-            config=types.GenerateContentConfig(system_instruction=system_prompt),
+            config=types.GenerateContentConfig(**config_kwargs),
             history=history,
         )
-        self._sessions[session_id] = {"chat": new_chat, "feedback_type": feedback_type}
+        self._sessions[session_id] = {"chat": new_chat, "feedback_type": feedback_type, "schema" : schema}
         return new_chat
 
     def clear_session(self, session_id: str) -> None:
@@ -49,14 +57,12 @@ class GeminiProvider(BaseLLMProvider):
     ) -> AsyncGenerator[str, None]:
         system_prompt = self.prompt_builder.get_system_prompt(feedback_type, context)
         chat = self._get_or_create_session(session_id, system_prompt, feedback_type)
-        queue = asyncio.Queue()
-        loop = asyncio.get_event_loop()
         max_retries = 3
 
         for attempt in range(max_retries):
             try:
                 queue = asyncio.Queue()
-                loop = asyncio.get_event_loop()
+                loop = asyncio.get_running_loop()
 
                 def producer():
                     try:
@@ -88,3 +94,31 @@ class GeminiProvider(BaseLLMProvider):
                 else:
                     yield f"data: {json.dumps({'type': 'error', 'message': 'Gemini API is unavailable'})}\n\n"
                     raise
+
+    
+    async def generate_structured(
+        self, 
+        text: str,
+        context: list[str],
+        feedback_type: str,
+        schema: dict,
+        session_id: str = "default") -> dict[str, Any]:
+        system_prompt = self.prompt_builder.get_system_prompt(feedback_type, context)
+        chat = self._get_or_create_session(session_id, system_prompt, feedback_type, mime="application/json", schema=schema)
+        max_retries = 3
+        for attempt in range(max_retries):
+            try:
+                response = await asyncio.get_running_loop().run_in_executor(
+                    None, lambda: chat.send_message(text)
+                )
+                try:
+                    return json.loads(response.text)
+                except json.JSONDecodeError as e:
+                    raise ValueError("Kunde inte parse:a JSON-svar {e}")
+            except ServerError as e:
+                if "503" in str(e) and attempt < max_retries -1:
+                    await asyncio.sleep(2**attempt)
+                else:
+                    raise
+        
+        
