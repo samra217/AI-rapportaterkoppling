@@ -9,6 +9,9 @@ out/
 build/
 dist/
 
+#Dev
+app/dev/
+
 # Python
 __pycache__/
 *.py[cod]
