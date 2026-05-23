@@ -1,6 +1,6 @@
 {
   "documentId": "rapportmall_individuell_rapport",
-  "title": "Individuell rapport – komplett mall med instruktioner per avsnitt",
+  "title": "Individuell projektplan/rapport – mall och instruktioner (TNM094)",
   "type": "report_template",
   "sources": [
     "instruktioner-individuell_rapport-x.pdf",
@@ -8,26 +8,32 @@
   ],
   "globalInstructions": {
     "purpose": [
-      "Reflektera över hur teorier appliceras i ett verkligt projekt och omvandlas till praktik.",
-      "Utgöra individuell kunskapskontroll för kursen.",
-      "Skapa en teknisk utredning och en genomarbetad projektplan baserad på systemutvecklingsprinciper."
+      "Locka fram reflektion över hur teorier appliceras i ett verkligt projekt och omvandlas till praktik.",
+      "Lägga en kunskapsmässig grund inför projektarbetet och den gemensamma utformningen av projektplanen.",
+      "Utgöra individuell kunskapskontroll för att säkerställa förståelse nödvändig för projektet.",
+      "Skapa en välmotiverad teknisk utredning för ett projektrelaterat problem samt en genomarbetad plan för hur projektet kan genomföras."
     ],
     "constraints": {
       "language": "svenska",
       "maxWords": 6000,
+      "maxWordsScope": "kapitel 1–N (appendix ej inkluderat)",
       "targetAudience": "medietekniker år 3 som ännu inte läst TNM094",
       "structureLocked": true
     },
     "styleRules": [
-      "Använd 'ska' istället för 'bör'.",
-      "Lämna inte organisatoriska beslut till gruppen – beskriv roller.",
-      "Beskriv inte bara vad som ska göras utan även hur.",
-      "Det som inte planerats för kommer inte att genomföras."
+      "Planen rekommenderar inte – den kommenderar och beskriver tydligt hur gruppen ska arbeta.",
+      "Använd 'ska' i stället för 'bör'.",
+      "Lämna inte organisatoriska beslut till gruppen – beskriv roller i stället för namn.",
+      "Beskriv inte bara 'att' utan även 'hur' (rutiner ska beskrivas och motiveras).",
+      "Det som inte planerats för kommer inte att genomföras.",
+      "Planen ska kunna användas av intressenter för frågor som kvalitet, ansvar och hur utvecklare ska hantera koden."
     ],
     "examination": [
-      "Rapporten rättas både tekniskt och språkligt.",
-      "Godkänt krävs på alla delar.",
-      "Bedömningen fokuserar på hur väl val motiveras med teori och referenser."
+      "Examinationen sker genom rättning både språkligt och tekniskt.",
+      "För godkänt krävs godkänt på båda rättningarna.",
+      "Teknisk rättning sker enligt bedömningsmall i kursdokumenten; språklig rättning sker av ISV/Språkverkstaden.",
+      "Bedömningen fokuserar på hur väl val motiveras genom teorier och referenser (inte 'rätt/fel' i sig).",
+      "För godkänt krävs att man uppnått godkänt på alla delar; första rättningen ger kommentarer utan samlat betyg."
     ]
   },
   "sections": [
@@ -35,113 +41,121 @@
       "id": "sammanfattning",
       "name": "Sammanfattning",
       "instructions": [
-        "Beskriv och motivera det studerade problemet, metoden samt resultat och slutsatser.",
+        "Beskriv och motivera problemet, metoden samt resultat och slutsatser kort och koncist.",
         "Arbetets bidrag till huvudområdet ska tydligt framgå.",
-        "Sammanfattningen ska justeras sist och innehålla tre stycken: bakgrund/utmaningar, metod/utredning, slutsatser och påverkan på projektplanen.",
-        "Inga referenser eller ekvationer får förekomma."
+        "Justera sammanfattningen sist; den kan vara tre stycken: (1) bakgrund/utmaningar, (2) metod/utredning kopplat till frågeställningar, (3) slutsatser och hur de påverkat projektplanen.",
+        "Sammanfattningen innehåller inga referenser eller ekvationer."
       ]
     },
     {
       "id": "kapitel1_inledning",
       "name": "Kapitel 1 – Teknisk utredning (inledning)",
       "instructions": [
-        "Beskriv bakgrund, motivering, syfte, frågeställningar och eventuell avgränsning.",
-        "Ge läsaren kontext: vad rapporten handlar om och vilka frågor som besvaras.",
-        "Redogör inte för detaljer – dessa hör hemma i senare avsnitt.",
-        "Den tekniska utmaningen ska leda naturligt till syfte och frågeställning."
+        "Behandla bakgrund, motivering, syfte, frågeställningar och eventuell avgränsning.",
+        "Ge kontext: vad rapporten handlar om och vilka frågor läsaren kan förvänta sig svar på.",
+        "Beskriv projektet och dess bakgrund kort, men inkludera inte detaljer som hör hemma i senare avsnitt.",
+        "Det som är tekniskt utmanande ska leda naturligt till syfte och frågeställningar.",
+        "Exempel på vad teknisk utredning kan vara: litteraturstudie (teknisk lösning eller arbetssätt), utvärdering/test av programvaror eller bibliotek, eller implementation av metod (omfattning måste hållas rimlig)."
       ]
     },
     {
       "id": "1_1_syfte",
       "name": "1.1 Syfte",
       "instructions": [
-        "Beskriv varför den tekniska utredningen genomförs och vad den ska åstadkomma.",
-        "Identifiera unika egenskaper, svårigheter och osäkerheter i projektet.",
+        "Beskriv varför den tekniska utredningen görs och vad den ska åstadkomma, t.ex. minska osäkerhet i projektplaneringen genom att välja lämplig lösning eller arbetssätt.",
+        "Lyft fram vad som är unikt med projektet och vilka svårigheter/osäkerheter som finns.",
         "Motivera varför just dessa svårigheter valts för utredning.",
-        "Syftet ska speglas i frågeställningarna."
+        "Dina val ska återspeglas i frågeställningarna (1.2).",
+        "Utgå från att läsaren är skeptisk: motivera val för att övertyga."
       ]
     },
     {
       "id": "1_2_fragestallning",
       "name": "1.2 Frågeställning",
       "instructions": [
-        "Formulera en tydlig, självbärande vetenskaplig frågeställning med frågetecken.",
-        "Frågan ska vara möjlig att besvara i slutsatskapitlet.",
-        "Undvik generella formuleringar – var specifik.",
-        "Förtydliga gärna frågan med några meningar."
+        "Formulera en specifik, självbärande och otvetydig vetenskaplig fråga som avslutas med frågetecken.",
+        "Frågan ska besvaras i slutsatser (1.7) eller så ska det anges varför den inte kunde besvaras.",
+        "I denna rapport räcker det med en frågeställning.",
+        "Förtydliga gärna frågan med ett par meningar om vad som menas och hur den kan besvaras.",
+        "Frågeställningen ska vara tillräckligt specifik: om den kan flyttas mellan helt olika projekt utan att påverkas är den för generell."
       ]
     },
     {
       "id": "1_3_relaterat_arbete",
       "name": "1.3 Relaterat arbete",
       "instructions": [
-        "Beskriv minst två relaterade arbeten.",
-        "För varje arbete: vad de gör och hur de relaterar till din utredning.",
-        "Använd korrekta referenser och placera dem där påståenden görs."
+        "Beskriv arbeten som behandlar liknande frågeställningar.",
+        "För varje arbete: 1–2 meningar om vad de gör och ca 1 mening om hur det relaterar till din utredning.",
+        "Referera till minst två arbeten.",
+        "Placera referenser där påståenden görs och följ grundregler (t.ex. mellanslag före referens)."
       ]
     },
     {
       "id": "1_4_metod",
       "name": "1.4 Metod",
       "instructions": [
-        "Beskriv vad som utreds och hur utredningen genomförs.",
-        "Redogör för jämförelser, tester eller litteraturstudier.",
-        "Metoden ska vara reproducerbar.",
-        "Omfatta cirka 1–3 stycken."
+        "Beskriv vad som utreds och tillvägagångssättet i detalj.",
+        "Beskriv alternativ som jämförs och hur jämförelsen genomförs.",
+        "Metoden ska vara reproducerbar med rimliga medel.",
+        "Omfatta ungefär 1–3 stycken."
       ]
     },
     {
       "id": "1_5_resultat",
       "name": "1.5 Resultat",
       "instructions": [
-        "Presentera resultaten objektivt och faktamässigt.",
-        "Ingen analys eller värdering får förekomma här.",
-        "Resultaten ska möjliggöra besvarande av frågeställningen."
+        "Presentera resultaten faktamässigt och så objektivt som möjligt.",
+        "Analysera, diskutera eller värdera inte resultaten här – det hör till diskussionen.",
+        "Resultaten ska ge underlag för att besvara frågeställningen.",
+        "I denna utredning räcker det att jämföra existerande metoder enligt alternativen i inledningen."
       ]
     },
     {
       "id": "1_6_diskussion",
       "name": "1.6 Diskussion",
       "instructions": [
-        "Tolka resultaten i relation till frågeställningen.",
-        "Diskutera styrkor, svagheter och projektberoende förutsättningar.",
-        "Relatera resultaten till teori och tidigare forskning.",
-        "Resonera kring alternativa utfall och framtida implikationer."
+        "Tolka resultaten i relation till frågeställningen och gör dem begripliga för läsaren.",
+        "Resonera om under vilka förutsättningar en metod är bättre och koppla till projektets förutsättningar.",
+        "Diskutera oväntade utfall och hur teori/källor relaterar till resultaten.",
+        "Generaliserar, ifrågasätt, ta ställning och blicka framåt."
       ]
     },
     {
       "id": "1_7_slutsatser",
       "name": "1.7 Slutsatser",
       "instructions": [
-        "Sammanfatta syftet och hur det uppnåtts.",
-        "Besvara frågeställningen tydligt.",
-        "Diskutera hur slutsatsen påverkar projektplanen.",
-        "Ge rekommendationer vid förändrade förutsättningar."
+        "Sammanfatta syftet och hur det uppnåtts (ett stycke).",
+        "Besvara frågeställningen och påminn läsaren om hur frågan formulerades.",
+        "Relatera svaret till projektets förutsättningar och rekommendera val om förutsättningar ändras.",
+        "Om du tar upp framtida arbete ska det vara konkret och väl genomtänkt.",
+        "Kontrollera i efterhand att frågeställningen faktiskt är besvarad."
       ]
     },
     {
       "id": "kapitel2_inledning",
       "name": "Kapitel 2 – Projektplan (inledning)",
       "instructions": [
-        "Guida läsaren in i projektplanen.",
-        "Beskriv projektets förutsättningar, intressenter, resurser och osäkerheter.",
-        "Undvik att rada upp rubriker."
+        "Kapitelinledningen ska guida läsaren in i kapitlet; undvik att rada upp rubriker.",
+        "Beskriv att kapitlet handlar om att göra en plan, vad projektet ska utreda och vilka förutsättningar som är viktiga.",
+        "Nämn t.ex. antal deltagare, erfarenheter/färdigheter, resurser/hårdvara och intressenter (kund/slutkund).",
+        "Lyft sådant som är extra viktigt eller osäkert och som måste tas hänsyn till i planen.",
+        "Undvik omotiverade teknik-/rutinval; texten ska övertyga läsaren om att planen är den rätta."
       ]
     },
     {
       "id": "2_1_system",
       "name": "2.1 System och tekniska lösningar",
       "instructions": [
-        "Ge en översikt av systemet, dess delar och hur de samverkar.",
-        "Beskriv realistiska och motiverade antaganden."
+        "Inled med en översikt av systemet som ska byggas, dess delar och hur de ska fungera tillsammans.",
+        "Tidigt i projektet kan mycket vara spekulativt, men det ska vara realistiskt och välmotiverat."
       ]
     },
     {
       "id": "2_1_1_krav",
       "name": "2.1.1 Grundläggande krav och systembegränsningar",
       "instructions": [
-        "Beskriv systemets mål och mätbara krav.",
-        "Redogör för systembegränsningar såsom prestanda och användarantal.",
+        "Motivera och beskriv systemets mål och mätbara krav för att målet ska anses uppfyllt.",
+        "Diskutera systembegränsningar som samtidiga användare och svarstid.",
         "Krav kan presenteras i punktlista."
       ]
     },
@@ -149,107 +163,635 @@
       "id": "2_1_2_malplattform",
       "name": "2.1.2 Målplattform",
       "instructions": [
-        "Motivera målplattformen utifrån användarna.",
-        "Beskriv hårdvara, mjukvara och operativsystem.",
-        "Redogör för eventuell tredjepartsprogramvara."
+        "Motivera målplattformen utifrån användarna av projektets resultat.",
+        "Beskriv användarnas hårdvara/mjukvara/operativsystem.",
+        "Beskriv hur tredjepartsprogramvara används för att underlätta stöd eller utveckling mot målplattformen."
       ]
     },
     {
       "id": "2_1_3_arkitektur",
       "name": "2.1.3 Grundläggande systemarkitektur",
       "instructions": [
-        "Beskriv systemets arkitektur, komponenter och moduler.",
-        "Använd C4-modellen med minst två nivåer.",
-        "Arkitekturen ska reflekteras i tidsplanen."
+        "Motivera och beskriv systemets grundläggande arkitektur: interna/externa komponenter och noder.",
+        "Beskriv hur viktiga systemdelar delas upp i moduler med specifika uppgifter.",
+        "Beskriv programspråk, ramverk och stöd som behövs för arkitekturen.",
+        "Inkludera en eller flera figurer enligt C4-modellen (minst två nivåer, gärna tre).",
+        "Komponenterna ska reflekteras i tidsplanen (2.2.3)."
       ]
     },
     {
       "id": "2_1_4_utvecklingsmiljo",
       "name": "2.1.4 Utvecklingsmiljö",
       "instructions": [
-        "Beskriv projektets utvecklingsförutsättningar.",
-        "Motivera val av verktyg, IDE, bibliotek och teknikstöd.",
-        "Förklara varför dessa val är bäst lämpade."
+        "Besvara i 2–3 stycken: (1) projektets förutsättningar kopplade till utvecklingsmiljön, (2) vilka verktyg/bibliotek som fungerar, (3) vilket verktyg som löser problemet bäst och varför.",
+        "Koppla valen till projektets komponenter och behov av kommunikation mellan komponenter."
+      ]
+    },
+    {
+      "id": "2_2_projekthantering_inledning",
+      "name": "2.2 Projekthantering (inledning)",
+      "instructions": [
+        "Sammanfatta kort de projektförutsättningar som är relevanta för styrning och samarbete.",
+        "Texten ska leda in läsaren till avsnitt 2.2.1–2.2.4."
       ]
     },
     {
       "id": "2_2_1_metodik",
       "name": "2.2.1 Utvecklingsmetodik",
       "instructions": [
-        "Beskriv projektets metodförutsättningar.",
-        "Jämför relevanta metodiker med stöd av litteratur.",
-        "Motivera metodvalet.",
-        "Beskriv hur metodiken ska användas i praktiken."
+        "Besvara i 2–4 stycken: (1) metodförutsättningar (projektstorlek, kommunikation, längd, osäkerheter), (2) lämpliga metodiker (med referenser), (3) vilken som passar bäst och varför, (4) hur metodiken ska användas i praktiken.",
+        "Undvik att bara beskriva en metodik generellt; motivera och gör den projektspecifik.",
+        "Strukturera gärna som: förutsättningar → alternativ → kriterier/behöv → val och varför."
       ]
     },
     {
       "id": "2_2_2_organisation",
       "name": "2.2.2 Organisation",
       "instructions": [
-        "Beskriv roller, ansvar och eventuella arbetsgrupper.",
-        "Motivera organisationsstrukturen."
+        "Motivera och beskriv vilka som ska ingå: utvecklare och externa intressenter.",
+        "Beskriv ansvarsfördelning och eventuell förändring över tid.",
+        "Beskriv arbetsgrupper (om några) och deras syften/uppgifter.",
+        "Lista varje roll och beskriv den med 1–2 meningar."
       ]
     },
     {
       "id": "2_2_3_tidsplan",
       "name": "2.2.3 Tidsplan",
       "instructions": [
-        "Presentera och motivera en tidsplan med GANTT-schema.",
-        "Koppla aktiviteter till systemkomponenter.",
-        "Redogör för beroenden, tester och studier."
+        "Beskriv, diskutera och motivera tidsplan för hela projektet: sprints, möten, milstolpar, planering och leverans.",
+        "Inkludera ett GANTT-schema som översikt.",
+        "Koppla aktiviteter till systemets komponenter och deras beroenden.",
+        "Planera in tester/studier och vad som krävs för att de ska kunna genomföras.",
+        "Tips: gör work-breakdown-structure; lägg komponenter på vertikal axel och tid på horisontell; motivera ordningen i text.",
+        "Markera milstolpar i GANTT med diamantformer och datum/namn."
       ]
     },
     {
       "id": "2_2_4_milstolpar",
       "name": "2.2.4 Milstolpar och leverabler",
       "instructions": [
-        "Lista och motivera milstolpar med datum.",
-        "Beskriv hur man avgör om en milstolpe är uppnådd.",
-        "Antalet milstolpar ska vara begränsat."
+        "Lista och beskriv/motivera milstolpar och leverabler (rapporter, prototyper, färdigt system).",
+        "En milstolpe ska vara kopplad till ett exakt datum och det ska gå att avgöra om den är avklarad.",
+        "Ange datum och beskriv kriterier så en utomstående kan avgöra om det är klart.",
+        "Ha få milstolpar eftersom projektet är kort; slutet av en sprint är inte automatiskt en milstolpe."
       ]
     },
     {
       "id": "2_3_rutiner",
       "name": "2.3 Rutiner och principer",
       "instructions": [
-        "Beskriv hur projektet säkerställer samarbete och kvalitet.",
-        "Texten ska vara praktiskt vägledande för utvecklare."
+        "Sammanfatta i 1–2 stycken det viktigaste för att säkerställa fungerande samarbete och rätt kvalitet.",
+        "En utvecklare ska efter läsning förstå hur personen ska arbeta i projektet.",
+        "Koppla rutiner till projektet och vald utvecklingsmetodik för att skapa bra flöde."
+      ]
+    },
+    {
+      "id": "2_3_1_motesrutiner",
+      "name": "2.3.1 Mötesprinciper och rutiner",
+      "instructions": [
+        "Beskriv vilka mötestyper gruppen ska ha och hur de ska gå till.",
+        "Beskriv rutiner per möte: längd och varför, kundmedverkan, beslutsrutiner (t.ex. majoritet) och motivering."
+      ]
+    },
+    {
+      "id": "2_3_2_kravhantering",
+      "name": "2.3.2 Rutiner för kravhantering och -spårning",
+      "instructions": [
+        "Beskriv hur gruppen ska arbeta med kravhantering och ev. kravspårning samt vilket teknikstöd som används.",
+        "Kravspårning ska ge kontroll över koppling mellan krav och arkitektur, design, kod, enhetstest, integrationstest och systemtest.",
+        "Beskriv hur projektet säkerställer synkronisering mellan intressenternas behov och genomförandet."
+      ]
+    },
+    {
+      "id": "2_3_3_versionshantering",
+      "name": "2.3.3 Rutiner för versionshantering",
+      "instructions": [
+        "Beskriv hur gruppen ska arbeta med versionshantering och vilket teknikstöd som används.",
+        "Koppla versionshantering till utvecklingsmetodiken (t.ex. när grenar skapas/hanteras).",
+        "Ta även upp versionshantering för annan dokumentation om relevant.",
+        "En utvecklare ska förstå hur arbetet med versionshantering ska gå till."
+      ]
+    },
+    {
+      "id": "2_3_4_arkitektur_design",
+      "name": "2.3.4 Rutiner för systemarkitektur och programdesign",
+      "instructions": [
+        "Beskriv och motivera hur gruppen ska arbeta med arkitektur och programdesign.",
+        "Om modellering används: vilka tekniker och när.",
+        "Koppla arbetssättet till vad som är unikt med projektet.",
+        "Programdesign avser stegen innan kod skrivs (inte visuellt utseende)."
+      ]
+    },
+    {
+      "id": "2_3_5_dokumentation",
+      "name": "2.3.5 Rutiner för dokumentation",
+      "instructions": [
+        "Beskriv och motivera hur dokumentation ska göras för kod, möten och andra delar av processen.",
+        "Beskriv och motivera vilket teknikstöd som används."
       ]
     },
     {
       "id": "2_3_6_kvalitet",
       "name": "2.3.6 Rutiner för kvalitetssäkring",
       "instructions": [
-        "Beskriv hur granskning och testning genomförs.",
-        "Motivera val av testtyper och när de utförs.",
-        "Koppla kvalitetssäkring till metodik och andra rutiner."
+        "Beskriv hur gruppen ska arbeta med kvalitetssäkring av kod: granskning och testning, samt teknikstöd.",
+        "Beskriv testtyper som ska genomföras, när och varför; koppla till andra rutiner/metodik.",
+        "Om användartester: beskriv syfte, alternativ och valt upplägg samt när i processen de utförs.",
+        "Exempel på koppling: dagen innan sprintgranskning genomförs integrationstest av ny funktionalitet."
       ]
     },
     {
       "id": "kapitel3_etik",
       "name": "Kapitel 3 – Etisk och samhällelig reflektion",
       "instructions": [
-        "Diskutera projektets konsekvenser i ett bredare samhällsperspektiv.",
-        "Behandla etiska aspekter som integritet, säkerhet och påverkan.",
-        "Reflektionen ska vara realistisk och kopplad till projektet."
+        "Skriv 1–2 stycken som diskuterar arbetet i ett vidare sammanhang.",
+        "Behandla samhälleliga/etiska aspekter (t.ex. liv och hälsa, samhällsfunktionalitet, demokrati, rättssäkerhet, mänskliga rättigheter, miljö, ekonomiska värden, nationell suveränitet).",
+        "Reflektera över påverkan av systemet/användandet i större kontext och risker vid felanvändning.",
+        "Reflektionen ska ta ett vidare grepp men vara realistisk och kopplad till projektet/systemet."
       ]
     },
     {
       "id": "referenser",
       "name": "Litteraturförteckning",
       "instructions": [
-        "Använd vetenskapliga källor.",
-        "Följ angiven referensstil.",
-        "BibTeX rekommenderas."
+        "Ange litteraturförteckning med vetenskapliga och relevanta källor.",
+        "Följ angiven referensstil (exempelresurs finns i mallen).",
+        "BibTeX (.bib) rekommenderas för hantering av referenser."
       ]
     },
     {
-      "id": "appendix",
-      "name": "Bilagor",
+      "id": "appendix_a",
+      "name": "Bilaga A – Bilaga",
       "instructions": [
-        "Placera kompletterande material efter \\appendix.",
-        "Bilagor ska vara relevanta men inte nödvändiga för förståelsen."
+        "Efter \\appendix placeras kapitel som ska behandlas som appendix.",
+        "Bilagor ska vara kopplade till arbetet men inte nödvändiga för att förstå innehållet.",
+        "Exempel: arbetsfördelning, site-karta, skärmdumpar."
       ]
+    },
+    {
+      "id": "appendix_b_sprakbruk",
+      "name": "Bilaga B – Allmänt om språkbruk",
+      "instructions": [
+        "Börja med innehållet: vad rapporten handlar om; använd gärna brainstorming/mind map.",
+        "Strukturen ska handleda läsaren från grund till topp; börja lite under antagen nivå för gemensam förståelse.",
+        "Använd styckesindelning och skapa flöde genom texten.",
+        "En bra text ska gå att läsa och förstå i sin struktur även om rubriker tas bort."
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "rapportmall_individuell_rapport::global",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "globalInstructions",
+      "title": "Globala instruktioner",
+      "text": "Syfte: Locka fram reflektion över hur teorier appliceras i ett verkligt projekt och omvandlas till praktik. Lägga en kunskapsmässig grund inför projektarbetet och den gemensamma utformningen av projektplanen. Utgöra individuell kunskapskontroll för att säkerställa förståelse nödvändig för projektet. Skapa en välmotiverad teknisk utredning för ett projektrelaterat problem samt en genomarbetad plan för hur projektet kan genomföras.\n\nBegränsningar: Språk: svenska. Max 6000 ord (kapitel 1–N (appendix ej inkluderat)). Målgrupp: medietekniker år 3 som ännu inte läst TNM094. Struktur låst: true.\n\nStilregler: Planen rekommenderar inte – den kommenderar och beskriver tydligt hur gruppen ska arbeta. Använd 'ska' i stället för 'bör'. Lämna inte organisatoriska beslut till gruppen – beskriv roller i stället för namn. Beskriv inte bara 'att' utan även 'hur' (rutiner ska beskrivas och motiveras). Det som inte planerats för kommer inte att genomföras. Planen ska kunna användas av intressenter för frågor som kvalitet, ansvar och hur utvecklare ska hantera koden.\n\nExamination: Examinationen sker genom rättning både språkligt och tekniskt. För godkänt krävs godkänt på båda rättningarna. Teknisk rättning sker enligt bedömningsmall i kursdokumenten; språklig rättning sker av ISV/Språkverkstaden. Bedömningen fokuserar på hur väl val motiveras genom teorier och referenser (inte 'rätt/fel' i sig). För godkänt krävs att man uppnått godkänt på alla delar; första rättningen ger kommentarer utan samlat betyg.",
+      "sourcePaths": [
+        "instruktioner-individuell_rapport-x.pdf",
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "language": "svenska",
+        "maxWords": 6000,
+        "maxWordsScope": "kapitel 1–N (appendix ej inkluderat)",
+        "targetAudience": "medietekniker år 3 som ännu inte läst TNM094",
+        "structureLocked": true
+      }
+    },
+
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::sammanfattning",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "sammanfattning",
+      "title": "Sammanfattning",
+      "text": "Beskriv och motivera problemet, metoden samt resultat och slutsatser kort och koncist. Arbetets bidrag till huvudområdet ska tydligt framgå. Justera sammanfattningen sist; den kan vara tre stycken: (1) bakgrund/utmaningar, (2) metod/utredning kopplat till frågeställningar, (3) slutsatser och hur de påverkat projektplanen. Sammanfattningen innehåller inga referenser eller ekvationer.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "Sammanfattning"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::kapitel1_inledning",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "kapitel1_inledning",
+      "title": "Kapitel 1 – Teknisk utredning (inledning)",
+      "text": "Behandla bakgrund, motivering, syfte, frågeställningar och eventuell avgränsning. Ge kontext: vad rapporten handlar om och vilka frågor läsaren kan förvänta sig svar på. Beskriv projektet och dess bakgrund kort, men inkludera inte detaljer som hör hemma i senare avsnitt. Det som är tekniskt utmanande ska leda naturligt till syfte och frågeställningar. Exempel på vad teknisk utredning kan vara: litteraturstudie (teknisk lösning eller arbetssätt), utvärdering/test av programvaror eller bibliotek, eller implementation av metod (omfattning måste hållas rimlig).",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "Kapitel 1 – Teknisk utredning (inledning)"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::1_1_syfte",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "1_1_syfte",
+      "title": "1.1 Syfte",
+      "text": "Beskriv varför den tekniska utredningen görs och vad den ska åstadkomma, t.ex. minska osäkerhet i projektplaneringen genom att välja lämplig lösning eller arbetssätt. Lyft fram vad som är unikt med projektet och vilka svårigheter/osäkerheter som finns. Motivera varför just dessa svårigheter valts för utredning. Dina val ska återspeglas i frågeställningarna (1.2). Utgå från att läsaren är skeptisk: motivera val för att övertyga.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "1.1 Syfte"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::1_2_fragestallning",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "1_2_fragestallning",
+      "title": "1.2 Frågeställning",
+      "text": "Formulera en specifik, självbärande och otvetydig vetenskaplig fråga som avslutas med frågetecken. Frågan ska besvaras i slutsatser (1.7) eller så ska det anges varför den inte kunde besvaras. I denna rapport räcker det med en frågeställning. Förtydliga gärna frågan med ett par meningar om vad som menas och hur den kan besvaras. Frågeställningen ska vara tillräckligt specifik: om den kan flyttas mellan helt olika projekt utan att påverkas är den för generell.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "1.2 Frågeställning"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::1_3_relaterat_arbete",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "1_3_relaterat_arbete",
+      "title": "1.3 Relaterat arbete",
+      "text": "Beskriv arbeten som behandlar liknande frågeställningar. För varje arbete: 1–2 meningar om vad de gör och ca 1 mening om hur det relaterar till din utredning. Referera till minst två arbeten. Placera referenser där påståenden görs och följ grundregler (t.ex. mellanslag före referens).",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "1.3 Relaterat arbete"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::1_4_metod",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "1_4_metod",
+      "title": "1.4 Metod",
+      "text": "Beskriv vad som utreds och tillvägagångssättet i detalj. Beskriv alternativ som jämförs och hur jämförelsen genomförs. Metoden ska vara reproducerbar med rimliga medel. Omfatta ungefär 1–3 stycken.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "1.4 Metod"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::1_5_resultat",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "1_5_resultat",
+      "title": "1.5 Resultat",
+      "text": "Presentera resultaten faktamässigt och så objektivt som möjligt. Analysera, diskutera eller värdera inte resultaten här – det hör till diskussionen. Resultaten ska ge underlag för att besvara frågeställningen. I denna utredning räcker det att jämföra existerande metoder enligt alternativen i inledningen.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "1.5 Resultat"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::1_6_diskussion",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "1_6_diskussion",
+      "title": "1.6 Diskussion",
+      "text": "Tolka resultaten i relation till frågeställningen och gör dem begripliga för läsaren. Resonera om under vilka förutsättningar en metod är bättre och koppla till projektets förutsättningar. Diskutera oväntade utfall och hur teori/källor relaterar till resultaten. Generaliserar, ifrågasätt, ta ställning och blicka framåt.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "1.6 Diskussion"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::1_7_slutsatser",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "1_7_slutsatser",
+      "title": "1.7 Slutsatser",
+      "text": "Sammanfatta syftet och hur det uppnåtts (ett stycke). Besvara frågeställningen och påminn läsaren om hur frågan formulerades. Relatera svaret till projektets förutsättningar och rekommendera val om förutsättningar ändras. Om du tar upp framtida arbete ska det vara konkret och väl genomtänkt. Kontrollera i efterhand att frågeställningen faktiskt är besvarad.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "1.7 Slutsatser"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::kapitel2_inledning",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "kapitel2_inledning",
+      "title": "Kapitel 2 – Projektplan (inledning)",
+      "text": "Kapitelinledningen ska guida läsaren in i kapitlet; undvik att rada upp rubriker. Beskriv att kapitlet handlar om att göra en plan, vad projektet ska utreda och vilka förutsättningar som är viktiga. Nämn t.ex. antal deltagare, erfarenheter/färdigheter, resurser/hårdvara och intressenter (kund/slutkund). Lyft sådant som är extra viktigt eller osäkert och som måste tas hänsyn till i planen. Undvik omotiverade teknik-/rutinval; texten ska övertyga läsaren om att planen är den rätta.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "Kapitel 2 – Projektplan (inledning)"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_1_system",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_1_system",
+      "title": "2.1 System och tekniska lösningar",
+      "text": "Inled med en översikt av systemet som ska byggas, dess delar och hur de ska fungera tillsammans. Tidigt i projektet kan mycket vara spekulativt, men det ska vara realistiskt och välmotiverat.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.1 System och tekniska lösningar"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_1_1_krav",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_1_1_krav",
+      "title": "2.1.1 Grundläggande krav och systembegränsningar",
+      "text": "Motivera och beskriv systemets mål och mätbara krav för att målet ska anses uppfyllt. Diskutera systembegränsningar som samtidiga användare och svarstid. Krav kan presenteras i punktlista.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.1.1 Grundläggande krav och systembegränsningar"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_1_2_malplattform",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_1_2_malplattform",
+      "title": "2.1.2 Målplattform",
+      "text": "Motivera målplattformen utifrån användarna av projektets resultat. Beskriv användarnas hårdvara/mjukvara/operativsystem. Beskriv hur tredjepartsprogramvara används för att underlätta stöd eller utveckling mot målplattformen.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.1.2 Målplattform"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_1_3_arkitektur",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_1_3_arkitektur",
+      "title": "2.1.3 Grundläggande systemarkitektur",
+      "text": "Motivera och beskriv systemets grundläggande arkitektur: interna/externa komponenter och noder. Beskriv hur viktiga systemdelar delas upp i moduler med specifika uppgifter. Beskriv programspråk, ramverk och stöd som behövs för arkitekturen. Inkludera en eller flera figurer enligt C4-modellen (minst två nivåer, gärna tre). Komponenterna ska reflekteras i tidsplanen (2.2.3).",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.1.3 Grundläggande systemarkitektur"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_1_4_utvecklingsmiljo",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_1_4_utvecklingsmiljo",
+      "title": "2.1.4 Utvecklingsmiljö",
+      "text": "Besvara i 2–3 stycken: (1) projektets förutsättningar kopplade till utvecklingsmiljön, (2) vilka verktyg/bibliotek som fungerar, (3) vilket verktyg som löser problemet bäst och varför. Koppla valen till projektets komponenter och behov av kommunikation mellan komponenter.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.1.4 Utvecklingsmiljö"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_2_projekthantering_inledning",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_2_projekthantering_inledning",
+      "title": "2.2 Projekthantering (inledning)",
+      "text": "Sammanfatta kort de projektförutsättningar som är relevanta för styrning och samarbete. Texten ska leda in läsaren till avsnitt 2.2.1–2.2.4.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.2 Projekthantering (inledning)"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_2_1_metodik",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_2_1_metodik",
+      "title": "2.2.1 Utvecklingsmetodik",
+      "text": "Besvara i 2–4 stycken: (1) metodförutsättningar (projektstorlek, kommunikation, längd, osäkerheter), (2) lämpliga metodiker (med referenser), (3) vilken som passar bäst och varför, (4) hur metodiken ska användas i praktiken. Undvik att bara beskriva en metodik generellt; motivera och gör den projektspecifik. Strukturera gärna som: förutsättningar → alternativ → kriterier/behöv → val och varför.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.2.1 Utvecklingsmetodik"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_2_2_organisation",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_2_2_organisation",
+      "title": "2.2.2 Organisation",
+      "text": "Motivera och beskriv vilka som ska ingå: utvecklare och externa intressenter. Beskriv ansvarsfördelning och eventuell förändring över tid. Beskriv arbetsgrupper (om några) och deras syften/uppgifter. Lista varje roll och beskriv den med 1–2 meningar.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.2.2 Organisation"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_2_3_tidsplan",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_2_3_tidsplan",
+      "title": "2.2.3 Tidsplan",
+      "text": "Beskriv, diskutera och motivera tidsplan för hela projektet: sprints, möten, milstolpar, planering och leverans. Inkludera ett GANTT-schema som översikt. Koppla aktiviteter till systemets komponenter och deras beroenden. Planera in tester/studier och vad som krävs för att de ska kunna genomföras. Tips: gör work-breakdown-structure; lägg komponenter på vertikal axel och tid på horisontell; motivera ordningen i text. Markera milstolpar i GANTT med diamantformer och datum/namn.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.2.3 Tidsplan"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_2_4_milstolpar",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_2_4_milstolpar",
+      "title": "2.2.4 Milstolpar och leverabler",
+      "text": "Lista och beskriv/motivera milstolpar och leverabler (rapporter, prototyper, färdigt system). En milstolpe ska vara kopplad till ett exakt datum och det ska gå att avgöra om den är avklarad. Ange datum och beskriv kriterier så en utomstående kan avgöra om det är klart. Ha få milstolpar eftersom projektet är kort; slutet av en sprint är inte automatiskt en milstolpe.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.2.4 Milstolpar och leverabler"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_3_rutiner",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_3_rutiner",
+      "title": "2.3 Rutiner och principer",
+      "text": "Sammanfatta i 1–2 stycken det viktigaste för att säkerställa fungerande samarbete och rätt kvalitet. En utvecklare ska efter läsning förstå hur personen ska arbeta i projektet. Koppla rutiner till projektet och vald utvecklingsmetodik för att skapa bra flöde.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.3 Rutiner och principer"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_3_1_motesrutiner",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_3_1_motesrutiner",
+      "title": "2.3.1 Mötesprinciper och rutiner",
+      "text": "Beskriv vilka mötestyper gruppen ska ha och hur de ska gå till. Beskriv rutiner per möte: längd och varför, kundmedverkan, beslutsrutiner (t.ex. majoritet) och motivering.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.3.1 Mötesprinciper och rutiner"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_3_2_kravhantering",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_3_2_kravhantering",
+      "title": "2.3.2 Rutiner för kravhantering och -spårning",
+      "text": "Beskriv hur gruppen ska arbeta med kravhantering och ev. kravspårning samt vilket teknikstöd som används. Kravspårning ska ge kontroll över koppling mellan krav och arkitektur, design, kod, enhetstest, integrationstest och systemtest. Beskriv hur projektet säkerställer synkronisering mellan intressenternas behov och genomförandet.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.3.2 Rutiner för kravhantering och -spårning"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_3_3_versionshantering",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_3_3_versionshantering",
+      "title": "2.3.3 Rutiner för versionshantering",
+      "text": "Beskriv hur gruppen ska arbeta med versionshantering och vilket teknikstöd som används. Koppla versionshantering till utvecklingsmetodiken (t.ex. när grenar skapas/hanteras). Ta även upp versionshantering för annan dokumentation om relevant. En utvecklare ska förstå hur arbetet med versionshantering ska gå till.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.3.3 Rutiner för versionshantering"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_3_4_arkitektur_design",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_3_4_arkitektur_design",
+      "title": "2.3.4 Rutiner för systemarkitektur och programdesign",
+      "text": "Beskriv och motivera hur gruppen ska arbeta med arkitektur och programdesign. Om modellering används: vilka tekniker och när. Koppla arbetssättet till vad som är unikt med projektet. Programdesign avser stegen innan kod skrivs (inte visuellt utseende).",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.3.4 Rutiner för systemarkitektur och programdesign"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_3_5_dokumentation",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_3_5_dokumentation",
+      "title": "2.3.5 Rutiner för dokumentation",
+      "text": "Beskriv och motivera hur dokumentation ska göras för kod, möten och andra delar av processen. Beskriv och motivera vilket teknikstöd som används.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.3.5 Rutiner för dokumentation"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::2_3_6_kvalitet",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "2_3_6_kvalitet",
+      "title": "2.3.6 Rutiner för kvalitetssäkring",
+      "text": "Beskriv hur gruppen ska arbeta med kvalitetssäkring av kod: granskning och testning, samt teknikstöd. Beskriv testtyper som ska genomföras, när och varför; koppla till andra rutiner/metodik. Om användartester: beskriv syfte, alternativ och valt upplägg samt när i processen de utförs. Exempel på koppling: dagen innan sprintgranskning genomförs integrationstest av ny funktionalitet.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "2.3.6 Rutiner för kvalitetssäkring"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::kapitel3_etik",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "kapitel3_etik",
+      "title": "Kapitel 3 – Etisk och samhällelig reflektion",
+      "text": "Skriv 1–2 stycken som diskuterar arbetet i ett vidare sammanhang. Behandla samhälleliga/etiska aspekter (t.ex. liv och hälsa, samhällsfunktionalitet, demokrati, rättssäkerhet, mänskliga rättigheter, miljö, ekonomiska värden, nationell suveränitet). Reflektera över påverkan av systemet/användandet i större kontext och risker vid felanvändning. Reflektionen ska ta ett vidare grepp men vara realistisk och kopplad till projektet/systemet.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "Kapitel 3 – Etisk och samhällelig reflektion"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::referenser",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "referenser",
+      "title": "Litteraturförteckning",
+      "text": "Ange litteraturförteckning med vetenskapliga och relevanta källor. Följ angiven referensstil (exempelresurs finns i mallen). BibTeX (.bib) rekommenderas för hantering av referenser.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "Litteraturförteckning"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::appendix_a",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "appendix_a",
+      "title": "Bilaga A – Bilaga",
+      "text": "Efter \\appendix placeras kapitel som ska behandlas som appendix. Bilagor ska vara kopplade till arbetet men inte nödvändiga för att förstå innehållet. Exempel: arbetsfördelning, site-karta, skärmdumpar.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "Bilaga A – Bilaga"
+      }
+    },
+    {
+      "chunkId": "rapportmall_individuell_rapport::section::appendix_b_sprakbruk",
+      "documentId": "rapportmall_individuell_rapport",
+      "scope": "section",
+      "sectionId": "appendix_b_sprakbruk",
+      "title": "Bilaga B – Allmänt om språkbruk",
+      "text": "Börja med innehållet: vad rapporten handlar om; använd gärna brainstorming/mind map. Strukturen ska handleda läsaren från grund till topp; börja lite under antagen nivå för gemensam förståelse. Använd styckesindelning och skapa flöde genom texten. En bra text ska gå att läsa och förstå i sin struktur även om rubriker tas bort.",
+      "sourcePaths": [
+        "mall_individuell_rapport.pdf"
+      ],
+      "metadata": {
+        "sectionName": "Bilaga B – Allmänt om språkbruk"
+      }
     }
   ]
 }
