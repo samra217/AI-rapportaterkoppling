@@ -10,7 +10,7 @@ build/
 dist/
 
 #Dev
-app/dev/
+frontend/app/dev/
 
 # Python
 __pycache__/
