@@ -337,3 +337,98 @@ html, body {
   background: #374151;
   color: #f3f4f6;
 }
+/* Responsiv anpassning för mindre skärmar */
+@media (max-width: 768px) {
+
+  /* Gör layouten mer flexibel på mindre skärmar */
+  .chat-page {
+    padding: 12px;
+    box-sizing: border-box;
+    align-items: stretch;
+  }
+
+  .chat-layout {
+    width: 100%;
+    max-width: none;
+    height: calc(100dvh - 24px);
+  }
+
+  /* Anpassar rubrikstorlek för mindre skärmar */
+  .chat-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  /* Gör meddelanden bredare på mindre skärmar */
+  .message-bubble {
+    max-width: 90%;
+    font-size: 15px;
+  }
+
+  /* Minskar padding i chattfönstret */
+  .chat-window {
+    padding: 12px;
+  }
+
+  /* Gör dropdownen bättre */
+  .feedback-type-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .feedback-type-select {
+    width: 100%;
+  }
+
+  /* Anpassar filnamn så de inte blir för långa */
+  .chat-file-name {
+    max-width: 100px;
+  }
+
+  /* Gör användartest-länken lite mindre */
+  .user-test-link {
+    font-size: 14px;
+  }
+}
+
+/* Extra små skärmar */
+@media (max-width: 480px) {
+
+  .chat-page {
+    padding: 8px;
+  }
+
+  .chat-layout {
+    height: calc(100dvh - 16px);
+  }
+
+  /* Gör meddelanden nästan fullbredd */
+  .message-bubble {
+    max-width: 96%;
+    padding: 10px 12px;
+  }
+
+  /* Anpassar input-rutan */
+  .chat-input-wrapper {
+    padding: 8px;
+  }
+
+  /* Mindre knappar */
+  .chat-send-btn,
+  .chat-upload-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Mindre filvisning */
+  .chat-file-preview {
+    font-size: 14px;
+    padding: 5px 8px;
+  }
+
+  .chat-file-name {
+    max-width: 80px;
+    font-size: 13px;
+  }
+}
