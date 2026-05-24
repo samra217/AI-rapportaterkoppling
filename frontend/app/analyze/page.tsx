@@ -13,15 +13,25 @@ export default function Page() {
     const [isChatLoading, setIsChatLoading] = useState(false);
     const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-    function onSendChat(text: string) {
-        // SCRUM-92
+
+    function handleAnalyzed(data: AnalyzeResponse) {
+        setReport(data);
+        const intro: ChatMessage = {
+            role: "assistant",
+            content: data.summary || "Hej! jag har analyserat din rapport",
+        }
+        setChatMessages([intro]);
+    }
+
+    function streamChat(userText: string) {
+        
     }
 
     function onAskAboutComment(comment: Comment) {
-        // SCRUM-92
+        
     }
 
-    if (!report) return <UploadPage setReport={setReport} />;
+    if (!report) return <UploadPage setReport={handleAnalyzed} />;
 
     return (
         <ReportView
@@ -29,7 +39,7 @@ export default function Page() {
             chatMessages={chatMessages}
             isChatLoading={isChatLoading}
             statusMessage={statusMessage}
-            onSendChat={onSendChat}
+            onSendChat={streamChat}
             onAskAboutComment={onAskAboutComment}
         />
     );
