@@ -1,36 +1,62 @@
 "use client";
 
-import { useLayoutEffect, useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useReport } from "./ReportContext";
+import { Comment } from "./types";
 
-import "../../styles/analyze.css"
-
-interface HighlightProps {
-    commentId: string;
+type Props = {
+    comment: Comment;
+    number: number;
     children: React.ReactNode;
-    registerMarker?: (id: string, el: HTMLElement | null) => void;
-    onClick?: (commentId: string) => void;
-}
+};
 
-
-
-export default function Highlight({ commentId, children, registerMarker, onClick }: HighlightProps) {
-    const markRef = useRef<HTMLElement>(null);
+export default function Highlight({ comment, number, children }: Props) {
+    const { activeCommentId, setActiveCommentId, registerMarker } = useReport();
+    const markRef = useRef<HTMLElement | null>(null);
+    const buttonRef = useRef<HTMLButtonElement | null>(null);
+    const [topOffset, setTopOffset] = useState<number | null>(null);
 
     useEffect(() => {
-        if (registerMarker && markRef.current) {
-            registerMarker(commentId, markRef.current);
+        registerMarker(comment.id, buttonRef.current);
+        return () => registerMarker(comment.id, null);
+    }, [comment.id, registerMarker]);
+
+    useLayoutEffect(() => {
+        function update() {
+            const m = markRef.current;
+            if (!m) return;
+            setTopOffset(m.offsetTop);
         }
-    }, [commentId, registerMarker]);
+        update();
+        window.addEventListener("resize", update);
+        return () => window.removeEventListener("resize", update);
+    });
+
+    const isActive = activeCommentId === comment.id;
 
     return (
-        <mark
-            ref={markRef}
-            className="comment-highlight"
-            data-comment-id={commentId}
-            onClick={() => onClick?.(commentId)}
-            style={{ cursor: "pointer" }}
-        >
-            {children}
-        </mark>
+        <>
+            <mark
+                ref={markRef}
+                className={"comment-highlight" + (isActive ? " is-active" : "")}
+                onClick={() => setActiveCommentId(comment.id)}
+                data-comment-id={comment.id}
+            >
+                {children}
+            </mark>
+            <button
+                ref={buttonRef}
+                type="button"
+                className={"comment-marker" + (isActive ? " is-active" : "")}
+                style={topOffset != null ? { top: topOffset } : undefined}
+                onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveCommentId(comment.id);
+                }}
+                aria-label={`Visa kommentar ${number}: ${comment.title}`}
+            >
+                {number}
+            </button>
+        </>
     );
 }
