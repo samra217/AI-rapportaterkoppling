@@ -3,7 +3,7 @@
 import { Comment } from "./types"
 import Highlight from "./Hightlight"
 import "../../styles/analyze.css"
-
+import {useState} from "react"
 
 interface Segment {
     text: string;
@@ -68,6 +68,7 @@ function renderWithSearch(text:string, searchQuery:string) {
 
 export default function ReportContent({text, comments, zoom = 1,searchQuery=""} : ReportContentProps) {
     const paragraphs = text.split(/\n\s*\n/)
+    const [activeCommentId, setActiveCommentId] = useState<string | null>(null);
 
     return (
         <div style={{fontSize: `${zoom}rem`, lineHeight:1.8}}>
@@ -78,7 +79,7 @@ export default function ReportContent({text, comments, zoom = 1,searchQuery=""} 
                         {segments.map((seg, sIdx) => 
                             seg.commentId 
                             //Highlight tar emot en onClick={showComment(commentId)} exempelvis. Det används som en knapp
-                                ? <Highlight key={sIdx} commentId={seg.commentId}>{renderWithSearch(seg.text,searchQuery)}</Highlight>
+                                ? <Highlight key={sIdx} commentId={seg.commentId} onClick={setActiveCommentId}>{renderWithSearch(seg.text,searchQuery)}</Highlight>
                                 : <span key={sIdx}>{renderWithSearch(seg.text,searchQuery)}</span>
                         )}
                     </p>

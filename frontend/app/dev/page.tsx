@@ -22,7 +22,9 @@ const mockComments: Comment[] = [
     }
 ];
 
+
 export default function DevPage() {
+    
     return (
         <div style={{ padding: "2rem", maxWidth: "800px", margin: "0 auto" }}>
             <ReportContent text={mockText} comments={mockComments} zoom={1} searchQuery="" />
