@@ -1,73 +1,70 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Comment } from "./types";
 import { MessageCircle, X } from "lucide-react";
+import { useReport } from "./ReportContext";
 
-interface CommentPopupProps {
-    activeCommentId: string | null;
-    comments: Comment[];
-    markerMap: Map<string, HTMLElement>;
-    onClose: () => void;
-    onSendToChat: (comment: Comment) => void;
-}
+const POPUP_WIDTH = 300;
+const MARGIN = 12;
 
-interface Position {
-    top: number;
-    left: number;
-}
-
-const POPUP_WIDTH = 320;
-
-export default function CommentPopup({ activeCommentId, comments, markerMap, onClose, onSendToChat }: CommentPopupProps) {
-    const [pos, setPos] = useState<Position | null>(null);
-    const popupRef = useRef<HTMLDivElement>(null);
+export default function CommentPopup() {
+    const { comments, activeCommentId, setActiveCommentId, getMarker, askChat } = useReport();
+    const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
 
     const comment = comments.find(c => c.id === activeCommentId);
 
-    function updatePosition() {
-        if (!activeCommentId) return;
-        const el = markerMap.get(activeCommentId);
-        if (!el) return;
-
-        const rect = el.getBoundingClientRect();
-        const popupHeight = popupRef.current?.offsetHeight ?? 200;
-
-        const left = rect.left - POPUP_WIDTH - 8 < 8
-            ? rect.right + 8
-            : rect.left - POPUP_WIDTH - 8;
-
-        const top = Math.min(
-            rect.top,
-            window.innerHeight - popupHeight - 8
-        );
-
-        setPos({ top, left });
-    }
-
     useEffect(() => {
-        updatePosition();
+        if (!activeCommentId) {
+            setPos(null);
+            return;
+        }
 
-        window.addEventListener("scroll", updatePosition, true);
-        window.addEventListener("resize", updatePosition);
+        function update() {
+            const el = getMarker(activeCommentId!);
+            if (!el) return;
+            const rect = el.getBoundingClientRect();
+
+            let left = rect.left - POPUP_WIDTH - MARGIN;
+            if (left < 8) left = rect.right + MARGIN;
+
+            let top = rect.top;
+            if (top + 220 > window.innerHeight) top = window.innerHeight - 220 - 8;
+            if (top < 8) top = 8;
+
+            setPos({ top, left });
+        }
+
+        update();
+        window.addEventListener("scroll", update, true);
+        window.addEventListener("resize", update);
         return () => {
-            window.removeEventListener("scroll", updatePosition, true);
-            window.removeEventListener("resize", updatePosition);
+            window.removeEventListener("scroll", update, true);
+            window.removeEventListener("resize", update);
         };
-    }, [activeCommentId]);
+    }, [activeCommentId, getMarker]);
 
     if (!comment || !pos) return null;
 
     return (
         <div
-            ref={popupRef}
             className="comment-popup"
             style={{ position: "fixed", top: pos.top, left: pos.left, width: POPUP_WIDTH }}
+            role="dialog"
+            aria-label={comment.title}
         >
             <div className="comment-popup-header">
-                <MessageCircle size={16} />
-                <span>{comment.title}</span>
-                <button onClick={onClose}><X size={16} /></button>
+                <div className="comment-popup-title">
+                    <MessageCircle size={16} aria-hidden="true" />
+                    <span>{comment.title}</span>
+                </div>
+                <button
+                    className="comment-popup-close"
+                    onClick={() => setActiveCommentId(null)}
+                    aria-label="Stäng"
+                    type="button"
+                >
+                    <X size={16} />
+                </button>
             </div>
 
             <p className="comment-popup-description">{comment.description}</p>
@@ -75,12 +72,19 @@ export default function CommentPopup({ activeCommentId, comments, markerMap, onC
             {comment.suggested_rewrite && (
                 <div className="comment-popup-rewrite">
                     <span className="comment-popup-rewrite-label">FÖRESLAGEN OMSKRIVNING</span>
-                    <p><em>{comment.suggested_rewrite}</em></p>
+                    <p className="comment-popup-rewrite-text"><em>{comment.suggested_rewrite}</em></p>
                 </div>
             )}
 
-            <button className="comment-popup-chat-btn" onClick={() => onSendToChat(comment)}>
-                Skicka fråga till chatten
+            <button
+                className="comment-popup-send"
+                type="button"
+                onClick={() => {
+                    askChat(comment.id);
+                    setActiveCommentId(null);
+                }}
+            >
+                <MessageCircle size={14} aria-hidden="true" /> Skicka fråga till chatten
             </button>
         </div>
     );
