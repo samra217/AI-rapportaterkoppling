@@ -1,90 +1,85 @@
 "use client";
 
-import { Comment } from "./types"
-import Highlight from "./Hightlight"
-import "../../styles/analyze.css"
-
-
-interface Segment {
-    text: string;
-    commentId: string | null;
-}
+import { useReport } from "./ReportContext";
+import Highlight from "./Hightlight";
+import { Comment } from "./types";
+import { ReactNode } from "react";
 
 interface ReportContentProps {
     text: string;
-    comments: Comment[];
     zoom?: number;
     searchQuery?: string;
 }
 
+type Segment =
+    | { type: "text"; text: string }
+    | { type: "highlight"; comment: Comment; text: string };
+
 function buildParagraphSegments(paragraph: string, comments: Comment[]): Segment[] {
-    const hits: {start:number; end: number; commentId:string}[] = [];
+    const hits: { start: number; end: number; comment: Comment }[] = [];
 
     for (const comment of comments) {
         const idx = paragraph.indexOf(comment.passage_text);
-        if (idx == -1) continue;
-        hits.push({start: idx, end: idx + comment.passage_text.length, commentId:comment.id});
+        if (idx === -1) continue;
+        hits.push({ start: idx, end: idx + comment.passage_text.length, comment });
     }
 
-    //sortera efter ordning i texten
-    hits.sort((a,b) => a.start - b.start);
-    //ta bort dubletter
+    hits.sort((a, b) => a.start - b.start);
     const filtered: typeof hits = [];
     for (const hit of hits) {
-        if (filtered.length == 0 || hit.start >= filtered[filtered.length -1].end) {
+        if (filtered.length === 0 || hit.start >= filtered[filtered.length - 1].end) {
             filtered.push(hit);
-        };
-    };
-
+        }
+    }
 
     const segments: Segment[] = [];
     let cursor = 0;
     for (const hit of filtered) {
-        if (cursor < hit.start) {
-            segments.push({text: paragraph.slice(cursor,hit.start), commentId:null});
+        if (hit.start > cursor) {
+            segments.push({ type: "text", text: paragraph.slice(cursor, hit.start) });
         }
-        segments.push({text: paragraph.slice(hit.start,hit.end), commentId:hit.commentId});
+        segments.push({ type: "highlight", comment: hit.comment, text: paragraph.slice(hit.start, hit.end) });
         cursor = hit.end;
     }
     if (cursor < paragraph.length) {
-        segments.push({text:paragraph.slice(cursor), commentId: null});
+        segments.push({ type: "text", text: paragraph.slice(cursor) });
     }
     return segments;
-
 }
 
-function renderWithSearch(text:string, searchQuery:string) {
+function renderWithSearch(text: string, searchQuery: string): ReactNode {
     if (!searchQuery || searchQuery.trim() === "") return text;
-  
     const parts = text.split(new RegExp(`(${searchQuery})`, "gi"));
-    
-    return parts.map((part,i) =>
-        part.toLocaleLowerCase() === searchQuery.toLocaleLowerCase()
-            ? <mark key={i} style={{backgroundColor: "#FFE066"}}>{part}</mark>
+    return parts.map((part, i) =>
+        part.toLowerCase() === searchQuery.toLowerCase()
+            ? <mark key={i} className="search-hit">{part}</mark>
             : part
     );
-
 }
 
-export default function ReportContent({text, comments, zoom = 1,searchQuery=""} : ReportContentProps) {
-    const paragraphs = text.split(/\n\s*\n/)
+export default function ReportContent({ text, zoom = 1, searchQuery = "" }: ReportContentProps) {
+    const { comments } = useReport();
+    const indexById = new Map<string, number>();
+    comments.forEach((c, i) => indexById.set(c.id, i + 1));
+
+    const paragraphs = text.split(/\n\s*\n/).map(p => p.trim()).filter(p => p.length > 0);
 
     return (
-        <div style={{fontSize: `${zoom}rem`, lineHeight:1.8}}>
-            {paragraphs.map((paragraph, pIdx) =>{
+        <div className="report-content" style={{ fontSize: `${zoom}em`, lineHeight: 1.8 }}>
+            {paragraphs.map((paragraph, pIdx) => {
                 const segments = buildParagraphSegments(paragraph, comments);
                 return (
                     <p key={pIdx} className="report-paragraph">
-                        {segments.map((seg, sIdx) => 
-                            seg.commentId 
-                            //Highlight tar emot en onClick={showComment(commentId)} exempelvis. Det används som en knapp
-                                ? <Highlight key={sIdx} commentId={seg.commentId}>{renderWithSearch(seg.text,searchQuery)}</Highlight>
-                                : <span key={sIdx}>{renderWithSearch(seg.text,searchQuery)}</span>
+                        {segments.map((seg, sIdx) =>
+                            seg.type === "highlight"
+                                ? <Highlight key={sIdx} comment={seg.comment} number={indexById.get(seg.comment.id) ?? 0}>
+                                    {renderWithSearch(seg.text, searchQuery)}
+                                  </Highlight>
+                                : <span key={sIdx}>{renderWithSearch(seg.text, searchQuery)}</span>
                         )}
                     </p>
-                )
+                );
             })}
         </div>
-
-    )
+    );
 }
