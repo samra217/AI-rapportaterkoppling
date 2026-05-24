@@ -12,6 +12,7 @@ export interface Comment {
 }
 
 export interface AnalyzeResponse {
+  report_text: string;
   summary: string;
   comments: Comment[];
 }
