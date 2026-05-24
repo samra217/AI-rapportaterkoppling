@@ -1,16 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Comment } from "./types";
 import { MessageCircle, X } from "lucide-react";
-
-interface CommentPopupProps {
-    activeCommentId: string | null;
-    comments: Comment[];
-    markerMap: Map<string, HTMLElement>;
-    onClose: () => void;
-    onSendToChat: (comment: Comment) => void;
-}
+import { useReport } from "./ReportContext";
+import type { Comment } from "./types";
 
 interface Position {
     top: number;
@@ -19,7 +12,8 @@ interface Position {
 
 const POPUP_WIDTH = 320;
 
-export default function CommentPopup({ activeCommentId, comments, markerMap, onClose, onSendToChat }: CommentPopupProps) {
+export default function CommentPopup() {
+    const { activeCommentId, comments, getMarker, setActiveCommentId, askChat } = useReport();
     const [pos, setPos] = useState<Position | null>(null);
     const popupRef = useRef<HTMLDivElement>(null);
 
@@ -27,7 +21,7 @@ export default function CommentPopup({ activeCommentId, comments, markerMap, onC
 
     function updatePosition() {
         if (!activeCommentId) return;
-        const el = markerMap.get(activeCommentId);
+        const el = getMarker(activeCommentId);
         if (!el) return;
 
         const rect = el.getBoundingClientRect();
@@ -37,17 +31,13 @@ export default function CommentPopup({ activeCommentId, comments, markerMap, onC
             ? rect.right + 8
             : rect.left - POPUP_WIDTH - 8;
 
-        const top = Math.min(
-            rect.top,
-            window.innerHeight - popupHeight - 8
-        );
+        const top = Math.min(rect.top, window.innerHeight - popupHeight - 8);
 
         setPos({ top, left });
     }
 
     useEffect(() => {
         updatePosition();
-
         window.addEventListener("scroll", updatePosition, true);
         window.addEventListener("resize", updatePosition);
         return () => {
@@ -67,7 +57,7 @@ export default function CommentPopup({ activeCommentId, comments, markerMap, onC
             <div className="comment-popup-header">
                 <MessageCircle size={16} />
                 <span>{comment.title}</span>
-                <button onClick={onClose}><X size={16} /></button>
+                <button onClick={() => setActiveCommentId(null)}><X size={16} /></button>
             </div>
 
             <p className="comment-popup-description">{comment.description}</p>
@@ -79,7 +69,7 @@ export default function CommentPopup({ activeCommentId, comments, markerMap, onC
                 </div>
             )}
 
-            <button className="comment-popup-chat-btn" onClick={() => onSendToChat(comment)}>
+            <button className="comment-popup-chat-btn" onClick={() => askChat(`Fråga om: ${comment.title}`)}>
                 Skicka fråga till chatten
             </button>
         </div>

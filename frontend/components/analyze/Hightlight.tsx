@@ -7,7 +7,7 @@ import "../../styles/analyze.css"
 interface HighlightProps {
     commentId: string;
     children: React.ReactNode;
-    registerMarker?: (id: string, el: HTMLElement) => void;
+    registerMarker?: (id: string, el: HTMLElement | null) => void;
     onClick?: (commentId: string) => void;
 }
 
