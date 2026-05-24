@@ -30,3 +30,20 @@ class ModelChangeRequest(BaseModel):
 class MessageResponse(BaseModel):
     status: str
     message: str
+
+
+
+class Comment(BaseModel):
+    id: str
+    passage_text: str
+    prefix: str
+    suffix: str
+    title: str
+    description: str
+    suggested_rewrite: str | None
+    section: str
+
+class AnalyzeResponse(BaseModel):
+    summary: str
+    report_text: str
+    comments: list[Comment]

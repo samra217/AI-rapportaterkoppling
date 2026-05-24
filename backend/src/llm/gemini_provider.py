@@ -7,7 +7,7 @@ from google.genai import types
 from .base import BaseLLMProvider
 from google.genai.errors import ServerError
 from typing import Any
-
+from ..message_models import AnalyzeResponse
 
 class GeminiProvider(BaseLLMProvider):
 
@@ -102,7 +102,7 @@ class GeminiProvider(BaseLLMProvider):
         context: list[str],
         feedback_type: str,
         schema: dict,
-        session_id: str = "default") -> dict[str, Any]:
+        session_id: str = "default") -> AnalyzeResponse:
         system_prompt = self.prompt_builder.get_system_prompt(feedback_type, context)
         chat = self._get_or_create_session(session_id, system_prompt, feedback_type, mime="application/json", schema=schema)
         max_retries = 3
