@@ -111,8 +111,8 @@ def test_feedback_with_rag_calls_pipeline(client, feedback_request_with_rag):
     async def mock_stream(*args, **kwargs):
         yield f"data: {json.dumps({'type': 'chunk', 'content': 'OK'})}\n\n"
 
-    async def mock_pipeline(request, queue):
-        await queue.put(None)  # stoppsignal så _read_queue avslutas
+    async def mock_pipeline(text, feedback_type, queue):
+        await queue.put(None)
         return ["kontext"]
 
     with patch("src.app.llm") as mock_llm, \

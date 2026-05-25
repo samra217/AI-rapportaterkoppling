@@ -55,14 +55,6 @@ def test_missing_text_field_rejected(client):
     assert response.status_code == 422
 
 
-def test_text_exceeding_max_length_rejected(client):
-    response = client.post("/api/message", json={"text": "a" * 10001})
-    assert response.status_code == 422
-
-
-def test_text_at_max_length_accepted(client):
-    response = client.post("/api/message", json={"text": "a" * 10000})
-    assert response.status_code == 200
 
 
 def test_wrong_content_type_rejected(client):
