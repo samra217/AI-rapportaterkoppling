@@ -4,7 +4,7 @@ import json
 from unittest.mock import AsyncMock, MagicMock, patch
 from fastapi.testclient import TestClient
 
-from src.app import app, _run_rag_pipeline, _status_event
+from src.app import app, run_rag_pipeline, _status_event
 from src.message_models import MessageRequest, ModelChangeRequest
 
 
@@ -97,7 +97,7 @@ def test_feedback_without_rag_skips_pipeline(client, feedback_request):
         return []
 
     with patch("src.app.llm") as mock_llm, \
-         patch("src.app._run_rag_pipeline", side_effect=mock_pipeline) as mock_rag:
+         patch("src.app.run_rag_pipeline", side_effect=mock_pipeline) as mock_rag:
         mock_llm.stream_response = mock_stream
         client.post("/api/feedback", json=feedback_request)
 
@@ -116,7 +116,7 @@ def test_feedback_with_rag_calls_pipeline(client, feedback_request_with_rag):
         return ["kontext"]
 
     with patch("src.app.llm") as mock_llm, \
-         patch("src.app._run_rag_pipeline", side_effect=mock_pipeline) as mock_rag:
+         patch("src.app.run_rag_pipeline", side_effect=mock_pipeline) as mock_rag:
         mock_llm.stream_response = mock_stream
         client.post("/api/feedback", json=feedback_request_with_rag)
 
@@ -134,14 +134,14 @@ def test_feedback_with_rag_passes_context_to_llm(client, feedback_request_with_r
         return ["kursmaterial"]
 
     with patch("src.app.llm") as mock_llm, \
-         patch("src.app._run_rag_pipeline", side_effect=mock_pipeline):
+         patch("src.app.run_rag_pipeline", side_effect=mock_pipeline):
         mock_llm.stream_response = mock_stream
         client.post("/api/feedback", json=feedback_request_with_rag)
 
     assert captured["context"] == ["kursmaterial"]
 
 
-# ── _run_rag_pipeline ─────────────────────────────────────────────────────────
+# ── run_rag_pipeline ─────────────────────────────────────────────────────────
 
 async def test_rag_pipeline_returns_context(mock_pinecone_results):
     request = MessageRequest(text="test",  feedback_type="general")
@@ -152,7 +152,7 @@ async def test_rag_pipeline_returns_context(mock_pinecone_results):
         mock_embed.embed_full_text = AsyncMock(return_value=[[0.1, 0.2]])
         mock_retrieve.retrieve_similar = MagicMock(return_value=mock_pinecone_results)
 
-        result = await _run_rag_pipeline(request, queue)
+        result = await run_rag_pipeline(request, queue)
 
     assert "Relevant kursmaterial 1" in result
     assert "Relevant kursmaterial 2" in result
@@ -166,7 +166,7 @@ async def test_rag_pipeline_filters_matches_without_text(mock_pinecone_results):
         mock_embed.embed_full_text = AsyncMock(return_value=[[0.1, 0.2]])
         mock_retrieve.retrieve_similar = MagicMock(return_value=mock_pinecone_results)
 
-        result = await _run_rag_pipeline(request, queue)
+        result = await run_rag_pipeline(request, queue)
 
     assert len(result) == 2  # en match saknar "text" och ska filtreras
 
@@ -179,6 +179,6 @@ async def test_rag_pipeline_handles_multiple_embeddings(mock_pinecone_results):
         mock_embed.embed_full_text = AsyncMock(return_value=[[0.1], [0.2], [0.3]])
         mock_retrieve.retrieve_similar = MagicMock(return_value=mock_pinecone_results)
 
-        await _run_rag_pipeline(request, queue)
+        await run_rag_pipeline(request, queue)
 
     assert mock_retrieve.retrieve_similar.call_count == 3
