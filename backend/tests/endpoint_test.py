@@ -93,7 +93,7 @@ def test_feedback_without_rag_skips_pipeline(client, feedback_request):
     async def mock_stream(*args, **kwargs):
         yield f"data: {json.dumps({'type': 'chunk', 'content': 'OK'})}\n\n"
 
-    async def mock_pipeline(request, queue):
+    async def mock_pipeline(request,feedback_type, queue):
         return []
 
     with patch("src.app.llm") as mock_llm, \
@@ -129,7 +129,7 @@ def test_feedback_with_rag_passes_context_to_llm(client, feedback_request_with_r
         captured["context"] = context
         yield f"data: {json.dumps({'type': 'chunk', 'content': 'OK'})}\n\n"
 
-    async def mock_pipeline(request, queue):
+    async def mock_pipeline(request, feedback_type,queue):
         await queue.put(None)
         return ["kursmaterial"]
 
