@@ -60,7 +60,7 @@ function renderWithSearch(text: string, searchQuery: string): ReactNode {
 export default function ReportContent({ text, zoom = 1, searchQuery = "" }: ReportContentProps) {
     const { comments } = useReport();
     const indexById = new Map<string, number>();
-    comments.forEach((c, i) => indexById.set(c.id, i + 1));
+    comments.forEach((c: Comment, i: number) => indexById.set(c.id, i + 1));
 
     const paragraphs = text.split(/\n\s*\n/).map(p => p.trim()).filter(p => p.length > 0);
 
