@@ -82,3 +82,90 @@
 @keyframes spin {
     to { transform: rotate(360deg); }
 }
+
+/* Sidopanel för återkopplings-assistenten */
+.assistant-sidebar {
+    width: 360px;
+    height: 100%;
+    background: #ffffff;
+    border-left: 1px solid #e5e7eb;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header med ikon och titel */
+.assistant-sidebar-header {
+    height: 56px;
+    padding: 0 16px;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #111111;
+}
+
+.assistant-sidebar-header svg {
+    color: #4DA3FF;
+}
+
+.assistant-sidebar-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #111111;
+}
+
+/* Scrollbar med meddelanden */
+.assistant-message-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Grundstil för chattbubblor */
+.assistant-chat-bubble {
+    max-width: 260px;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Assistant-bubbla */
+.assistant-chat-bubble.assistant {
+    background: #f3f4f6;
+    color: #111111;
+    align-self: flex-start;
+}
+
+/* Användar-bubbla */
+.assistant-chat-bubble.user {
+    background: #4DA3FF;
+    color: white;
+    align-self: flex-end;
+    white-space: pre-wrap;
+}
+
+/* Statusmeddelande när AI:n laddar */
+.assistant-status-message {
+    color: #6b7280;
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* Tomt läge */
+.assistant-empty-message {
+    margin-top: 24px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 14px;
+}
