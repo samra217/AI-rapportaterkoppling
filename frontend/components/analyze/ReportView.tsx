@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import AssistantSidebar from "./AssistantSidebar";
+//import AssistantSidebar from "./AssistantSidebar";
 import CommentPopup from "./CommentPopup";
 import ReportContent from "./ReportContent";
 import { ReportProvider } from "./ReportContext";
 import ReportToolbar from "./ReportToolbar";
-import { AnalyzeResponse, ChatMessage, Comment} from "./types";
+import { AnalyzeResponse, ChatMessage, Comment } from "./types";
+
+import "../../styles/analyze.css";
 
 
 interface ReportViewProps {
@@ -24,9 +26,9 @@ export default function ReportView({data, chatMessages, isChatLoading, statusMes
     const [searchQuery, setSearchQuery] = useState<string>("");
 
     function askChat(commentId: string) {
-        //Scrum-91
+        const comment = data.comments.find(c => c.id === commentId);
+        if (comment) onAskAboutComment(comment);
     }
-
     return (
         <ReportProvider comments={data.comments} askChat={askChat}>
             <div className="analyze-app">
@@ -41,7 +43,7 @@ export default function ReportView({data, chatMessages, isChatLoading, statusMes
                             <ReportContent text={data.report_text} zoom={zoom} searchQuery={searchQuery}/>
                         </div>
                     </main>
-                    <AssistantSidebar messages={chatMessages} isLoading={isChatLoading} statusMessage={statusMessage} onSend={onSendChat}/>
+                    {/*<AssistantSidebar messages={chatMessages} isLoading={isChatLoading} statusMessage={statusMessage} onSend={onSendChat}/>*/}
                 </div>
                 <CommentPopup/>
             </div>

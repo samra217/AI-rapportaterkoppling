@@ -7,23 +7,25 @@ import type { Comment, ChatMessage } from "./types";
 // ── Typer ────────────────────────────────────────────────────
 interface ReportContextValue {
   comments: Comment[];
-  setComments: (comments: Comment[]) => void;
   activeCommentId: string | null;
   setActiveCommentId: (id: string | null) => void;
   registerMarker: (id: string, el: HTMLElement | null) => void;
   getMarker: (id: string) => HTMLElement | undefined;
-  chatHistory: ChatMessage[];
   askChat: (userMessage: string) => void;
+}
+
+interface ReportProviderProps {
+  children: React.ReactNode;
+  comments: Comment[];         
+  askChat: (commentId: string) => void;
 }
 
 // ── Kontext ───────────────────────────────────────────────────
 const ReportContext = createContext<ReportContextValue | null>(null);
 
 // ── Provider ──────────────────────────────────────────────────
-export function ReportProvider({ children }: { children: React.ReactNode }) {
-  const [comments, setComments] = useState<Comment[]>([]);
+export function ReportProvider({ children, comments, askChat }: ReportProviderProps) {
   const [activeCommentId, setActiveCommentId] = useState<string | null>(null);
-  const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
   const markerRefs = useRef<Map<string, HTMLElement>>(new Map());
 
   function registerMarker(id: string, el: HTMLElement | null) {
@@ -38,22 +40,16 @@ export function ReportProvider({ children }: { children: React.ReactNode }) {
     return markerRefs.current.get(id);
   }
 
-  function askChat(userMessage: string) {
-    const newMessage: ChatMessage = { role: "user", content: userMessage };
-    setChatHistory((prev) => [...prev, newMessage]);
-    //  anropa chat-endpoint (SCRUM-92)
-  }
+
 
   return (
     <ReportContext.Provider
       value={{
         comments,
-        setComments,
         activeCommentId,
         setActiveCommentId,
         registerMarker,
         getMarker,
-        chatHistory,
         askChat,
       }}
     >

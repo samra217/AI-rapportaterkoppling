@@ -4,13 +4,49 @@ import { useEffect, useRef, useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { useReport } from "./ReportContext";
 
+//Drag behaviour
+function useDrag(pos: { top: number; left: number } | null, setPos: (p: { top: number; left: number }) => void) {
+    const dragging = useRef(false);
+    const origin = useRef({ x: 0, y: 0, top: 0, left: 0 });
+
+    function onMouseDown(e: React.MouseEvent) {
+        if (!pos) return;
+        dragging.current = true;
+        origin.current = { x: e.clientX, y: e.clientY, top: pos.top, left: pos.left };
+        e.preventDefault();
+    }
+
+    useEffect(() => {
+        function onMouseMove(e: MouseEvent) {
+            if (!dragging.current) return;
+            setPos({
+                top: origin.current.top + e.clientY - origin.current.y,
+                left: origin.current.left + e.clientX - origin.current.x,
+            });
+        }
+        function onMouseUp() { dragging.current = false; }
+
+        window.addEventListener("mousemove", onMouseMove);
+        window.addEventListener("mouseup", onMouseUp);
+        return () => {
+            window.removeEventListener("mousemove", onMouseMove);
+            window.removeEventListener("mouseup", onMouseUp);
+        };
+    }, []);
+
+    return { onMouseDown };
+}
+
+
+
+
 const POPUP_WIDTH = 300;
 const MARGIN = 12;
 
 export default function CommentPopup() {
     const { comments, activeCommentId, setActiveCommentId, getMarker, askChat } = useReport();
     const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
-
+    const { onMouseDown } = useDrag(pos, setPos);
     const comment = comments.find(c => c.id === activeCommentId);
 
     useEffect(() => {
@@ -52,7 +88,7 @@ export default function CommentPopup() {
             role="dialog"
             aria-label={comment.title}
         >
-            <div className="comment-popup-header">
+            <div className="comment-popup-header" onMouseDown={onMouseDown}>
                 <div className="comment-popup-title">
                     <MessageCircle size={16} aria-hidden="true" />
                     <span>{comment.title}</span>
