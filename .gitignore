@@ -32,6 +32,8 @@ coverage/
 .env
 .env*.local
 
+frontend/app/dev/
+
 # IDEs
 .vscode/
 .idea/
