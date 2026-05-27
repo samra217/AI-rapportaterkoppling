@@ -56,12 +56,10 @@ STRUCTUREDANALYSIS_SCHEMA: Dict[str, Any] = {
                     "suggested_rewrite",
                     "section",
                 ],
-                "additionalProperties": False,
             },
         },
     },
     "required": ["summary", "comments"],
-    "additionalProperties": False,
 }
 
 # ── Initiera LLM-provider ─────────────────────────────────────────────────────
@@ -378,7 +376,6 @@ async def analyze_pdf(file: UploadFile = File(...), request: Request = None) -> 
             context=context,
             feedback_type=feedback_type,
             schema=STRUCTUREDANALYSIS_SCHEMA,
-            system_prompt=None,
             session_id=session_id,
         )
     except TypeError:
