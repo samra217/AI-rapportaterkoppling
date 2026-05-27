@@ -1,54 +1,47 @@
+# base.py
+from __future__ import annotations
 
-"""
-PromptBuilder – ansvarar för att sätta ihop det slutliga system-promptet
-som skickas till LLM-providern.
+from dataclasses import dataclass
+from typing import Any, Iterable
 
-Kombinerar:
-  - Det instruktions- och CoT-baserade system-promptet (från feedback.py)
-  - RAG-kontext hämtad av retrievern
-"""
+from .feedback import SYSTEM_PROMPTS
 
-
+@dataclass(frozen=True)
 class PromptBuilder:
     """
-    Bygger det slutliga system-promptet för en given feedback_type och RAG-kontext.
-
-    Användning:
-        builder = PromptBuilder(SYSTEM_PROMPTS)
-        system_prompt = builder.get_system_prompt("general", context_chunks)
+    Bygger systemprompt för given feedback_type och RAG-kontent.
+    KONTEXT (hämtad via RAG):
+    ---
+    ...
+    ---
     """
+    context_header: str = "KONTEXT (hämtad via RAG):"
+    block_delimiter: str = "---"
 
-    def __init__(self, prompts: dict[str, str]):
-        self._prompts = prompts
+    def get_system_prompt(self, feedback_type: str, context: Iterable[Any] | None = None) -> str:
+        if feedback_type not in SYSTEM_PROMPTS:
+            available = ", ".join(sorted(SYSTEM_PROMPTS.keys()))
+            raise KeyError(f"Okänd feedback_type: {feedback_type}. Tillgängliga: {available}")
 
-    def get_system_prompt(self, feedback_type: str, context: list[str]) -> str:
-        """
-        Returnerar ett komplett system-prompt med CoT-instruktioner och RAG-kontext.
+        base = SYSTEM_PROMPTS[feedback_type].strip()
+        context_text = self._format_context(context or [])
+        return f"{base}\n\n{self.context_header}\n{self.block_delimiter}\n{context_text}\n{self.block_delimiter}".strip()
 
-        Args:
-            feedback_type: Typ av återkoppling, t.ex. "general".
-            context:       Lista med relevanta textchunks från retrievern.
+    def _format_context(self, context: Iterable[Any]) -> str:
+        parts: list[str] = []
+        for item in context:
+            if item is None:
+                continue
+            if isinstance(item, dict):
+                # Försök plocka ut vanliga fält utan att anta exakt format
+                snippet = item.get("text") or item.get("content") or item.get("snippet") or str(item)
+                source = item.get("source") or item.get("title") or item.get("id")
+                if source:
+                    parts.append(f"[{source}] {snippet}".strip())
+                else:
+                    parts.append(str(snippet).strip())
+            else:
+                parts.append(str(item).strip())
 
-        Returns:
-            Komplett system-prompt som sträng.
-        """
-        base = self._prompts.get(feedback_type) or self._prompts.get("general", "")
-        rag_context = "\n\n".join(context)
-        return self._inject_context(base, rag_context)
-
-    def _inject_context(self, base_prompt: str, context: str) -> str:
-        """
-        Injicerar RAG-kontext i slutet av base-promptet.
-        Om ingen kontext finns injiceras ett tydligt meddelande om det.
-        """
-        if not context.strip():
-            context_block = "Ingen kontext tillhandahölls. Basera ditt svar enbart på den inskickade texten."
-        else:
-            context_block = context
-
-        return f"""{base_prompt}
-
----
-KONTEXT (hämtad via RAG):
-{context_block}
----"""
+        joined = "\n\n".join([p for p in parts if p])
+        return joined if joined else "(Ingen KONTEXT tillgänglig.)"

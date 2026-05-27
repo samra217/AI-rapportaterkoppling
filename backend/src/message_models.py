@@ -10,8 +10,8 @@ class MessageRequest(BaseModel):
     def text_not_empty(cls, value: str) -> str:
         if not value or not value.strip():
             raise ValueError("Text cannot be empty or whitespace only")
-        if len(value.strip()) > 10000:
-            raise ValueError("Text cannot exceed 20000 characters")
+        if len(value.strip()) > 50000:
+            raise ValueError("Text cannot exceed 50000 characters")
         return value.strip()
     
 
@@ -30,3 +30,20 @@ class ModelChangeRequest(BaseModel):
 class MessageResponse(BaseModel):
     status: str
     message: str
+
+
+
+class Comment(BaseModel):
+    id: str
+    passage_text: str
+    prefix: str
+    suffix: str
+    title: str
+    description: str
+    suggested_rewrite: str | None
+    section: str
+
+class AnalyzeResponse(BaseModel):
+    summary: str
+    report_text: str
+    comments: list[Comment]

@@ -13,7 +13,7 @@ def test_index_created_with_correct_dimension():
 
         mock_pc.create_index.assert_called_once()
         call_kwargs = mock_pc.create_index.call_args.kwargs
-        assert call_kwargs["dimension"] == 2560
+        assert call_kwargs["dimension"] == 3072
 
 
 def test_index_not_recreated_if_exists():
