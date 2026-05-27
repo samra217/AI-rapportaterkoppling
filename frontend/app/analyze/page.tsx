@@ -4,6 +4,7 @@ import { useState } from "react";
 import UploadPage from "../../components/analyze/UploadPage";
 import ReportView from "../../components/analyze/ReportView";
 import { AnalyzeResponse, ChatMessage, Comment } from "../../components/analyze/types";
+import FeedbackMessage from "@/components/FeedbackMessage";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
@@ -37,7 +38,7 @@ export default function Page() {
     fetch(`${API_URL}/api/feedback`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: userText }),
+        body: JSON.stringify({ text: userText, feedback_type: "side_bar_chat"}),
         credentials: "include", // Skicka cookies för A/B-testning
     })
         .then(res => res.body!.getReader())
@@ -54,6 +55,7 @@ export default function Page() {
                 for (const line of chunk.split("\n")) {
                     if (!line.startsWith("data: ")) continue;
                     const jsonStr = line.slice(6).trim();
+                    console.log("SSE:", jsonStr);
                     if (!jsonStr) continue;
 
                     try {

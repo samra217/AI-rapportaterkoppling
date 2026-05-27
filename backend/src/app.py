@@ -172,12 +172,13 @@ async def run_rag_pipeline(
         await queue.put("Söker efter relevant kursinformation...")
 
     # OBS: retrieve_similar verkar synkron – om den gör nätverksanrop kan det blocka event loop.
-    # Minimal refaktor: behåll synkront här för enkelhet, men kan flyttas till executor vid behov.
-    results = [
-        _retrieval_service.retrieve_similar(embedding=embedding, top_k=5)
+    # Är nu refaktoriserat till att vara asynkront
+    results = await asyncio.gather(*[
+        asyncio.get_event_loop().run_in_executor(
+            None, _retrieval_service.retrieve_similar, embedding, 5
+        )
         for embedding in embeddings
-    ]
-
+    ])
     # Extrahera text-chunks
     context: List[str] = [
         match["metadata"]["text"]
