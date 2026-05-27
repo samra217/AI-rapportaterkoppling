@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import UploadPage from "../components/analyze/UploadPage";
-import ReportView from "../components/analyze/ReportView";
-import { AnalyzeResponse, ChatMessage, Comment } from "../components/analyze/types";
+import UploadPage from "../../components/analyze/UploadPage";
+import ReportView from "../../components/analyze/ReportView";
+import { AnalyzeResponse, ChatMessage, Comment } from "../../components/analyze/types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
