@@ -9,7 +9,10 @@ import FeedbackMessage from "@/components/FeedbackMessage";
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export default function Page() {
-    const [report, setReport] = useState<AnalyzeResponse | null>(null);
+    const [report, setReport] = useState<AnalyzeResponse | null>(() => {
+        const saved = sessionStorage.getItem("report");
+        return saved ? JSON.parse(saved) : null;
+    })
     const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
     const [isChatLoading, setIsChatLoading] = useState(false);
     const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -17,6 +20,7 @@ export default function Page() {
 
     function handleAnalyzed(data: AnalyzeResponse) {
         setReport(data);
+        sessionStorage.setItem("report", JSON.stringify(data));
         const intro: ChatMessage = {
             role: "assistant",
             content: data.summary || "Hej! jag har analyserat din rapport",
