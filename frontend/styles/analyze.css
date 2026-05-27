@@ -254,6 +254,149 @@
     color: #9ca3af;
 }
 
+/* Assistant Sidebar */
+.assistant-sidebar {
+    width: 360px;
+    height: 100%;
+    background: #ffffff;
+    border-left: 1px solid #e5e7eb;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+.assistant-sidebar-header {
+    height: 56px;
+    padding: 0 16px;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #111111;
+}
+
+.assistant-sidebar-header svg {
+    color: #4DA3FF;
+}
+
+.assistant-sidebar-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #111111;
+}
+
+
+.assistant-message-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+.assistant-chat-bubble {
+    max-width: 260px;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+.assistant-chat-bubble.assistant {
+    background: #f3f4f6;
+    color: #111111;
+    align-self: flex-start;
+}
+
+
+.assistant-chat-bubble.user {
+    background: #4DA3FF;
+    color: white;
+    align-self: flex-end;
+    white-space: pre-wrap;
+}
+
+
+.assistant-status-message {
+    color: #6b7280;
+    font-size: 14px;
+    font-style: italic;
+}
+
+
+.assistant-empty-message {
+    margin-top: 24px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+
+.assistant-sidebar-input {
+    border-top: 1px solid #e5e7eb;
+    padding: 16px;
+    background: #ffffff;
+}
+
+.sidebar-input-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.sidebar-textarea {
+    flex: 1;
+    min-height: 44px;
+    max-height: 140px;
+    resize: none;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 10px 12px;
+
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+
+    outline: none;
+    background: #f3f4f6;
+    color: #111111;
+}
+
+.sidebar-textarea::placeholder {
+    color: #9ca3af;
+}
+
+.sidebar-send-btn {
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #4DA3FF;
+    color: white;
+
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.sidebar-send-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
 
 /* Report View*/
 /* ── App-skal ─────────────────────────────────────────────── */
