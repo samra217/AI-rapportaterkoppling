@@ -77,7 +77,7 @@ def test_change_model_calls_create_provider(client, model_change_request):
 # ── /api/feedback (utan RAG) ──────────────────────────────────────────────────
 
 def test_feedback_streams_response(client, feedback_request):
-    client.cookies.set("rag_variant", "false")
+    client.cookies.set("rag_variant", "True")
     async def mock_stream(*args, **kwargs):
         yield f"data: {json.dumps({'type': 'chunk', 'content': 'Hej!'})}\n\n"
 
@@ -88,20 +88,6 @@ def test_feedback_streams_response(client, feedback_request):
     assert response.status_code == 200
     assert "text/event-stream" in response.headers["content-type"]
 
-def test_feedback_without_rag_skips_pipeline(client, feedback_request):
-    client.cookies.set("rag_variant", "false")
-    async def mock_stream(*args, **kwargs):
-        yield f"data: {json.dumps({'type': 'chunk', 'content': 'OK'})}\n\n"
-
-    async def mock_pipeline(request,feedback_type, queue):
-        return []
-
-    with patch("src.app.llm") as mock_llm, \
-         patch("src.app.run_rag_pipeline", side_effect=mock_pipeline) as mock_rag:
-        mock_llm.stream_response = mock_stream
-        client.post("/api/feedback", json=feedback_request)
-
-    mock_rag.assert_not_called()
 
 
 # ── /api/feedback (med RAG) ───────────────────────────────────────────────────

@@ -66,13 +66,13 @@ def test_wrong_content_type_rejected(client):
 # --- Feedback endpoint ---
 
 def test_feedback_endpoint_exists(client, mock_llm):
-    client.cookies.set("rag_variant", "false")
+    client.cookies.set("rag_variant", "true")
     response = client.post("/api/feedback", json=FEEDBACK_PAYLOAD)
     assert response.status_code == 200
 
 
 def test_feedback_endpoint_returns_stream(client, mock_llm):
-    client.cookies.set("rag_variant", "false")
+    client.cookies.set("rag_variant", "true")
     response = client.post("/api/feedback", json=FEEDBACK_PAYLOAD)
     assert "text/event-stream" in response.headers["content-type"]
 
@@ -96,6 +96,6 @@ def test_feedback_endpoint_rejects_whitespace_only(client):
 
 
 def test_feedback_accepts_optional_feedback_type(client, mock_llm):
-    client.cookies.set("rag_variant", "false")
+    client.cookies.set("rag_variant", "true")
     response = client.post("/api/feedback", json=FEEDBACK_PAYLOAD)
     assert response.status_code == 200

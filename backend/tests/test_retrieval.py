@@ -21,7 +21,7 @@ def test_index_not_recreated_if_exists():
         mock_pc = MagicMock()
         MockPinecone.return_value = mock_pc
         mock_index = MagicMock()
-        mock_index.name = "ai-rapportaterkoppling"
+        mock_index.name = "ai-rapportaterkoppling-gemini"
         mock_pc.list_indexes.return_value = [mock_index]
 
         RetrievalService()
@@ -50,4 +50,4 @@ def test_index_name_is_correct():
         RetrievalService()
 
         call_kwargs = mock_pc.create_index.call_args.kwargs
-        assert call_kwargs["name"] == "ai-rapportaterkoppling"
+        assert call_kwargs["name"] == "ai-rapportaterkoppling-gemini"
