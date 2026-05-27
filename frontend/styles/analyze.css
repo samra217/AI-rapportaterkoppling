@@ -1,18 +1,18 @@
 
 /*Highlights*/
 .comment-highlight {
-    margin-left: -0.5rem;
-    margin-right: -0.5rem;
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-    border-radius: 0.25rem;
-    transition: background-color 0.2s;
     background-color: #EAF4FF;
+    border-bottom: 2px solid rgba(37, 99, 235, 0.35);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
+.comment-highlight.is-active,
 .comment-highlight:hover {
     background-color: #BFE3FF;
 }
+
 .comment-marker {
     position: absolute;
     right: -2rem;
@@ -26,21 +26,21 @@
     color: white;
     font-size: 0.75rem;
     font-weight: 700;
-    transition: all 0.2s;
     background-color: #4DA3FF;
     border: none;
     cursor: pointer;
+    transition: all 0.2s;
 }
 
+.comment-marker.is-active,
 .comment-marker:hover {
+    background-color: #2d8fee;
     box-shadow: 0 0 0 2px white, 0 0 0 4px #4DA3FF;
 }
-
 
 .report-paragraph {
     position: relative;
 }
-
 
 /*Comment Popup*/
 .comment-popup {
@@ -260,9 +260,10 @@
     height: 100%;
     background: #ffffff;
     border-left: 1px solid #e5e7eb;
-
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.06);
     display: flex;
     flex-direction: column;
+    
 }
 
 
@@ -270,7 +271,7 @@
     height: 56px;
     padding: 0 16px;
     border-bottom: 1px solid #e5e7eb;
-
+    border-top: 1px solid #e5e7eb;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -310,6 +311,13 @@
     font-size: 14px;
     line-height: 1.5;
 }
+.assistant-chat-bubble {
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
 
 
 .assistant-chat-bubble.assistant {

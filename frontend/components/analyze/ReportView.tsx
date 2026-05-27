@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-//import AssistantSidebar from "./AssistantSidebar";
+import AssistantSidebar from "./AssistantSidebar";
 import CommentPopup from "./CommentPopup";
 import ReportContent from "./ReportContent";
 import { ReportProvider } from "./ReportContext";
@@ -43,7 +43,7 @@ export default function ReportView({data, chatMessages, isChatLoading, statusMes
                             <ReportContent text={data.report_text} zoom={zoom} searchQuery={searchQuery}/>
                         </div>
                     </main>
-                    {/*<AssistantSidebar messages={chatMessages} isLoading={isChatLoading} statusMessage={statusMessage} onSend={onSendChat}/>*/}
+                    <AssistantSidebar messages={chatMessages} isLoading={isChatLoading} statusMessage={statusMessage} onSend={onSendChat}/>
                 </div>
                 <CommentPopup/>
             </div>
