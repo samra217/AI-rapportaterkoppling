@@ -3,7 +3,6 @@ import asyncio
 import io
 import json
 import os
-import random
 import uuid
 from pathlib import Path
 from typing import Any, AsyncGenerator, Dict, List, Optional
@@ -215,20 +214,7 @@ def filter_comments_by_exact_passage(
 
 @app.get("/")
 async def root(request: Request, response: Response):
-    """Root: sätter cookies för A/B-test (RAG/no-RAG) och session-id."""
-
-
-    variant = request.cookies.get("rag_variant")
-    if variant is None:
-        variant = "true" if random.random() < 0.5 else "false"
-        response.set_cookie(
-            key="rag_variant",
-            value=variant,
-            max_age=60 * 60 * 24 * 90,
-            httponly=True,
-            samesite="lax",
-            secure=True,
-        )
+    """Root: sätter cookies för session-id."""
 
     session_id = request.cookies.get("session_id")
     if session_id is None:
@@ -286,8 +272,7 @@ async def generate_feedback(body: MessageRequest, request: Request) -> Streaming
     """Tar emot text och streamar tillbaka återkoppling via SSE."""
     
     session_id = request.cookies.get("session_id", "default")
-    variant = request.cookies.get("rag_variant", "true")
-    use_rag = variant == "true"
+    use_rag = True
 
     return StreamingResponse(
         _event_stream(body, use_rag, session_id=session_id),
@@ -318,8 +303,7 @@ async def generate_feedback_from_pdf(
     llm_text = truncate_for_llm(extracted_text)
 
     session_id = request.cookies.get("session_id", "default")
-    variant = request.cookies.get("rag_variant", "true")
-    use_rag = variant == "true"
+    use_rag = True
 
     async def event_stream():
         context: List[str] = []
