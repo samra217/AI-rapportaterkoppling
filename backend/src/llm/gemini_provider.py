@@ -7,7 +7,7 @@ from google.genai import types
 from .base import BaseLLMProvider
 from google.genai.errors import ServerError
 from typing import Any
-from ..message_models import AnalyzeResponse
+from message_models import AnalyzeResponse
 
 class GeminiProvider(BaseLLMProvider):
 
