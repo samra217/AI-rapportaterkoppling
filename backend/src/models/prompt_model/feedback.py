@@ -53,7 +53,6 @@ REGLER:
 - Om du saknar stöd i STUDENTTEXTEN eller KONTEXT för ett påstående, gissa inte.
 - Ge aldrig tomma komplimanger utan konkret motivering (om du lyfter en styrka, koppla den till en passage).
 - Skapa endast kommentarer där du kan citera passage_text exakt.
-- Om en förbättring gäller ett generellt mönster (t.ex. talspråk), välj 1–3 representativa passage_text-exempel som finns ordagrant.
 
 {JSON_OUTPUT_RULES}
 """,
