@@ -4,6 +4,8 @@ import io
 import json
 import os
 import uuid
+import fitz
+import re
 from pathlib import Path
 from typing import Any, AsyncGenerator, Dict, List, Optional
 
@@ -64,7 +66,7 @@ STRUCTUREDANALYSIS_SCHEMA: Dict[str, Any] = {
 # ── Initiera LLM-provider ─────────────────────────────────────────────────────
 llm = create_provider(
     provider="gemini",
-    model_name="gemini-2.5-flash",
+    model_name="gemini-2.5-pro",
     system_prompts=SYSTEM_PROMPTS,
 )
 
@@ -86,15 +88,34 @@ app.add_middleware(
 
 # ── Hjälpfunktioner ──────────────────────────────────────────────────────────
 
+
+def clean_pdf_text(text: str) -> str:
+    lines = text.split("\n")
+    cleaned = []
+    for line in lines:
+        # Ta bort rader med många punkter (innehållsförteckning)
+        if re.search(r'\.{4,}', line):
+            continue
+        # Ta bort ensamma sidnummer
+        if re.match(r'^\s*\d+\s*$', line):
+            continue
+        cleaned.append(line)
+    return "\n".join(cleaned)
+
+
+
 def extract_text_from_pdf(pdf_bytes: bytes) -> str:
-    """Extraherar och rensar text från en PDF med pypdf."""
-    reader = pypdf.PdfReader(io.BytesIO(pdf_bytes))
-    pages: List[str] = []
-    for page in reader.pages:
-        text = page.extract_text()
-        if text:
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    pages = []
+    for page in doc:
+        # sort=True sorterar text i läsordning
+        text = page.get_text("text", sort=True)
+        if text.strip():
             pages.append(text.strip())
-    return "\n\n".join(pages)
+    doc.close()
+    
+    full_text = "\n\n".join(pages)
+    return clean_pdf_text(full_text)
 
 
 def truncate_for_llm(text: str, max_chars: int = MAX_LLM_CHARS) -> str:
