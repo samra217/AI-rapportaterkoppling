@@ -1,0 +1,521 @@
+/*Upload Page*/
+/* Upload Page */
+.upload-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f4f8;
+  padding: 2rem;
+  overflow: hidden;
+  height: 100vh;
+  text-align: center;
+}
+
+.upload-dropzone {
+  width: 100%;
+  max-width: 600px;
+  border: 2px dashed #b0bec5;
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.upload-dropzone:hover {
+  border-color: #00b9e7;
+  background-color: #f5f9ff;
+}
+
+.upload-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #00b9e7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.upload-button:hover {
+  background-color: #00b9e7;
+}
+
+.upload-icon-wrapper {
+  width: 80px;
+  height: 80px;
+  background-color: #eaf4ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+
+.upload-dropzone--dragging {
+  border-color: #00b9e7;
+  background-color: #f0f7ff;
+}
+
+.upload-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e0e0e0;
+  border-top-color: #00b9e7;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/*Highlights*/
+.comment-highlight {
+  background-color: #eaf4ff;
+  border-bottom: 2px solid rgba(37, 99, 235, 0.35);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.comment-highlight.is-active,
+.comment-highlight:hover {
+  background-color: #bfe3ff;
+}
+
+.comment-marker {
+  position: absolute;
+  right: -2rem;
+  top: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: #4da3ff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.comment-marker.is-active,
+.comment-marker:hover {
+  background-color: #4da3ff;
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 4px #4da3ff;
+}
+
+.report-paragraph {
+  position: relative;
+}
+
+/*Comment Popup*/
+.comment-popup {
+  z-index: 100;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.comment-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: grab;
+}
+
+.comment-popup-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.comment-popup-title svg {
+  color: #00b9e7;
+  flex-shrink: 0;
+}
+
+.comment-popup-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+
+.comment-popup-close:hover {
+  color: #333;
+}
+
+/* ── Beskrivning ──────────────────────────────────────────── */
+.comment-popup-description {
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Föreslagen omskrivning ───────────────────────────────── */
+.comment-popup-rewrite {
+  background: #f5f5f5;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.comment-popup-rewrite-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.comment-popup-rewrite-text {
+  font-size: 0.88rem;
+  color: #333;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Skicka-knapp ─────────────────────────────────────────── */
+.comment-popup-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background-color: #00b9e7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.comment-popup-send:hover {
+  background-color: #00b9e7;
+}
+
+/* ── Markers & highlights (oförändrade) ───────────────────── */
+.comment-marker {
+  position: absolute;
+  right: -48px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.comment-marker.is-active,
+.comment-marker:hover {
+  background: #1d4ed8;
+}
+
+.comment-highlight {
+  background: rgba(37, 99, 235, 0.12);
+  border-bottom: 2px solid rgba(37, 99, 235, 0.35);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.comment-highlight.is-active,
+.comment-highlight:hover {
+  background: rgba(37, 99, 235, 0.22);
+}
+/* Toolbar */
+.toolbar-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f9fafb;
+  padding: 0.5rem;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem 1rem;
+}
+
+.toolbar-btn {
+  padding: 0.5rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.15s;
+}
+
+.toolbar-btn:hover {
+  background-color: #f3f4f6;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 1.5rem;
+  background-color: #d1d5db;
+}
+
+.toolbar-zoom {
+  min-width: 4rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.toolbar-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0.5rem;
+  color: #9ca3af;
+}
+
+.toolbar-search-input {
+  border: none;
+  outline: none;
+  font-size: 0.875rem;
+  width: 12rem;
+  color: #111827;
+}
+
+.toolbar-search-input::placeholder {
+  color: #9ca3af;
+}
+
+/* Assistant Sidebar */
+.assistant-sidebar {
+  width: 360px;
+  height: 100%;
+  background: #ffffff;
+  border-left: 1px solid #e5e7eb;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.assistant-sidebar-header {
+  height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid #e5e7eb;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #111111;
+}
+
+.assistant-sidebar-header svg {
+  color: #00b9e7;
+}
+
+.assistant-sidebar-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #111111;
+}
+
+.assistant-message-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.assistant-chat-bubble {
+  max-width: 260px;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.assistant-chat-bubble {
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.assistant-chat-bubble.assistant {
+  background: #f3f4f6;
+  color: #111111;
+  align-self: flex-start;
+}
+
+.assistant-chat-bubble.user {
+  background: #00b9e7;
+  color: white;
+  align-self: flex-end;
+  white-space: pre-wrap;
+}
+
+.assistant-status-message {
+  color: #6b7280;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.assistant-empty-message {
+  margin-top: 24px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.assistant-sidebar-input {
+  border-top: 1px solid #e5e7eb;
+  padding: 16px;
+  background: #ffffff;
+}
+
+.sidebar-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.sidebar-textarea {
+  flex: 1;
+  min-height: 44px;
+  max-height: 140px;
+  resize: none;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+
+  outline: none;
+  background: #f3f4f6;
+  color: #111111;
+}
+
+.sidebar-textarea::placeholder {
+  color: #9ca3af;
+}
+
+.sidebar-send-btn {
+  width: 40px;
+  height: 40px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #00b9e7;
+  color: white;
+
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.sidebar-send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Report View*/
+/* ── App-skal ─────────────────────────────────────────────── */
+.analyze-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #f0f0f0;
+}
+
+/* ── Layout: rapport + sidebar ────────────────────────────── */
+.report-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Vänster: scrollbar rapportyta ───────────────────────── */
+.report-main {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: 32px 24px;
+}
+
+/* ── Det vita "papper"-kortet ─────────────────────────────── */
+.report-page {
+    background: #ffffff;
+    width: 100%;
+    max-width: 820px;
+    height: max-content;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10), 0 4px 16px rgba(0, 0, 0, 0.06);
+    padding: 64px 72px 128px 72px;
+    position: relative;
+    overflow: visible;
+}

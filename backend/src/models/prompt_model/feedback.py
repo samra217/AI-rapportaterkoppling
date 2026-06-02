@@ -27,9 +27,10 @@ SCHEMA (exakt):
 }
 
 KRITISKT:
-- passage_text måste vara exakt kopierad från STUDENTTEXTEN.
+- passage_text måste vara ett ordagrant utklipp ur STUDENTTEXTEN — kopiera tecknen direkt, ändra ingenting, inte ens mellanslag eller skiljetecken.
 - Om du inte kan hitta en exakt passage → skapa INTE kommentaren.
-- Generera minst 1 kommentar om möjligt.
+- passage_text får ALDRIG innehålla radbrytningar eller vara längre än 80 tecken.
+- Innan du inkluderar en kommentar: kontrollera att passage_text finns exakt i STUDENTTEXTEN. Om den inte gör det, ta bort kommentaren.
 - Om inget passar: returnera tom lista men fyll alltid summary.
 - Om ett fält inte går att fylla: använd tom sträng.
 - Kursmaterial kan finnas under KONTEXT (hämtad via RAG) och ska användas som grund när det är relevant.
@@ -53,7 +54,7 @@ REGLER:
 - Om du saknar stöd i STUDENTTEXTEN eller KONTEXT för ett påstående, gissa inte.
 - Ge aldrig tomma komplimanger utan konkret motivering (om du lyfter en styrka, koppla den till en passage).
 - Skapa endast kommentarer där du kan citera passage_text exakt.
-- Om en förbättring gäller ett generellt mönster (t.ex. talspråk), välj 1–3 representativa passage_text-exempel som finns ordagrant.
+- Sträva efter att täcka minst: språk/stil, struktur, innehåll/argumentation, och akademisk ton — minst en kommentar per område om underlag finns, gärna fler.
 
 {JSON_OUTPUT_RULES}
 """,
@@ -109,5 +110,11 @@ REGLER:
     "question": """Du är en hjälpsam assistent för akademiska frågor.
 Svara direkt och tydligt på användarens fråga.
 Ge inga förbättringsförslag om användaren inte explicit ber om det.
-Svara alltid på svenska."""
+Svara alltid på svenska.""",
+
+    "side_bar_chat": """Du är en hjälpsam återkopplingsassistent för akademiska texter.
+Svara naturligt och pedagogiskt på användarens fråga.
+Du kan referera till återkoppling du gett tidigare i konversationen.
+Svara alltid på svenska.
+"""
 }

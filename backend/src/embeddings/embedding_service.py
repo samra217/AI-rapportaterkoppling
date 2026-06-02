@@ -57,7 +57,7 @@ class EmbeddingService:
         return chunks
     
 # ── Recursive chunking  ──────────────────────────────────────────
-    def recursive_chunks(self, text: str, min_chunk_size: int = 50) -> list[str]:
+    def recursive_chunks(self, text: str, min_chunk_size: int = 200) -> list[str]:
         """
         Delar upp texten rekursivt efter naturliga avgränsare i prioritetsordning:
         stycken (\\n\\n) → meningar (. ) → ord ( ).
@@ -217,21 +217,22 @@ class EmbeddingService:
 
 
     async def create_embedding_batch(self, texts: list[str], task_type: str = "RETRIEVAL_DOCUMENT") -> list[Embedding]:
+        embeddings = []
+        batch_size = 100
         
+        for i in range(0, len(texts), batch_size):
+            batch = texts[i:i + batch_size]
+            vectors = await self.client.embed_batch(batch, task_type=task_type)
 
-        vectors = await self.client.embed_batch(texts, task_type=task_type)
-
-        embeddings = [
-            Embedding(
-                text=text,
-                vector=vector,
-                model_name=self.client.model_name,
-                chunk_index=i
-            )
-            for i, (text, vector) in enumerate(zip(texts, vectors))
-        ]
-
+            for j, (text, vector) in enumerate(zip(batch, vectors)):
+                embeddings.append(Embedding(
+                    text=text,
+                    vector=vector,
+                    model_name=self.client.model_name,
+                    chunk_index=i + j
+                ))
         return embeddings
+        
 
     
     async def embed_full_text(self, text: str, chunking_strategy: str = "recursive", task_type: str = "RETRIEVAL_DOCUMENT") -> list[Embedding]:
@@ -255,5 +256,5 @@ class EmbeddingService:
         else:
             # Standard: recursive chunking
             chunks = self.recursive_chunks(text)
-
+        print(f"DEBUG: {len(chunks)} chunks skapade")
         return await self.create_embedding_batch(chunks, task_type=task_type)

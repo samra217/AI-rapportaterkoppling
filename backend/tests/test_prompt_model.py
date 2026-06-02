@@ -15,9 +15,9 @@ def test_get_system_prompt_with_context(builder):
 
 
 
-def test_get_system_prompt_unknown_type_falls_back_to_general(builder):
-    prompt = builder.get_system_prompt("okänd_typ", [])
-    assert prompt == builder.get_system_prompt("general", [])
+def test_get_system_prompt_unknown_type_raises(builder):
+    with pytest.raises(KeyError):
+        builder.get_system_prompt("okänd_typ", [])
 
 
 def test_get_system_prompt_returns_string(builder):

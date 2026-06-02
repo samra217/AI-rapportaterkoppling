@@ -1,1 +1,6 @@
 .vercel
+
+*storybook.log
+storybook-static/
+
+dev/

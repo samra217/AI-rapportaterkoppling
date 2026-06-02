@@ -3,8 +3,9 @@ import asyncio
 import io
 import json
 import os
-import random
 import uuid
+import fitz
+import re
 from pathlib import Path
 from typing import Any, AsyncGenerator, Dict, List, Optional
 
@@ -56,18 +57,16 @@ STRUCTUREDANALYSIS_SCHEMA: Dict[str, Any] = {
                     "suggested_rewrite",
                     "section",
                 ],
-                "additionalProperties": False,
             },
         },
     },
     "required": ["summary", "comments"],
-    "additionalProperties": False,
 }
 
 # ── Initiera LLM-provider ─────────────────────────────────────────────────────
 llm = create_provider(
     provider="gemini",
-    model_name="gemini-2.5-flash",
+    model_name="gemini-2.5-pro",
     system_prompts=SYSTEM_PROMPTS,
 )
 
@@ -89,15 +88,34 @@ app.add_middleware(
 
 # ── Hjälpfunktioner ──────────────────────────────────────────────────────────
 
+
+def clean_pdf_text(text: str) -> str:
+    lines = text.split("\n")
+    cleaned = []
+    for line in lines:
+        # Ta bort rader med många punkter (innehållsförteckning)
+        if re.search(r'\.{4,}', line):
+            continue
+        # Ta bort ensamma sidnummer
+        if re.match(r'^\s*\d+\s*$', line):
+            continue
+        cleaned.append(line)
+    return "\n".join(cleaned)
+
+
+
 def extract_text_from_pdf(pdf_bytes: bytes) -> str:
-    """Extraherar och rensar text från en PDF med pypdf."""
-    reader = pypdf.PdfReader(io.BytesIO(pdf_bytes))
-    pages: List[str] = []
-    for page in reader.pages:
-        text = page.extract_text()
-        if text:
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    pages = []
+    for page in doc:
+        # sort=True sorterar text i läsordning
+        text = page.get_text("text", sort=True)
+        if text.strip():
             pages.append(text.strip())
-    return "\n\n".join(pages)
+    doc.close()
+    
+    full_text = "\n\n".join(pages)
+    return clean_pdf_text(full_text)
 
 
 def truncate_for_llm(text: str, max_chars: int = MAX_LLM_CHARS) -> str:
@@ -175,20 +193,22 @@ async def run_rag_pipeline(
         await queue.put("Söker efter relevant kursinformation...")
 
     # OBS: retrieve_similar verkar synkron – om den gör nätverksanrop kan det blocka event loop.
-    # Minimal refaktor: behåll synkront här för enkelhet, men kan flyttas till executor vid behov.
-    results = [
-        _retrieval_service.retrieve_similar(embedding=embedding, top_k=5)
+    # Är nu refaktoriserat till att vara asynkront
+    results = await asyncio.gather(*[
+        asyncio.get_event_loop().run_in_executor(
+            None, _retrieval_service.retrieve_similar, embedding, 5
+        )
         for embedding in embeddings
-    ]
-
+    ])
     # Extrahera text-chunks
     context: List[str] = [
-        match["metadata"]["text"]
+        match.metadata["text"]
         for result in results
-        for match in result.get("matches", [])
-        if isinstance(match, dict) and "text" in match.get("metadata", {})
+        for match in result.matches
+        if match.metadata and "text" in match.metadata
     ]
 
+    print(context)
     if queue is not None:
         await queue.put("Förbereder återkoppling...")
         await queue.put(None)
@@ -217,20 +237,7 @@ def filter_comments_by_exact_passage(
 
 @app.get("/")
 async def root(request: Request, response: Response):
-    """Root: sätter cookies för A/B-test (RAG/no-RAG) och session-id."""
-
-
-    variant = request.cookies.get("rag_variant")
-    if variant is None:
-        variant = "true" if random.random() < 0.5 else "false"
-        response.set_cookie(
-            key="rag_variant",
-            value=variant,
-            max_age=60 * 60 * 24 * 90,
-            httponly=True,
-            samesite="lax",
-            secure=True,
-        )
+    """Root: sätter cookies för session-id."""
 
     session_id = request.cookies.get("session_id")
     if session_id is None:
@@ -288,8 +295,7 @@ async def generate_feedback(body: MessageRequest, request: Request) -> Streaming
     """Tar emot text och streamar tillbaka återkoppling via SSE."""
     
     session_id = request.cookies.get("session_id", "default")
-    variant = request.cookies.get("rag_variant", "true")
-    use_rag = variant == "true"
+    use_rag = True
 
     return StreamingResponse(
         _event_stream(body, use_rag, session_id=session_id),
@@ -320,8 +326,7 @@ async def generate_feedback_from_pdf(
     llm_text = truncate_for_llm(extracted_text)
 
     session_id = request.cookies.get("session_id", "default")
-    variant = request.cookies.get("rag_variant", "true")
-    use_rag = variant == "true"
+    use_rag = True
 
     async def event_stream():
         context: List[str] = []
@@ -364,6 +369,7 @@ async def analyze_pdf(file: UploadFile = File(...), request: Request = None) -> 
     # RAG förväntas alltid vara på här
     feedback_type = "general"
     context = await run_rag_pipeline(report_text, feedback_type, queue=None)
+    print(context)
 
     llm_text = truncate_for_llm(report_text)
     session_id = request.cookies.get("session_id", "default")
@@ -378,7 +384,6 @@ async def analyze_pdf(file: UploadFile = File(...), request: Request = None) -> 
             context=context,
             feedback_type=feedback_type,
             schema=STRUCTUREDANALYSIS_SCHEMA,
-            system_prompt=None,
             session_id=session_id,
         )
     except TypeError:
