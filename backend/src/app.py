@@ -202,12 +202,13 @@ async def run_rag_pipeline(
     ])
     # Extrahera text-chunks
     context: List[str] = [
-        match["metadata"]["text"]
+        match.metadata["text"]
         for result in results
-        for match in result.get("matches", [])
-        if isinstance(match, dict) and "text" in match.get("metadata", {})
+        for match in result.matches
+        if match.metadata and "text" in match.metadata
     ]
 
+    print(context)
     if queue is not None:
         await queue.put("Förbereder återkoppling...")
         await queue.put(None)
@@ -368,6 +369,7 @@ async def analyze_pdf(file: UploadFile = File(...), request: Request = None) -> 
     # RAG förväntas alltid vara på här
     feedback_type = "general"
     context = await run_rag_pipeline(report_text, feedback_type, queue=None)
+    print(context)
 
     llm_text = truncate_for_llm(report_text)
     session_id = request.cookies.get("session_id", "default")
