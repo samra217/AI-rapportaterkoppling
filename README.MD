@@ -1,22 +1,25 @@
 # AI-baserad återkoppling för akademiskt skrivande - Ett kandidatprojekt inom kursen TNM094 vid Linköpings universitet.
 
-Detta är ett system som är skapat för att ge återkoppling på akademiska texter genom användning av en RAG-pipeline. Det ska till en början använda open-source modeller, men systemet är modulärt och kan bytas ut mot en extern API och fortfarande använda samma pipeline.
+Detta är ett system som ger återkoppling på akademiska texter med hjälp av en RAG-pipeline. Relevant kursmaterial hämtas från en vektordatabas och skickas tillsammans med texten till en språkmodell. Systemet är modulärt, så språkmodellen kan bytas ut och fortfarande använda samma pipeline.
 
 ### Funktioner
 
-- Ladda upp akademiska texter (.txt)
-- Få återkoppling på språkbruk och struktur
-- Visualisering av återkoppling i kontext till texten
+- Ladda upp en rapport som PDF eller skriva in text direkt
+- Få återkoppling på språkbruk, struktur, grammatik och talspråk, eller ställa frågor
+- Visualisering av återkoppling i kontext till texten, med kommentarer kopplade till markerade passager
+- Ställa följdfrågor om återkopplingen i en sidopanel
 
 ## Systemarkitektur
 
 Systemet består av:
 
 - **Frontend**: Next.js 14 + TypeScript + React
-- **Backend**: Python FastAPI REST API
-- **Språkmodell**: Mistral-7B via Ollama
-- **Embeddingmodell**: Qwen3-embedding via Ollama
+- **Backend**: Python FastAPI med streaming via Server-Sent Events (SSE)
+- **Språkmodell**: Gemini 2.5 Pro
+- **Embeddingmodell**: gemini-embedding-001
 - **Vektordatabas**: Pinecone via API
+
+Mer information finns i [Systemarkitektur](docs/ARCHITECHTURE.md) och [API-dokumentation](docs/API.md).
 
 ## Kom igång
 
@@ -24,8 +27,7 @@ Systemet består av:
 
 - Node.js 18+
 - Python 3.10+
-- Ollama installerat
-- GPU med minst 6GB VRAM (rekommenderat)
+- API-nycklar till Gemini och Pinecone
 
 ### Installation
 
@@ -47,74 +49,47 @@ source venv/bin/activate
 venv\Scripts\activate
 
 pip install -r requirements.txt
+```
 
-# Installera Ollama och ladda ner modell
-ollama pull mistral:7B
-ollama pull qwen3-embedding:4B
+Skapa filen `backend/.env` med API-nycklarna:
+
+```
+GEMINI_API_KEY=din-gemini-nyckel
+PINECONE_API_KEY=din-pinecone-nyckel
 ```
 
 ### Kör utvecklingsmiljö
 
 ```bash
-# Terminal 1: Starta Ollama
-ollama serve
-
-# Terminal 2: Starta backend
+# Terminal 1: Starta backend
 cd backend
 #MacOS
 source venv/bin/activate
 #Windows
 venv\Scripts\activate
 
+cd src
 python app.py
 
-# Terminal 3: Starta frontend
+# Terminal 2: Starta frontend
 cd frontend
 npm run dev
 ```
 
-Öppna http://localhost:3000 i din webbläsare.
-
-## 📁 Projektstruktur
-
-```
-AI-rapportaterkoppling/
-├── frontend/
-│   ├── app/
-│   ├── components/
-│   ├── styles/
-│   └── package.json
-├── backend/
-│   ├── requirements.txt
-│   ├── tests/
-│   ├── src/
-│       ├── app.py
-│       ├── llm/
-│       ├── embeddings/
-│       ├── models/
-├── docs/              # Dokumentation
-│   ├── ARCHITECTURE.md
-│   └── API.md
-└── README.md
-```
+Öppna http://localhost:3000 i din webbläsare. Analysvyn med uppladdning av PDF finns på http://localhost:3000/analyze.
 
 ## Testning
 
 ```bash
-# Backend-tester
+# Backend-tester (kräver API-nycklarna i backend/.env)
 cd backend
 pytest
-
-# Frontend-tester
-cd frontend
-npm test
 ```
 
-## Dokumentation
-
-- [Systemarkitektur](docs/ARCHITECTURE.md)
+## Dokumentation 
+- [AI-Rapportåterkoppling](docs/AI-rapportåterkoppling.pdf)
+- [System-Arkitektur](docs/ARCHITECHTURE.md)
 - [API-dokumentation](docs/API.md)
-- [Snabbstart](docs/QUICKSTART.md)
 
 ## Team
 
