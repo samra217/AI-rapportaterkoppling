@@ -87,7 +87,7 @@ pytest
 ```
 
 ## Dokumentation 
-- [AI-Rapportåterkoppling](docs/AI-rapportåterkoppling.pdf)
+- [AI-Rapportåterkoppling](docs/AI-rapportaterkoppling.pdf)
 - [System-Arkitektur](docs/ARCHITECHTURE.md)
 - [API-dokumentation](docs/API.md)
 
